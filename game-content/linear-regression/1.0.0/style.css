@@ -1,0 +1,158 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f8ff; /* 清爽的蓝白色调 */
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #007bff; /* 蓝色头部 */
+    color: white;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+#function-display {
+    font-size: 1.2em;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+main.container {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.chart-container {
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 45%;
+    min-width: 300px;
+    height: 350px; /* 减小高度，保证在窗口内可见 */
+    position: relative; /* 允许在容器内放置绝对定位控件（如缩放按钮） */
+}
+
+h2 {
+    color: #0056b3;
+    text-align: center;
+}
+
+footer {
+    background-color: white;
+    padding: 15px;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.controls-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+input[type="range"] {
+    flex-grow: 1;
+    margin: 0 15px;
+}
+
+.param-value {
+    color: #dc3545; /* 红色突出显示当前数值 */
+    font-weight: bold;
+    width: 40px;
+    text-align: right;
+}
+
+.description-area {
+    width: 50%;
+}
+
+/* 右上角游戏模式按钮样式 */
+.game-mode-buttons {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.game-mode-buttons button {
+    background-color: #0056b3;
+    color: white;
+    border: 2px solid #fff;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.game-mode-buttons button:hover {
+    background-color: #004085;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.game-mode-buttons button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 按钮样式微调 */
+button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* 右上角缩放控件样式（位于图表容器内） */
+.chart-zoom-controls {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 6px;
+    z-index: 20;
+}
+.chart-zoom-controls button {
+    padding: 6px 8px;
+    font-size: 14px;
+    width: 36px;
+    height: 32px;
+}
+
+.chart-zoom-controls button:active {
+    transform: translateY(0);
+}

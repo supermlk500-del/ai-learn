@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>TensorSpace - LeNet Demo</title>
+        <meta name="author" content="syt123450 / https://github.com/syt123450">
+        <meta name="author" content="zchholmes / https://github.com/zchholmes">
+        <style>
+
+            html, body {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                height: 100%;
+            }
+
+            #container {
+                width: calc( 100% - 300px );
+                height: 100%;
+                background-color: #000;
+            }
+
+            #controlPanel {
+                width: 300px;
+                height: 100%;
+                position: absolute;
+                background-color: #04242E;
+                border-left: 1px solid #6797AE;
+                box-sizing: border-box;
+                right: 0;
+            }
+
+            #clear {
+                position: absolute;
+                top: 300px;
+                left: 38px;
+                width: 224px;
+                line-height: 50px;
+                height: 50px;
+                font-size: 25px;
+                text-align: center;
+                background-color: #000;
+                border: 1px solid #6797AE;
+                box-sizing: border-box;
+                color: #6797AE;
+                cursor: pointer;
+                padding: 0;
+                font-family: inherit;
+                transition: all 0.3s ease;
+            }
+
+            #clear:hover {
+                background-color: #6797AE;
+                color: #04242E;
+            }
+
+            .wrapper {
+                position: absolute;
+                width: 224px;
+                height: 224px;
+                left: 38px;
+                top: 50px;
+                -moz-user-select: none;
+                -webkit-user-select: none;
+                -ms-user-select: none;
+                user-select: none;
+                z-index: 100;
+                background-color: #000;
+                border: 1px solid #6797AE;
+                box-sizing: border-box;
+            }
+
+            .signature-pad {
+                position: absolute;
+                left: 0;
+                top: 0;
+                border: 1px solid #000;
+            }
+
+            #resultContainer {
+                position: absolute;
+                top: 360px;
+                left: 38px;
+                width: 224px;
+                text-align: center;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+
+            .result-digit {
+                width: 36px;
+                height: 36px;
+                line-height: 36px;
+                font-size: 20px;
+                text-align: center;
+                color: #6797AE;
+                margin: 2px;
+                border: 1px solid #6797AE;
+                border-radius: 5px;
+                transition: all 0.3s ease;
+            }
+
+            .result-digit.active {
+                background-color: #6797AE;
+                color: #04242E;
+                font-weight: bold;
+                transform: scale(1.1);
+            }
+
+        </style>
+    </head>
+    <body>
+
+        <div id="controlPanel">
+            <div class="wrapper">
+                <canvas id="signature-pad" class="signature-pad" width=224 height=224></canvas>
+            </div>
+            <button id="clear">clear</button>
+            <div id="resultContainer">
+                <span id="result0" class="result-digit">0</span>
+                <span id="result1" class="result-digit">1</span>
+                <span id="result2" class="result-digit">2</span>
+                <span id="result3" class="result-digit">3</span>
+                <span id="result4" class="result-digit">4</span>
+                <span id="result5" class="result-digit">5</span>
+                <span id="result6" class="result-digit">6</span>
+                <span id="result7" class="result-digit">7</span>
+                <span id="result8" class="result-digit">8</span>
+                <span id="result9" class="result-digit">9</span>
+            </div>
+        </div>
+
+        <div id="container"></div>
+
+        <script src="./lib/jquery.min.js"></script>
+        <script src="./lib/three.min.js"></script>
+        <script src="./lib/stats.min.js"></script>
+        <script src="./lib/tween.min.js"></script>
+        <script src="./lib/TrackballControls.js"></script>
+        <script src="./lib/tf.min.js"></script>
+        <script src="./lib/signature_pad.min.js"></script>
+        <script src="./tensorspace.js"></script>
+
+        <script>
+
+            let signaturePad = new SignaturePad( document.getElementById( 'signature-pad' ), {
+
+                minWidth: 10,
+                backgroundColor: 'rgba(255, 255, 255, 0)',
+                penColor: 'rgb(103, 151, 174)',
+                onEnd: getImage
+
+            } );
+
+            function getImage() {
+
+                let canvas = document.getElementById( "signature-pad" );
+                let context = canvas.getContext( '2d' );
+                let imgData = context.getImageData( 0, 0, canvas.width, canvas.height );
+
+                let signatureData = [];
+
+                for ( let i = 0; i < 224; i += 8 ) {
+
+                    for ( let j = 3; j < 896; j += 32 ) {
+
+                        signatureData.push( imgData.data[ 896 * i + j ] / 255 );
+
+                    }
+
+                }
+
+                // 使用原来的模型进行动画显示
+                model.predict( signatureData );
+                
+                // 使用新的模型进行数字预测
+                if (predictionModel) {
+                    // 准备输入数据：将28x28的图像数据转换为模型期望的格式
+                    let inputTensor = tf.tensor2d(signatureData, [1, 784]).reshape([1, 28, 28, 1]);
+                    
+                    // 使用新模型进行预测
+                    predictionModel.predict(inputTensor).data().then(function(result) {
+                        // 清除所有数字的高亮状态
+                        for (let i = 0; i < 10; i++) {
+                            document.getElementById("result" + i).classList.remove("active");
+                        }
+                        
+                        // 找到预测概率最高的数字
+                        let maxIndex = 0;
+                        let maxProbability = result[0];
+                        
+                        for (let i = 1; i < result.length; i++) {
+                            if (result[i] > maxProbability) {
+                                maxProbability = result[i];
+                                maxIndex = i;
+                            }
+                        }
+                        
+                        // 高亮预测结果
+                        document.getElementById("result" + maxIndex).classList.add("active");
+                        
+                        // 释放张量
+                        inputTensor.dispose();
+                    });
+                }
+
+            }
+
+            $( function() {
+
+                $( "#clear" ).click( function() {
+
+                    signaturePad.clear();
+                    model.clear();
+
+                } );
+
+            } );
+
+        </script>
+
+        <script>
+
+            let modelContainer = document.getElementById( "container" );
+
+            let model = new TSP.models.Sequential( modelContainer, {
+
+                animeTime: 200,
+                stats: true
+
+            } );
+
+            model.add( new TSP.layers.GreyscaleInput() );
+
+            model.add( new TSP.layers.Padding2d() );
+
+            model.add( new TSP.layers.Conv2d() );
+
+            model.add( new TSP.layers.Pooling2d() );
+
+            model.add( new TSP.layers.Conv2d() );
+
+            model.add( new TSP.layers.Pooling2d() );
+
+            model.add( new TSP.layers.Dense() );
+
+            model.add( new TSP.layers.Dense() );
+
+            model.add( new TSP.layers.Output1d( {
+
+                outputs: [ "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" ]
+
+            } ) );
+
+            model.load( {
+
+                type: "tfjs",
+                url: './lenetModel/mnist.json'
+
+            } );
+
+            // 加载新的模型用于数字预测
+            let predictionModel;
+            tf.loadLayersModel('./lenet/digit_web/model.json').then(function(model) {
+                predictionModel = model;
+                console.log('新模型加载成功');
+            });
+
+            model.init();
+
+        </script>
+        <script>
+            // 全局禁用beforeunload事件，防止切换页面时出现未保存提示
+            (function() {
+                // 移除所有现有的beforeunload事件监听器
+                const originalAddEventListener = window.addEventListener;
+                window.addEventListener = function(type, listener, options) {
+                    if (type === 'beforeunload') {
+                        console.log('阻止添加beforeunload事件监听器');
+                        return;
+                    }
+                    return originalAddEventListener.call(this, type, listener, options);
+                };
+                
+                // 覆盖onbeforeunload属性
+                Object.defineProperty(window, 'onbeforeunload', {
+                    get: function() {
+                        return null;
+                    },
+                    set: function() {
+                        console.log('阻止设置onbeforeunload属性');
+                    }
+                });
+                
+                // 添加一个最终的beforeunload事件监听器，确保不显示提示
+                originalAddEventListener.call(window, 'beforeunload', function(e) {
+                    // 直接返回null，不显示提示
+                    return null;
+                });
+            })();
+        </script>
+        <script src="/games/platform-game-sdk.js"></script>
+        <script src="/games/builtin-adapter.js" data-mode="lenet"></script>
+    </body>
+</html>

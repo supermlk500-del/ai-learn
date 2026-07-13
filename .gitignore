@@ -1,0 +1,56 @@
+# IDE and operating-system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+
+# Frontend dependencies and generated output
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.artifacts/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Java build output
+backend/target/
+*.class
+hs_err_pid*
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local QA runs
+.qa-logs/
+
+# Runtime data, user uploads, and local backups
+data/
+backups/
+uploads-new/
+question-assets/*
+!question-assets/.gitkeep
+jupyterhub/data/
+jupyterhub/workspaces/
+*.log
+*.pid
+*.tmp
+

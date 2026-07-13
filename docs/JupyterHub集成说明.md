@@ -1,0 +1,218 @@
+# JupyterHub 集成说明
+
+> 实现状态（2026-07-11）：方案 A 已落地。Spring Boot 已集成 Authorization Server，JupyterHub 已配置 GenericOAuthenticator + DockerSpawner；平台通过 2 分钟一次性 SSO 票据建立 Spring 会话，然后自动进入 OAuth2 Authorization Code 流程，无需学生再次输入密码。`jupyterhub/` 目录和根目录 `docker-compose.yml` 可直接本地启动。
+
+## 1. 集成目标
+
+新版平台保留 JupyterHub/JupyterLab 实验环境，并采用独立服务部署。
+
+目标：
+
+- Spring Boot 平台负责用户登录和 OAuth2 授权。
+- JupyterHub 作为 OAuth2 Client。
+- 学生点击实验后进入自己的 JupyterLab。
+- 不同学生使用独立容器和独立持久化工作目录。
+- 课程 Notebook 由后台管理。
+
+## 2. 推荐方案
+
+采用方案 A：
+
+```text
+Vue 前端
+  -> Spring Boot
+  -> OAuth2 Authorization Server
+  -> JupyterHub OAuth Client
+  -> DockerSpawner
+  -> 用户独立 JupyterLab 容器
+```
+
+## 3. 登录流程
+
+```mermaid
+sequenceDiagram
+    participant U as 学生
+    participant V as Vue前端
+    participant B as SpringBoot
+    participant H as JupyterHub
+    participant C as JupyterLab容器
+
+    U->>V: 点击进入实验
+    V->>B: POST /api/jupyter/labs/{id}/launch
+    B-->>V: 返回 JupyterHub 启动地址
+    V->>H: 打开 JupyterHub
+    H->>B: 跳转 OAuth2 授权
+    B->>B: 校验平台登录态
+    B-->>H: 返回授权码
+    H->>B: 换取 access_token
+    H->>B: 获取 userinfo
+    H->>C: 启动用户容器
+    C-->>U: 打开 JupyterLab
+```
+
+## 4. Spring Boot 端职责
+
+Spring Boot 需要提供：
+
+- `/oauth2/authorize`
+- `/oauth2/token`
+- `/oauth2/jwks`
+- `/userinfo`
+- JupyterHub client 注册。
+- 当前登录用户到 OAuth2 用户信息的映射。
+- 实验资源管理。
+- 实验启动 URL 生成。
+- 实验完成状态记录。
+
+## 5. OAuth2 用户信息
+
+`/userinfo` 返回示例：
+
+```json
+{
+  "sub": "1",
+  "username": "13800000000",
+  "nickname": "学生",
+  "role": "STUDENT"
+}
+```
+
+JupyterHub 使用 `username` 或 `sub` 作为用户标识。
+
+推荐使用稳定的内部用户 ID 生成 Jupyter 用户名：
+
+```text
+student-{userId}
+```
+
+避免手机号变更影响实验目录。
+
+## 6. JupyterHub 配置要点
+
+JupyterHub 使用 GenericOAuthenticator：
+
+```python
+c.JupyterHub.authenticator_class = GenericOAuthenticator
+c.GenericOAuthenticator.client_id = "jhub-client"
+c.GenericOAuthenticator.client_secret = "jhub-secret"
+c.GenericOAuthenticator.authorize_url = "https://aibeginclass.com/oauth2/authorize"
+c.GenericOAuthenticator.token_url = "https://aibeginclass.com/oauth2/token"
+c.GenericOAuthenticator.userdata_url = "https://aibeginclass.com/userinfo"
+c.GenericOAuthenticator.username_key = "username"
+c.Authenticator.allow_all = True
+```
+
+实际路径以 Spring Authorization Server 配置为准。
+
+## 7. DockerSpawner 用户隔离
+
+每个用户一个容器：
+
+```python
+c.JupyterHub.spawner_class = "dockerspawner.DockerSpawner"
+c.DockerSpawner.image = "jupyter-ai-platform:latest"
+c.DockerSpawner.name_template = "jupyter-{username}"
+c.DockerSpawner.notebook_dir = "/home/jovyan/work"
+```
+
+每个用户一个持久化目录：
+
+```python
+c.DockerSpawner.volumes = {
+    "jupyterhub-user-{username}": {
+        "bind": "/home/jovyan/work",
+        "mode": "rw",
+    },
+    "/opt/course": {
+        "bind": "/home/jovyan/work/course",
+        "mode": "ro",
+    },
+}
+```
+
+说明：
+
+- 用户工作目录可读写。
+- 课程目录只读，防止学生改动公共 Notebook。
+- 学生可以复制课程 Notebook 到自己的工作目录后修改。
+
+## 8. Notebook 资源管理
+
+后台维护实验资源：
+
+- 标题。
+- 描述。
+- 所属分类、课程、章节。
+- Notebook 文件。
+- JupyterHub 内部路径。
+- 难度。
+- 经验。
+- 排序。
+
+Spring Boot 上传 Notebook 后，需要同步到 JupyterHub 可读课程目录，例如：
+
+```text
+/opt/course/{courseCode}/{notebookName}.ipynb
+```
+
+## 9. 实验启动 URL
+
+后端根据实验配置生成：
+
+```text
+https://aibeginclass.com/hub/user-redirect/lab/tree/course/{courseCode}/{notebookName}.ipynb
+```
+
+前端新窗口打开该地址。
+
+## 10. 实验完成规则
+
+第一版采用用户主动完成：
+
+```http
+POST /api/jupyter/labs/{labId}/complete
+```
+
+后端：
+
+1. 校验用户登录。
+2. 校验实验存在。
+3. 校验用户等级。
+4. 标记 `lab_progress.completed=true`。
+5. 首次完成时发放经验。
+
+## 11. 安全注意事项
+
+- JupyterHub 必须通过 HTTPS 对外访问。
+- OAuth client secret 不写入前端。
+- JupyterHub 用户名必须由后端用户 ID 生成。
+- 课程目录只读挂载。
+- 用户目录独立卷。
+- Cookie SameSite、Secure 配置要与域名和 HTTPS 保持一致。
+
+## 12. 开发阶段本地运行
+
+本地或单服务器部署时，JupyterHub 可以作为独立服务运行：
+
+```text
+Spring Boot: http://localhost:8099
+Vue/Nginx: http://localhost:5173
+JupyterHub: http://localhost:8000
+MySQL: localhost:3306
+```
+
+需要保证：
+
+- JupyterHub 能访问 Spring Boot OAuth2 端点。
+- Spring Boot 中配置的 redirect_uri 与 JupyterHub 回调一致。
+- 浏览器能访问 JupyterHub 地址。
+
+## 13. 常见问题
+
+| 问题 | 处理 |
+| --- | --- |
+| OAuth 回调失败 | 检查 redirect_uri 是否完全一致 |
+| 用户重复登录异常 | 检查 username_key 和用户 ID 映射 |
+| Notebook 文件不存在 | 检查 `/opt/course` 挂载和后台路径 |
+| 学生文件丢失 | 检查 Docker volume 是否持久化 |
+| iframe 或弹窗打不开 | 检查 CSP、SameSite、HTTPS 配置 |

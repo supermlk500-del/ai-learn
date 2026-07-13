@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:python-ai-platform-test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: false
+  sql:
+    init:
+      mode: always
+      data-locations:
+        - classpath:db/data-h2.sql
+        - classpath:db/content-seed-h2.sql
+        - classpath:db/data-discussion-h2.sql
+
+app:
+  storage:
+    game-dir: target/test-game-content
+    question-asset-dir: target/test-question-assets
+  jupyterhub:
+    platform-base-url: http://localhost:8099
+  email:
+    enabled: false
+    debug: true

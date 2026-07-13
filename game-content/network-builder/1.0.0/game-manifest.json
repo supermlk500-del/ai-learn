@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "gameCode": "network-builder",
+  "name": "可视化构建神经网络",
+  "version": "1.0.0",
+  "runtime": "STATIC",
+  "entry": "index.html",
+  "viewport": { "width": 1440, "height": 900, "responsive": true },
+  "completion": { "mode": "GUIDED_STEPS", "passScore": 60 },
+  "permissions": { "camera": false, "microphone": false, "network": false }
+}

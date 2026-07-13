@@ -1,0 +1,253 @@
+{
+  "runId": "3828009647",
+  "generatedAt": "2026-07-12T03:47:10.733Z",
+  "target": {
+    "web": "http://localhost:5173",
+    "api": "http://localhost:8099",
+    "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+  },
+  "total": 19,
+  "passed": 18,
+  "failed": 1,
+  "consoleEvents": [],
+  "results": [
+    {
+      "id": "UI-AUTH-001",
+      "title": "注册路由展示独立学生注册页",
+      "status": "PASS",
+      "durationMs": 1530,
+      "actual": "http://localhost:5173/register"
+    },
+    {
+      "id": "UI-AUTH-002",
+      "title": "1366x768注册页无需滚动即可看全",
+      "status": "PASS",
+      "durationMs": 4,
+      "actual": {
+        "innerHeight": 768,
+        "scrollHeight": 768,
+        "innerWidth": 1366,
+        "scrollWidth": 1366
+      }
+    },
+    {
+      "id": "UI-AUTH-003",
+      "title": "返回按钮不覆盖注册卡片",
+      "status": "PASS",
+      "durationMs": 29,
+      "actual": {
+        "back": {
+          "x": 107,
+          "y": 36.515625,
+          "width": 1152,
+          "height": 32.390625
+        },
+        "card": {
+          "x": 107,
+          "y": 78.90625,
+          "width": 1152,
+          "height": 599.578125
+        }
+      }
+    },
+    {
+      "id": "UI-AUTH-004",
+      "title": "注册输入框高度一致且密码框未放大",
+      "status": "PASS",
+      "durationMs": 5,
+      "actual": [
+        {
+          "aria": "昵称",
+          "height": 40,
+          "width": 485.109375
+        },
+        {
+          "aria": "手机号",
+          "height": 40,
+          "width": 485.109375
+        },
+        {
+          "aria": "QQ 号",
+          "height": 40,
+          "width": 357.109375
+        },
+        {
+          "aria": "学校",
+          "height": 40,
+          "width": 485.109375
+        },
+        {
+          "aria": "学院",
+          "height": 40,
+          "width": 485.109375
+        },
+        {
+          "aria": "密码",
+          "height": 40,
+          "width": 485.109375
+        },
+        {
+          "aria": "验证码",
+          "height": 40,
+          "width": 485.109375
+        }
+      ]
+    },
+    {
+      "id": "UI-AUTH-005",
+      "title": "QQ输入框和发送验证码按钮同排且按钮较窄",
+      "status": "PASS",
+      "durationMs": 11,
+      "actual": {
+        "input": {
+          "x": 748.890625,
+          "y": 274.796875,
+          "width": 357.109375,
+          "height": 40
+        },
+        "button": {
+          "x": 1114,
+          "y": 274.796875,
+          "width": 120,
+          "height": 40
+        }
+      }
+    },
+    {
+      "id": "UI-AUTH-006",
+      "title": "注册表单只要求五项必填",
+      "status": "PASS",
+      "durationMs": 347,
+      "actual": [
+        "请输入昵称",
+        "请输入手机号",
+        "请输入 QQ 号",
+        "密码至少 6 位",
+        "请输入验证码"
+      ]
+    },
+    {
+      "id": "UI-AUTH-024",
+      "title": "登录页可切换到QQ验证码找回密码",
+      "status": "PASS",
+      "durationMs": 1066,
+      "actual": "重置密码表单可见"
+    },
+    {
+      "id": "UI-AUTH-007A",
+      "title": "验证码从QQ输入框右侧发送并反馈目标邮箱",
+      "status": "PASS",
+      "durationMs": 390,
+      "actual": {
+        "target": "628009647@qq.com",
+        "debugCode": "071301"
+      }
+    },
+    {
+      "id": "UI-AUTH-007B",
+      "title": "学校学院留空可完成注册并自动登录",
+      "status": "PASS",
+      "durationMs": 1714,
+      "actual": {
+        "studentId": 137,
+        "role": "STUDENT",
+        "level": 1,
+        "experience": 0
+      }
+    },
+    {
+      "id": "UI-HOME-001",
+      "title": "账号状态卡位于侧栏菜单上方",
+      "status": "PASS",
+      "durationMs": 17,
+      "actual": {
+        "statusY": 98,
+        "captionY": 217.03125,
+        "firstMenuY": 260.78125
+      }
+    },
+    {
+      "id": "UI-HOME-002",
+      "title": "推荐课程位于统计卡后、继续学习前",
+      "status": "PASS",
+      "durationMs": 16,
+      "actual": {
+        "statsY": 114,
+        "recommendedY": 221.421875,
+        "continueY": 529.75
+      }
+    },
+    {
+      "id": "UI-GUEST-001",
+      "title": "退出后成为游客且受限菜单引导登录",
+      "status": "PASS",
+      "durationMs": 627,
+      "actual": "http://localhost:5173/login"
+    },
+    {
+      "id": "UI-AUTH-017/018",
+      "title": "错误密码提示后可用正确密码登录",
+      "status": "PASS",
+      "durationMs": 2249,
+      "actual": "http://localhost:5173/"
+    },
+    {
+      "id": "UI-COURSE-001",
+      "title": "课程详情按章节展示配套学习资源",
+      "status": "PASS",
+      "durationMs": 271,
+      "actual": {
+        "resourceRows": 0,
+        "types": [
+          "VIDEO",
+          "QUESTION",
+          "LAB",
+          "GAME",
+          "CODE"
+        ]
+      }
+    },
+    {
+      "id": "UI-NAV-001",
+      "title": "学生七个主菜单均可操作且无页面异常",
+      "status": "PASS",
+      "durationMs": 2268,
+      "actual": "7/7菜单完成"
+    },
+    {
+      "id": "UI-RESP-001",
+      "title": "390x844移动端没有横向溢出",
+      "status": "PASS",
+      "durationMs": 1424,
+      "actual": {
+        "innerWidth": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "id": "UI-RESP-002",
+      "title": "1920x1080桌面端没有横向溢出",
+      "status": "PASS",
+      "durationMs": 1456,
+      "actual": {
+        "innerWidth": 1920,
+        "scrollWidth": 1920,
+        "innerHeight": 1080
+      }
+    },
+    {
+      "id": "UI-ADMIN-001",
+      "title": "管理员独立路由登录且后台菜单完整",
+      "status": "FAIL",
+      "durationMs": 6774,
+      "actual": "后台菜单切换后主标题被顶部栏遮挡: [{\"label\":\"AI 调用统计\",\"topbarBottom\":76,\"headingY\":-8}]"
+    },
+    {
+      "id": "UI-NFR-003",
+      "title": "浏览器无未处理错误和关键资源404",
+      "status": "PASS",
+      "durationMs": 0,
+      "actual": []
+    }
+  ]
+}

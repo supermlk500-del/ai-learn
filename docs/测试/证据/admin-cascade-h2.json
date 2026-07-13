@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-07-12T03:45:46.883Z",
+  "target": "http://localhost:8099",
+  "status": "PASS",
+  "deleted": {
+    "categoryId": 11,
+    "courseId": 11,
+    "chapterId": 408,
+    "resourceId": 4044
+  },
+  "remaining": {
+    "category": false,
+    "course": false,
+    "chapter": false,
+    "resource": false
+  }
+}

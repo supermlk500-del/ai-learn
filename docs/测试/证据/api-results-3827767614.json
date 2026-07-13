@@ -1,0 +1,452 @@
+{
+  "runId": "3827767614",
+  "startedTarget": "http://localhost:8099",
+  "generatedAt": "2026-07-12T03:42:49.589Z",
+  "total": 62,
+  "passed": 62,
+  "failed": 0,
+  "testUser": {
+    "nickname": "接口测试学生7614",
+    "phone": "13927767614",
+    "qq": "727767614",
+    "password": "[REDACTED]",
+    "school": "",
+    "college": ""
+  },
+  "results": [
+    {
+      "id": "API-001",
+      "title": "公开课程接口无需登录",
+      "status": "PASS",
+      "durationMs": 94,
+      "actual": "课程数=4"
+    },
+    {
+      "id": "SEC-001",
+      "title": "公开题目不泄露正确答案",
+      "status": "PASS",
+      "durationMs": 19,
+      "actual": "检查题目数=5"
+    },
+    {
+      "id": "SEC-002",
+      "title": "游客不能写入学习进度",
+      "status": "PASS",
+      "durationMs": 12,
+      "actual": "HTTP 403"
+    },
+    {
+      "id": "AUTH-010",
+      "title": "后端拒绝缺少必填字段的注册",
+      "status": "PASS",
+      "durationMs": 10,
+      "actual": "昵称不能为空"
+    },
+    {
+      "id": "AUTH-015",
+      "title": "QQ邮箱验证码发送",
+      "status": "PASS",
+      "durationMs": 10,
+      "actual": "{\"target\":\"727767614@qq.com\",\"debugCode\":\"538900\"}"
+    },
+    {
+      "id": "AUTH-007",
+      "title": "仅填写最小必填信息可注册并自动登录",
+      "status": "PASS",
+      "durationMs": 115,
+      "actual": "{\"userId\":136,\"role\":\"STUDENT\",\"level\":1,\"experience\":0}"
+    },
+    {
+      "id": "AUTH-012",
+      "title": "验证码不可重复使用",
+      "status": "PASS",
+      "durationMs": 8,
+      "actual": "验证码无效或已过期"
+    },
+    {
+      "id": "AUTH-018",
+      "title": "错误密码不能登录",
+      "status": "PASS",
+      "durationMs": 106,
+      "actual": "账号或密码错误"
+    },
+    {
+      "id": "AUTH-017",
+      "title": "手机号登录成功",
+      "status": "PASS",
+      "durationMs": 111,
+      "actual": "userId=136"
+    },
+    {
+      "id": "AUTH-017B",
+      "title": "QQ号登录成功",
+      "status": "PASS",
+      "durationMs": 107,
+      "actual": "userId=136"
+    },
+    {
+      "id": "AUTH-023",
+      "title": "access token不能冒充refresh token",
+      "status": "PASS",
+      "durationMs": 6,
+      "actual": "{\"code\":1,\"message\":\"refreshToken 无效\",\"data\":null}"
+    },
+    {
+      "id": "AUTH-022",
+      "title": "refresh token可换取新access token",
+      "status": "PASS",
+      "durationMs": 14,
+      "actual": "expiresIn=7200"
+    },
+    {
+      "id": "AUTH-020",
+      "title": "管理员账号登录成功",
+      "status": "PASS",
+      "durationMs": 8,
+      "actual": "adminId=99"
+    },
+    {
+      "id": "ADM-001",
+      "title": "学生token不能访问管理员接口",
+      "status": "PASS",
+      "durationMs": 6,
+      "actual": "HTTP 403"
+    },
+    {
+      "id": "ADM-002",
+      "title": "管理员仪表盘三组数据可读取",
+      "status": "PASS",
+      "durationMs": 42,
+      "actual": "{\"summary\":{\"trends\":[0,0,0,5,4,4,0],\"todayAnswers\":0,\"questionTotal\":5,\"videoTotal\":5,\"courseTotal\":4,\"todayAiCalls\":0,\"userTotal\":18,\"gameTotal\":3,\"todayLogin\":3,\"labTotal\":4},\"trendCount\":7,\"rankingCount\":10}"
+    },
+    {
+      "id": "ADM-003",
+      "title": "管理员可读取测试学生学习详情",
+      "status": "PASS",
+      "durationMs": 20,
+      "actual": "{\"courseProgress\":[{\"progress\":0,\"completedResources\":0,\"title\":\"线性回归入门\",\"totalResources\":10,\"categoryName\":\"机器学习\",\"id\":1},{\"progress\":0,\"completedResources\":0,\"title\":\"卷积神经网络图像识别\",\"totalResources\":5,\"categoryName\":\"深度学习\",\"id\":2},{\"progress\":0,\"completedResources\":0,\"title\":\"神经网络基础\",\"totalResources\":3,\"categoryName\":\"神经网络\",\"id\":3},{\"progress\":0,\"completedResources\":0,\"title\":\"Python 数据分析基础\",\"totalResources\":3,\"categoryName\":\"Python 基础\",\"id\":4}],\"experienceLogs\":[],\"gameAttempts\":[],\"stats\":{\"completedVideos\":0,\"completedResources\":0,\"gameAttempts\":0,\"completedGames\":0,\"aiCalls\":0,\"completedQuestions\":0,\"completedCodes\":0,\"rewardedResources\":0,\"questionAttempts\":0,\"correctAnswers\":0,\"completedLabs\":0},\"recentCompleted\":[],\"questionAttempts\":[],\"user\":{\"id\":136,\"qq\":\"727767614\",\"levelName\":\"..."
+    },
+    {
+      "id": "ADM-008",
+      "title": "等级配置可创建、修改和读取",
+      "status": "PASS",
+      "durationMs": 44,
+      "actual": "{\"createdId\":9,\"updatedName\":\"E2E等级已更新-3827767614\",\"pendingUpgradeVerification\":true}"
+    },
+    {
+      "id": "ADM-009",
+      "title": "奖励规则可修改、读取并恢复",
+      "status": "PASS",
+      "durationMs": 37,
+      "actual": "{\"ruleId\":1,\"modifiedAndRestored\":true}"
+    },
+    {
+      "id": "ADM-010",
+      "title": "系统设置可批量修改、读取并恢复",
+      "status": "PASS",
+      "durationMs": 35,
+      "actual": "{\"settingKey\":\"ai.provider\",\"modifiedAndRestored\":true}"
+    },
+    {
+      "id": "ADM-005A",
+      "title": "创建测试分类",
+      "status": "PASS",
+      "durationMs": 9,
+      "actual": "{\"id\":10,\"name\":\"E2E分类-3827767614\",\"parent_id\":null,\"level_required\":1,\"sort_order\":999,\"created_at\":\"2026-07-12T03:42:48.427+00:00\",\"updated_at\":\"2026-07-12T03:42:48.427+00:00\"}"
+    },
+    {
+      "id": "ADM-005A-U",
+      "title": "修改测试分类并读取验证",
+      "status": "PASS",
+      "durationMs": 15,
+      "actual": "{\"id\":10,\"name\":\"E2E分类已更新-3827767614\",\"parent_id\":null,\"level_required\":1,\"sort_order\":998,\"created_at\":\"2026-07-12T03:42:48.427+00:00\",\"updated_at\":\"2026-07-12T03:42:48.435+00:00\"}"
+    },
+    {
+      "id": "ADM-005B",
+      "title": "创建测试课程",
+      "status": "PASS",
+      "durationMs": 9,
+      "actual": "{\"id\":10,\"category_id\":10,\"category_name\":\"E2E分类已更新-3827767614\",\"title\":\"E2E课程-3827767614\",\"description\":\"自动化测试课程\",\"difficulty\":1,\"progress\":0,\"total_experience\":100,\"sort_order\":999,\"created_at\":\"2026-07-12T03:42:48.451+00:00\",\"updated_at\":\"2026-07-12T03:42:48.451+00:00\"}"
+    },
+    {
+      "id": "ADM-005B-U",
+      "title": "修改测试课程并读取验证",
+      "status": "PASS",
+      "durationMs": 18,
+      "actual": "{\"id\":10,\"categoryId\":10,\"categoryName\":\"E2E分类已更新-3827767614\",\"title\":\"E2E课程已更新-3827767614\",\"description\":\"自动化测试课程已更新\",\"difficulty\":1,\"progress\":0,\"totalExperience\":101,\"chapters\":[]}"
+    },
+    {
+      "id": "ADM-005C",
+      "title": "创建测试章节",
+      "status": "PASS",
+      "durationMs": 10,
+      "actual": "{\"id\":407,\"course_id\":10,\"title\":\"E2E章节-3827767614\",\"description\":\"自动化测试章节\",\"progress\":0,\"sort_order\":1,\"created_at\":\"2026-07-12T03:42:48.478+00:00\",\"updated_at\":\"2026-07-12T03:42:48.478+00:00\"}"
+    },
+    {
+      "id": "ADM-005C-U",
+      "title": "修改测试章节并读取验证",
+      "status": "PASS",
+      "durationMs": 13,
+      "actual": "{\"id\":407,\"title\":\"E2E章节已更新-3827767614\",\"description\":\"自动化测试章节已更新\",\"progress\":0,\"resources\":[]}"
+    },
+    {
+      "id": "ADM-006-VIDEO",
+      "title": "创建VIDEO配套资源",
+      "status": "PASS",
+      "durationMs": 14,
+      "actual": "{\"id\":4039,\"chapter_id\":407,\"type\":\"VIDEO\",\"title\":\"E2E-VIDEO-3827767614\",\"file_name\":\"e2e-video.mp4\",\"difficulty\":1,\"experience\":11,\"completed\":false,\"rewarded\":false,\"sort_order\":1,\"created_at\":\"2026-07-12T03:42:48.506+00:00\",\"updated_at\":\"2026-07-12T03:42:48.506+00:00\",\"file_resource_id\":null}"
+    },
+    {
+      "id": "ADM-006-QUESTION",
+      "title": "创建QUESTION配套资源",
+      "status": "PASS",
+      "durationMs": 10,
+      "actual": "{\"id\":4040,\"chapter_id\":407,\"type\":\"QUESTION\",\"title\":\"E2E-QUESTION-3827767614\",\"file_name\":null,\"difficulty\":1,\"experience\":7,\"completed\":false,\"rewarded\":false,\"sort_order\":2,\"created_at\":\"2026-07-12T03:42:48.514+00:00\",\"updated_at\":\"2026-07-12T03:42:48.514+00:00\",\"file_resource_id\":null,\"QUESTION_STEM\":\"2+2等于几？\",\"OPTION_A\":\"3\",\"OPTION_B\":\"4\",\"OPTION_C\":\"5\",\"OPTION_D\":\"6\",\"CORRECT_ANSWER\":\"B\",\"EXPLANATION\":\"2+2=4\"}"
+    },
+    {
+      "id": "ADM-006-GAME",
+      "title": "创建GAME配套资源",
+      "status": "PASS",
+      "durationMs": 8,
+      "actual": "{\"id\":4041,\"chapter_id\":407,\"type\":\"GAME\",\"title\":\"E2E-GAME-3827767614\",\"file_name\":\"/games/e2e\",\"difficulty\":1,\"experience\":13,\"completed\":false,\"rewarded\":false,\"sort_order\":3,\"created_at\":\"2026-07-12T03:42:48.523+00:00\",\"updated_at\":\"2026-07-12T03:42:48.523+00:00\",\"file_resource_id\":null}"
+    },
+    {
+      "id": "ADM-006-CODE",
+      "title": "创建CODE配套资源",
+      "status": "PASS",
+      "durationMs": 7,
+      "actual": "{\"id\":4042,\"chapter_id\":407,\"type\":\"CODE\",\"title\":\"E2E-CODE-3827767614\",\"file_name\":\"e2e.py\",\"difficulty\":1,\"experience\":17,\"completed\":false,\"rewarded\":false,\"sort_order\":4,\"created_at\":\"2026-07-12T03:42:48.531+00:00\",\"updated_at\":\"2026-07-12T03:42:48.531+00:00\",\"file_resource_id\":null}"
+    },
+    {
+      "id": "ADM-006-LAB",
+      "title": "创建LAB配套资源",
+      "status": "PASS",
+      "durationMs": 6,
+      "actual": "{\"id\":4043,\"chapter_id\":407,\"type\":\"LAB\",\"title\":\"E2E-LAB-3827767614\",\"file_name\":\"e2e.ipynb\",\"difficulty\":1,\"experience\":19,\"completed\":false,\"rewarded\":false,\"sort_order\":5,\"created_at\":\"2026-07-12T03:42:48.538+00:00\",\"updated_at\":\"2026-07-12T03:42:48.538+00:00\",\"file_resource_id\":null}"
+    },
+    {
+      "id": "ADM-006-U",
+      "title": "修改资源并通过类型接口读取验证",
+      "status": "PASS",
+      "durationMs": 54,
+      "actual": "{\"id\":4039,\"chapterId\":407,\"type\":\"VIDEO\",\"title\":\"E2E-VIDEO已更新-3827767614\",\"fileName\":\"e2e-video-updated.mp4\",\"fileResourceId\":null,\"difficulty\":1,\"experience\":11,\"sortOrder\":1,\"questionStem\":null,\"optionA\":null,\"optionB\":null,\"optionC\":null,\"optionD\":null,\"correctAnswer\":null,\"explanation\":null,\"lastScore\":null,\"completedAt\":\"\",\"lastLearnedAt\":\"\",\"completed\":false,\"rewarded\":false,\"locked\":false}"
+    },
+    {
+      "id": "GUEST-003",
+      "title": "课程详情按章节聚合五类配套资源",
+      "status": "PASS",
+      "durationMs": 9,
+      "actual": "[\"VIDEO\",\"QUESTION\",\"GAME\",\"CODE\",\"LAB\"]"
+    },
+    {
+      "id": "LEARN-009",
+      "title": "新建题目公开读取仍隐藏答案",
+      "status": "PASS",
+      "durationMs": 7,
+      "actual": "{\"id\":4040,\"chapterId\":407,\"type\":\"QUESTION\",\"title\":\"E2E-QUESTION-3827767614\",\"fileName\":null,\"fileResourceId\":null,\"difficulty\":1,\"experience\":7,\"sortOrder\":2,\"questionStem\":\"2+2等于几？\",\"optionA\":\"3\",\"optionB\":\"4\",\"optionC\":\"5\",\"optionD\":\"6\",\"correctAnswer\":null,\"explanation\":null,\"lastScore\":null,\"completedAt\":\"\",\"lastLearnedAt\":\"\",\"completed\":false,\"rewarded\":false,\"locked\":false}"
+    },
+    {
+      "id": "LEARN-006",
+      "title": "视频99%不发经验",
+      "status": "PASS",
+      "durationMs": 27,
+      "actual": "{\"message\":\"观看到 100% 后发放经验\",\"progress\":99,\"completed\":false}"
+    },
+    {
+      "id": "LEARN-007/008",
+      "title": "视频100%完成且经验只奖励一次",
+      "status": "PASS",
+      "durationMs": 70,
+      "actual": "{\"first\":{\"currentExperience\":11,\"experienceGained\":11,\"completed\":true,\"currentLevel\":99,\"rewarded\":true,\"levelName\":\"E2E等级已更新-3827767614\"},\"second\":{\"currentExperience\":11,\"experienceGained\":0,\"completed\":true,\"currentLevel\":99,\"rewarded\":false,\"levelName\":\"E2E等级已更新-3827767614\"},\"experience\":11,\"upgradedTo\":99,\"experienceConsumed\":false,\"temporaryLevelDeleted\":true}"
+    },
+    {
+      "id": "LEARN-013",
+      "title": "答题前AI解析应被限制",
+      "status": "PASS",
+      "durationMs": 8,
+      "actual": "请先提交答案，再获取 AI 解析"
+    },
+    {
+      "id": "LEARN-011/012",
+      "title": "答错不扣经验且答后可取AI解析",
+      "status": "PASS",
+      "durationMs": 32,
+      "actual": "{\"attempt\":{\"explanation\":\"2+2=4\",\"correct\":false,\"experienceGained\":0,\"correctAnswer\":\"B\"},\"explanation\":{\"provider\":\"KIMI\",\"explanation\":\"正确答案是 B。2+2=4\",\"status\":\"FALLBACK\",\"resourceId\":4040,\"correctAnswer\":\"B\"}}"
+    },
+    {
+      "id": "LEARN-010",
+      "title": "答对后发放一次题目经验",
+      "status": "PASS",
+      "durationMs": 23,
+      "actual": "{\"explanation\":\"2+2=4\",\"correct\":true,\"experienceGained\":7,\"correctAnswer\":\"B\"}"
+    },
+    {
+      "id": "LEARN-014/015",
+      "title": "游戏低分不完成，高分完成且只奖励一次",
+      "status": "PASS",
+      "durationMs": 57,
+      "actual": "{\"low\":{\"experienceGained\":0,\"gameScore\":59,\"completed\":false,\"durationSeconds\":30,\"message\":\"本轮得分未达到 60 分，请调整参数后再试\",\"bestScore\":59},\"high\":{\"currentLevel\":1,\"durationSeconds\":20,\"rewarded\":true,\"bestScore\":80,\"currentExperience\":31,\"levelName\":\"初学者\",\"completed\":true,\"gameScore\":80,\"experienceGained\":13}}"
+    },
+    {
+      "id": "LEARN-016",
+      "title": "代码资源经验只奖励一次",
+      "status": "PASS",
+      "durationMs": 38,
+      "actual": "experience=48"
+    },
+    {
+      "id": "LEARN-017",
+      "title": "实验可启动且完成经验只奖励一次",
+      "status": "PASS",
+      "durationMs": 51,
+      "actual": "{\"workspacePath\":\"/home/jovyan/course/e2e.ipynb\",\"workspace\":\"jupyterhub-user-136\",\"sessionStatus\":\"RUNNING\",\"persistence\":\"独立持久化工作目录\",\"launched\":true,\"oauth\":\"OIDC Authorization Code + one-time SSO ticket\",\"launchUrl\":\"http://localhost:8099/jupyter/sso?ticket=10405da0-c64f-4788-83de-afd69e459a07-8c870ef4-af2f-47e0-8120-b7af85fd6955\"}"
+    },
+    {
+      "id": "LEARN-018/019",
+      "title": "学习进度、经验流水和错题记录可查询",
+      "status": "PASS",
+      "durationMs": 26,
+      "actual": "{\"progress\":{\"questionAccuracy\":50,\"gameAttempts\":3,\"recentCompleted\":[{\"courseTitle\":\"E2E课程已更新-3827767614\",\"completedAt\":\"2026-07-12 11:42:48.893465\",\"id\":4043,\"title\":\"E2E-LAB-3827767614\",\"type\":\"LAB\",\"experience\":19,\"chapterTitle\":\"E2E章节已更新-3827767614\"},{\"courseTitle\":\"E2E课程已更新-3827767614\",\"completedAt\":\"2026-07-12 11:42:48.841457\",\"id\":4042,\"title\":\"E2E-CODE-3827767614\",\"type\":\"CODE\",\"experience\":17,\"chapterTitle\":\"E2E章节已更新-3827767614\"},{\"courseTitle\":\"E2E课程已更新-3827767614\",\"completedAt\":\"2026-07-12 11:42:48.801393\",\"id\":4041,\"title\":\"E2E-GAME-3827767614\",\"type\":\"GAME\",\"experience\":13,\"chapterTitle\":\"E2E章节已更新-3827767614\"},{\"courseTitle\":\"E2E课程已更新-3827767614\",\"completedAt\":\"2026-07-12 11:42:48.761823\",\"id\":4040,\"title\":\"E2E-QUESTION-3827767614\",\"type\":\"QUESTION\",\"experience\":7,\"chapterTi..."
+    },
+    {
+      "id": "LEARN-021",
+      "title": "排行榜按累计经验降序",
+      "status": "PASS",
+      "durationMs": 14,
+      "actual": "[{\"experience\":860,\"completedCourses\":0,\"rank\":1,\"level\":\"Lv.3\",\"nickname\":\"李同学\"},{\"experience\":67,\"completedCourses\":1,\"rank\":2,\"level\":\"Lv.1\",\"nickname\":\"接口测试学生7614\"},{\"experience\":9,\"completedCourses\":0,\"rank\":3,\"level\":\"Lv.1\",\"nickname\":\"GameCleanupVerify\"}]"
+    },
+    {
+      "id": "LEARN-022",
+      "title": "学生资料更新后可持久读取",
+      "status": "PASS",
+      "durationMs": 15,
+      "actual": "{\"id\":136,\"nickname\":\"已更新7614\",\"phone\":\"13927767614\",\"school\":\"测试学校\",\"college\":\"测试学院\",\"role\":\"STUDENT\",\"level\":1,\"experience\":67,\"levelName\":\"初学者\"}"
+    },
+    {
+      "id": "AUTH-024",
+      "title": "QQ验证码可正常重置本人密码",
+      "status": "PASS",
+      "durationMs": 326,
+      "actual": "{\"oldPasswordRejected\":true,\"newPasswordAccepted\":true}"
+    },
+    {
+      "id": "AI-001/002",
+      "title": "AI自由对话可创建、发送和读取历史",
+      "status": "PASS",
+      "durationMs": 29,
+      "actual": "{\"conversationId\":20,\"messageCount\":2}"
+    },
+    {
+      "id": "AI-003",
+      "title": "其他学生不能读取当前用户AI会话",
+      "status": "PASS",
+      "durationMs": 15,
+      "actual": "{\"code\":1,\"message\":\"AI 会话不存在或无权访问\",\"data\":null}"
+    },
+    {
+      "id": "AI-004",
+      "title": "AI会话删除后不再出现在列表",
+      "status": "PASS",
+      "durationMs": 14,
+      "actual": "remaining=1"
+    },
+    {
+      "id": "DISC-001/002",
+      "title": "讨论主题与回复闭环",
+      "status": "PASS",
+      "durationMs": 26,
+      "actual": "{\"topicId\":8,\"replyCount\":1}"
+    },
+    {
+      "id": "DISC-004",
+      "title": "空讨论内容应被拒绝",
+      "status": "PASS",
+      "durationMs": 8,
+      "actual": "标题不能为空"
+    },
+    {
+      "id": "ADM-011/012",
+      "title": "文件上传、信息、下载及学生越权",
+      "status": "PASS",
+      "durationMs": 74,
+      "actual": "{\"fileId\":12,\"info\":{\"fileType\":\"GENERAL\",\"relativePath\":\"2026-07-12/fc374fe3-c630-49a4-995d-88cbb75d8b40.txt\",\"mimeType\":\"text/plain\",\"extension\":\"txt\",\"storedName\":\"fc374fe3-c630-49a4-995d-88cbb75d8b40.txt\",\"originalName\":\"e2e-3827767614.txt\",\"id\":12,\"sizeBytes\":24},\"studentStatus\":403}"
+    },
+    {
+      "id": "ADM-013",
+      "title": "AI调用统计与日志可读取",
+      "status": "PASS",
+      "durationMs": 13,
+      "actual": "{\"summary\":{\"total\":5,\"tokenTotal\":313,\"byFeature\":[{\"count\":3,\"feature\":\"CHAT\"},{\"count\":2,\"feature\":\"QUESTION_EXPLANATION\"}],\"success\":0,\"fallback\":5,\"averageLatencyMs\":0},\"logCount\":5}"
+    },
+    {
+      "id": "CLEAN-LAB",
+      "title": "清理LAB测试资源",
+      "status": "PASS",
+      "durationMs": 7,
+      "actual": "{\"deleted\":true,\"id\":4043}"
+    },
+    {
+      "id": "CLEAN-CODE",
+      "title": "清理CODE测试资源",
+      "status": "PASS",
+      "durationMs": 4,
+      "actual": "{\"deleted\":true,\"id\":4042}"
+    },
+    {
+      "id": "CLEAN-GAME",
+      "title": "清理GAME测试资源",
+      "status": "PASS",
+      "durationMs": 5,
+      "actual": "{\"deleted\":true,\"id\":4041}"
+    },
+    {
+      "id": "CLEAN-QUESTION",
+      "title": "清理QUESTION测试资源",
+      "status": "PASS",
+      "durationMs": 7,
+      "actual": "{\"deleted\":true,\"id\":4040}"
+    },
+    {
+      "id": "CLEAN-VIDEO",
+      "title": "清理VIDEO测试资源",
+      "status": "PASS",
+      "durationMs": 6,
+      "actual": "{\"deleted\":true,\"id\":4039}"
+    },
+    {
+      "id": "CLEAN-CHAPTER",
+      "title": "清理测试章节",
+      "status": "PASS",
+      "durationMs": 5,
+      "actual": "{\"deleted\":true,\"id\":407}"
+    },
+    {
+      "id": "CLEAN-COURSE",
+      "title": "清理测试课程",
+      "status": "PASS",
+      "durationMs": 6,
+      "actual": "{\"deleted\":true,\"id\":10}"
+    },
+    {
+      "id": "CLEAN-CATEGORY",
+      "title": "清理测试分类",
+      "status": "PASS",
+      "durationMs": 6,
+      "actual": "{\"deleted\":true,\"id\":10}"
+    },
+    {
+      "id": "ADM-004",
+      "title": "管理员物理删除测试学生",
+      "status": "PASS",
+      "durationMs": 13,
+      "actual": "{\"deleted\":true,\"id\":136}"
+    },
+    {
+      "id": "ADM-004B",
+      "title": "物理删除后的账号不能登录",
+      "status": "PASS",
+      "durationMs": 6,
+      "actual": "账号或密码错误"
+    }
+  ]
+}

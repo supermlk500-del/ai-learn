@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>前向传播与反向传播体验</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+    <main>
+        <!-- 游戏3：前向传播与反向传播体验 -->
+        <section id="game3" class="game-section">
+            <h2>前向传播与反向传播体验</h2>
+            <div class="game3-container">
+                <div class="game3-controls">
+                    <h3>参数设置</h3>
+                    <div class="image-selection">
+                        <label>
+                            <input type="radio" name="image" value="cat" checked>
+                            <img src="assets/cat.jpg" alt="猫" width="80" height="80">
+                            <span>猫</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="image" value="rabbit">
+                            <img src="assets/rabbit.jpg" alt="兔子" width="80" height="80">
+                            <span>兔子</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="image" value="elephant">
+                            <img src="assets/elephant.jpg" alt="大象" width="80" height="80">
+                            <span>大象</span>
+                        </label>
+                    </div>
+                    <button onclick="startRecognition()">开始识别</button>
+                    <button onclick="backwardPropagation()" style="display: none;" id="backward-btn">反向传播</button>
+                </div>
+                <div class="game3-visualization">
+                    <h3>神经网络处理过程</h3>
+                    <canvas id="recognition-canvas" width="600" height="300"></canvas>
+                    <div class="game3-result">
+                        <h3>识别结果</h3>
+                        <div id="recognition-result">
+                            <p>请选择一张图片并点击"开始识别"按钮</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>神经网络探秘游戏 &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="/games/platform-game-sdk.js"></script>
+    <script src="/games/builtin-adapter.js" data-mode="backprop"></script>
+</body>
+</html>

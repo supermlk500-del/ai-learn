@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>线性回归与损失函数可视化教学界面</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 使用工作区内的本地 UMD 构建（离线/内网可用） -->
+    <script src="./chart.umd.js"></script>
+    <!-- 缩放/平移插件（用于图表缩放与平移交互） -->
+    <script src="./chartjs-plugin-zoom.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>线性函数与损失函数可视化教学界面</h1>
+        <div id="function-display">当前线性函数公式: y = <span id="param-a-val">1.0</span>x + <span id="param-b-val">0.0</span></div>
+        <!-- 游戏切换按钮容器 -->
+        <div class="game-mode-buttons">
+            <button id="game1-btn" type="button">游戏1</button>
+            <button id="game2-btn" type="button">游戏2</button>
+            <button id="free-btn" type="button">自由探索模式</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 左侧坐标系区域 -->
+        <section class="chart-container">
+            <h2>线性函数: y = kx + b</h2>
+            <canvas id="linearFunctionChart"></canvas>
+        </section>
+
+        <!-- 右侧坐标系区域 -->
+        <section class="chart-container">
+            <h2>损失函数 (均方误差)</h2>
+            <canvas id="lossFunctionChart"></canvas>
+            <!-- 缩放控件（浮于图表右上角） -->
+            <div class="chart-zoom-controls" aria-hidden="false">
+                <button id="zoom-in-btn" type="button">＋</button>
+                <button id="zoom-out-btn" type="button">－</button>
+                <button id="reset-zoom-btn" type="button">重置</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部控制面板和说明区域 -->
+    <footer>
+        <div class="controls-panel">
+            <div class="control-group">
+                <label for="slider-a">参数 a (斜率):</label>
+                <input type="range" id="slider-a" min="-10" max="10" step="0.1" value="1.0">
+                <input class="param-value" id="slider-a-value" type="number" step="0.1" value="1.0" style="width:70px;">
+            </div>
+            <div class="control-group">
+                <label for="slider-b">参数 b (截距):</label>
+                <input type="range" id="slider-b" min="-100" max="100" step="0.1" value="0.0">
+                <input class="param-value" id="slider-b-value" type="number" step="0.1" value="0.0" style="width:70px;">
+            </div>
+            <div class="control-group">
+                <label>模式选择:</label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <button id="undo-btn" type="button">上一步</button>
+                    <button id="clear-btn" type="button">清屏</button>
+                    <span id="mode-indicator" style="margin-left:8px;color:#0056b3;font-weight:bold;"></span>
+                </div>
+            </div>
+           
+           
+        </div>
+        <div class="description-area">
+           
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="/games/platform-game-sdk.js"></script>
+    <script src="/games/builtin-adapter.js" data-mode="linear"></script>
+</body>
+</html>

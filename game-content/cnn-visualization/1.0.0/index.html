@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D CNN Interactive Visualization</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="jquery.min.js"></script>
+    <script src="three.min.js"></script>
+    <script src="TrackballControls.js"></script>
+    <script src="tween.min.js"></script>
+    <script src="tf.min.js"></script>
+    <script src="tensorspace.min.js"></script>
+    <script src="stats.min.js"></script>
+    <script src="signature_pad.min.js"></script>
+    <!-- We'll use these libraries but not all may be needed -->
+</head>
+<body>
+    <div id="container">
+        <div id="control-panel">
+            <button id="extract-features" class="btn">提取特征</button>
+            <button id="process-features" class="btn">处理特征</button>
+            <button id="adjust-params" class="btn">重新调整参数</button>
+            <button id="reset" class="btn">重置</button>
+
+            <div class="slider-container">
+                <label for="speed-slider">动画速度:</label>
+                <input type="range" id="speed-slider" min="1" max="5" value="3">
+                <span id="speed-value">3</span> <input type="number" id="speed-input" min="1" max="5" value="3" style="width: 50px;">
+            </div>
+        </div>
+
+        <div id="scene-container">
+            <canvas id="cnn-canvas"></canvas>
+            <div id="info-panel">
+                <h3>当前步骤: <span id="current-step">等待开始</span></h3>
+                <div id="step-description">
+                    <p>点击"提取特征"按钮开始卷积和池化过程</p>
+                </div>
+                <div id="probability-display" class="hidden">
+                    <h4>分类概率:</h4>
+                    <div class="probability-bar-container">
+                        <div class="probability-label">猫:</div>
+                        <div class="probability-bar"><div class="probability-fill" id="cat-prob" style="width: 0%"></div></div>
+                        <span class="probability-value" id="cat-value">0%</span>
+                    </div>
+                    <div class="probability-bar-container">
+                        <div class="probability-label">狗:</div>
+                        <div class="probability-bar"><div class="probability-fill" id="dog-prob" style="width: 0%"></div></div>
+                        <span class="probability-value" id="dog-value">0%</span>
+                    </div>
+                    <div class="probability-bar-container">
+                        <div class="probability-label">海豚:</div>
+                        <div class="probability-bar"><div class="probability-fill" id="dolphin-prob" style="width: 0%"></div></div>
+                        <span class="probability-value" id="dolphin-value">0%</span>
+                    </div>
+                    <div class="probability-bar-container">
+                        <div class="probability-label">大象:</div>
+                        <div class="probability-bar"><div class="probability-fill" id="elephant-prob" style="width: 0%"></div></div>
+                        <span class="probability-value" id="elephant-value">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // 全局禁用beforeunload事件，防止切换页面时出现未保存提示
+        (function() {
+            // 移除所有现有的beforeunload事件监听器
+            const originalAddEventListener = window.addEventListener;
+            window.addEventListener = function(type, listener, options) {
+                if (type === 'beforeunload') {
+                    console.log('阻止添加beforeunload事件监听器');
+                    return;
+                }
+                return originalAddEventListener.call(this, type, listener, options);
+            };
+            
+            // 覆盖onbeforeunload属性
+            Object.defineProperty(window, 'onbeforeunload', {
+                get: function() {
+                    return null;
+                },
+                set: function() {
+                    console.log('阻止设置onbeforeunload属性');
+                }
+            });
+            
+            // 添加一个最终的beforeunload事件监听器，确保不显示提示
+            originalAddEventListener.call(window, 'beforeunload', function(e) {
+                // 直接返回null，不显示提示
+                return null;
+            });
+        })();
+    </script>
+    <script src="/games/platform-game-sdk.js"></script>
+    <script src="/games/builtin-adapter.js" data-mode="cnn"></script>
+</body>
+</html>

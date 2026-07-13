@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-07-12T03:19:32.768Z",
+  "target": "http://localhost:8100",
+  "note": "observed=true表示成功复现缺陷，不表示测试通过。",
+  "observedDefects": 4,
+  "results": [
+    {
+      "id": "BUG-001",
+      "title": "任意QQ验证码可重置其他手机号账号",
+      "observed": true,
+      "durationMs": 530,
+      "detail": {
+        "victimAccount": "13626371439",
+        "verificationTarget": "8226371439@qq.com",
+        "resetResponse": {
+          "code": 0,
+          "message": "success",
+          "data": {
+            "reset": true
+          }
+        },
+        "oldPasswordRejected": true,
+        "attackerPasswordAccepted": true,
+        "severity": "致命"
+      }
+    },
+    {
+      "id": "BUG-002",
+      "title": "注册接口接受非法手机号和QQ格式",
+      "observed": true,
+      "durationMs": 138,
+      "detail": {
+        "acceptedPhone": "abc-26371439",
+        "acceptedQq": "x26371439",
+        "userId": 102,
+        "severity": "一般"
+      }
+    },
+    {
+      "id": "BUG-003",
+      "title": "找回密码接口接受少于6位的新密码",
+      "observed": true,
+      "durationMs": 361,
+      "detail": {
+        "acceptedPasswordLength": 1,
+        "loginSucceeded": true,
+        "severity": "严重"
+      }
+    },
+    {
+      "id": "BUG-004",
+      "title": "不存在的课程返回成功空数据",
+      "observed": true,
+      "durationMs": 55,
+      "detail": {
+        "httpStatus": 200,
+        "response": {
+          "code": 0,
+          "message": "success",
+          "data": null
+        },
+        "severity": "一般"
+      }
+    }
+  ]
+}

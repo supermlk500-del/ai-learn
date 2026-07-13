@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "gameCode": "lenet",
+  "name": "LeNet 手写数字识别",
+  "version": "1.0.0",
+  "runtime": "STATIC",
+  "entry": "lenet.html",
+  "viewport": { "width": 1280, "height": 760, "responsive": true },
+  "completion": { "mode": "PREDICTION", "passScore": 60 },
+  "permissions": { "camera": false, "microphone": false, "network": false }
+}

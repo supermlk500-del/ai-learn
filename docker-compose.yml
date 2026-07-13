@@ -1,0 +1,135 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: python-ai-platform-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${DB_NAME:-python_ai_platform_new}
+      TZ: Asia/Shanghai
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+08:00
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/src/main/resources/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./backend/src/main/resources/db/platform-seed-mysql.sql:/docker-entrypoint-initdb.d/02-platform-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: ai-domain-platform-backend
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-python_ai_platform_new}
+      DB_USER: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      CORS_ALLOWED_ORIGINS: ${PUBLIC_BASE_URL:-http://localhost}
+      UPLOAD_DIR: /data/uploads
+      GAME_STORAGE_DIR: /data/games
+      QUESTION_ASSET_DIR: /data/question-assets
+      QQ_MAIL_USERNAME: ${QQ_MAIL_USERNAME:-}
+      QQ_MAIL_AUTH_CODE: ${QQ_MAIL_AUTH_CODE:-}
+      EMAIL_ENABLED: ${EMAIL_ENABLED:-true}
+      EMAIL_DEBUG: ${EMAIL_DEBUG:-false}
+      KIMI_API_KEY: ${KIMI_API_KEY:-}
+      KIMI_BASE_URL: ${KIMI_BASE_URL:-https://api.moonshot.ai/v1}
+      KIMI_MODEL: ${KIMI_MODEL:-moonshot-v1-8k}
+      OAUTH2_ISSUER: ${PUBLIC_BASE_URL:-http://localhost}
+      PLATFORM_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost}
+      JUPYTERHUB_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost}/hub
+      JUPYTERHUB_CLIENT_ID: ${JUPYTERHUB_CLIENT_ID:-jupyterhub}
+      JUPYTERHUB_CLIENT_SECRET: ${JUPYTERHUB_CLIENT_SECRET:-jupyterhub-local-secret}
+      JUPYTERHUB_REDIRECT_URI: ${PUBLIC_BASE_URL:-http://localhost}/hub/oauth_callback
+    expose:
+      - "8099"
+    volumes:
+      - backend_uploads:/data/uploads
+      - ./game-content:/data/games
+      - ./question-assets:/data/question-assets
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: ai-domain-platform-web
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-80}:80"
+    volumes:
+      - ./game-content:/data/games:ro
+      - ./question-assets:/data/question-assets:ro
+    depends_on:
+      - backend
+      - face-service
+      - jupyterhub
+
+  face-service:
+    build:
+      context: ./face-service
+    container_name: ai-domain-platform-face-service
+    restart: unless-stopped
+    environment:
+      FACE_DATA_DIR: /data
+      FACE_MAX_IMAGE_BYTES: 10485760
+    expose:
+      - "8001"
+    volumes:
+      - face_data:/data
+
+  jupyterhub:
+    build:
+      context: ./jupyterhub
+      dockerfile: Dockerfile
+    container_name: python-ai-platform-jupyterhub
+    restart: unless-stopped
+    expose:
+      - "8000"
+    environment:
+      JUPYTERHUB_CLIENT_ID: ${JUPYTERHUB_CLIENT_ID:-jupyterhub}
+      JUPYTERHUB_CLIENT_SECRET: ${JUPYTERHUB_CLIENT_SECRET:-jupyterhub-local-secret}
+      JUPYTERHUB_CALLBACK_URL: ${PUBLIC_BASE_URL:-http://localhost}/hub/oauth_callback
+      OAUTH2_AUTHORIZE_URL: ${PUBLIC_BASE_URL:-http://localhost}/oauth2/authorize
+      OAUTH2_TOKEN_URL: http://backend:8099/oauth2/token
+      OAUTH2_USERINFO_URL: http://backend:8099/userinfo
+      DOCKER_NETWORK_NAME: ${DOCKER_NETWORK_NAME:-new-ai_default}
+      JUPYTERLAB_IMAGE: ${JUPYTERLAB_IMAGE:-python-ai-platform-jupyterlab:local}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - jupyterhub_data:/data
+    depends_on:
+      mysql:
+        condition: service_healthy
+      backend:
+        condition: service_started
+      jupyterlab-image:
+        condition: service_completed_successfully
+
+  jupyterlab-image:
+    build:
+      context: ./jupyterhub
+      dockerfile: Dockerfile.lab
+    image: python-ai-platform-jupyterlab:local
+    command: ["bash", "-lc", "exit 0"]
+
+volumes:
+  mysql_data:
+  jupyterhub_data:
+  backend_uploads:
+  face_data:

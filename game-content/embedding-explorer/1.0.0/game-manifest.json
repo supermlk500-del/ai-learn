@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "gameCode": "embedding-explorer",
+  "name": "Embedding 高维向量探索",
+  "version": "1.0.0",
+  "runtime": "STATIC",
+  "entry": "index.html",
+  "viewport": { "width": 1440, "height": 900, "responsive": true },
+  "completion": { "mode": "GUIDED_STEPS", "passScore": 60 },
+  "permissions": { "camera": false, "microphone": false, "network": false }
+}

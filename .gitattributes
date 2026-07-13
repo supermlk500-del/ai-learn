@@ -1,0 +1,21 @@
+* text=auto eol=lf
+
+*.sh text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sql text eol=lf
+
+*.bytes -text
+*.bin -text
+*.db -text
+*.gif -text
+*.ico -text
+*.jpeg -text
+*.jpg -text
+*.mv.db -text
+*.mp4 -text
+*.png -text
+*.tsv -text
+*.webp -text
+*.xlsx -text

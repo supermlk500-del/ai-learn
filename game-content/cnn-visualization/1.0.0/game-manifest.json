@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "gameCode": "cnn-visualization",
+  "name": "卷积神经网络特征提取",
+  "version": "1.0.0",
+  "runtime": "STATIC",
+  "entry": "index.html",
+  "viewport": { "width": 1440, "height": 900, "responsive": true },
+  "completion": { "mode": "PIPELINE", "passScore": 100 },
+  "permissions": { "camera": false, "microphone": false, "network": false }
+}

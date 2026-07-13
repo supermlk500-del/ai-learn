@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "gameCode": "face-recognition",
+  "name": "人脸识别训练实验",
+  "version": "1.0.0",
+  "runtime": "SERVICE",
+  "entry": "index.html",
+  "serviceUrl": "/game-services/face",
+  "viewport": { "width": 1280, "height": 800, "responsive": true },
+  "completion": { "mode": "RECOGNITION_SUCCESS", "passScore": 100 },
+  "permissions": { "camera": false, "microphone": false, "network": true }
+}

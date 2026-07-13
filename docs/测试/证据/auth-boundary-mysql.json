@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-07-12T03:41:32.573Z",
+  "target": "http://localhost:8100",
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "id": "AUTH-009",
+      "title": "注册密码少于6位被后端拒绝",
+      "status": "PASS",
+      "actual": "密码至少需要 6 位"
+    },
+    {
+      "id": "AUTH-011",
+      "title": "错误验证码被拒绝",
+      "status": "PASS",
+      "actual": "验证码无效或已过期"
+    },
+    {
+      "id": "AUTH-013",
+      "title": "重复手机号被拒绝",
+      "status": "PASS",
+      "actual": "手机号或 QQ 已注册"
+    },
+    {
+      "id": "AUTH-014",
+      "title": "并发注册仍拒绝重复QQ",
+      "status": "PASS",
+      "actual": [
+        {
+          "status": 500
+        },
+        {
+          "status": 200,
+          "code": 0,
+          "message": "success"
+        }
+      ]
+    },
+    {
+      "id": "AUTH-016",
+      "title": "同QQ一分钟内重复发送验证码被限流",
+      "status": "PASS",
+      "actual": "验证码发送过于频繁，请 1 分钟后再试"
+    },
+    {
+      "id": "NFR-007",
+      "title": "伪造JWT不能访问受限接口",
+      "status": "PASS",
+      "actual": "HTTP 403"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "gameCode": "backpropagation",
+  "name": "前向传播与反向传播体验",
+  "version": "1.0.0",
+  "runtime": "STATIC",
+  "entry": "index.html",
+  "viewport": { "width": 1280, "height": 820, "responsive": true },
+  "completion": { "mode": "OBJECTIVE", "passScore": 100 },
+  "permissions": { "camera": false, "microphone": false, "network": false }
+}

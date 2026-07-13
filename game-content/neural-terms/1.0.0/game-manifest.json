@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "gameCode": "neural-terms",
+  "name": "神经网络术语挑战",
+  "version": "1.0.0",
+  "runtime": "STATIC",
+  "entry": "index.html",
+  "viewport": { "width": 1280, "height": 800, "responsive": true },
+  "completion": { "mode": "ALL_CORRECT", "passScore": 100 },
+  "permissions": { "camera": false, "microphone": false, "network": false }
+}

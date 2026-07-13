@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神经网络术语挑战</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+
+    <main>
+        <!-- 游戏1：神经网络术语识别 -->
+        <section id="game1" class="game-section">
+            <h2>神经网络术语挑战</h2>
+            <div class="game1-container">
+                <div class="game1-question">
+                    <p>这些数字代表神经网络的<span class="fill-blank" data-correct="权重">___</span>？</p>
+                </div>
+                <div class="game1-visualization">
+                    <canvas id="terms-canvas" width="800" height="350"></canvas>
+                </div>
+                <div class="game1-labels">
+                    <div class="layer-label">
+                        <span class="fill-blank" data-correct="输入">___</span>层
+                    </div>
+                    <div class="layer-label">
+                        <span class="fill-blank" data-correct="隐藏">___</span>层
+                    </div>
+                    <div class="layer-label">
+                        <span class="fill-blank" data-correct="输出">___</span>层
+                    </div>
+                </div>
+                <div class="game1-feedback" id="game1-feedback"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>神经网络探秘游戏 &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="/games/platform-game-sdk.js"></script>
+    <script src="/games/builtin-adapter.js" data-mode="terms"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可视化构建神经网络</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+
+
+    <main>
+        <!-- 游戏2：可视化构建神经网络 -->
+        <section id="game2" class="game-section">
+            <div class="game-header">
+                <h2>可视化构建神经网络</h2>
+            </div>
+            <div class="game2-container">
+                <div class="game2-controls">
+                    <h3>网络参数设置</h3>
+                    
+                    <!-- 🏗️ 核心架构 -->
+                    <div class="control-section">
+                        <h4>🏗️ 核心架构</h4>
+                        <div class="input-group">
+                            <label>层管理：</label>
+                            <button id="add-layer-btn">+ 增加层</button>
+                            <button id="remove-layer-btn">- 减少层</button>
+                        </div>
+                        <div class="input-group">
+                            <label>输入层神经元数：</label>
+                            <input type="number" id="input-neurons" min="1" value="4">
+                        </div>
+                        <div id="hidden-layers-config">
+                            <!-- 隐藏层神经元数配置将动态生成 -->
+                        </div>
+                        <div class="input-group">
+                            <label>输出层神经元数：</label>
+                            <input type="number" id="output-neurons" min="1" value="2">
+                        </div>
+
+                    </div>
+                    
+                    <!-- 🎨 连接边样式 -->
+                    <div class="control-section">
+                        <h4>🎨 连接边样式</h4>
+                        <div class="input-group">
+                            <label for="default-edge-color">默认边色：</label>
+                            <input type="color" id="default-edge-color" value="#666666">
+                        </div>
+                        <div class="input-group">
+                            <label for="edge-width">基础边宽：</label>
+                            <input type="range" id="edge-width" min="1" max="10" value="2">
+                        </div>
+                        <div class="input-group">
+                            <label for="edge-opacity">基础透明度：</label>
+                            <input type="range" id="edge-opacity" min="0.1" max="1" step="0.1" value="0.7">
+                        </div>
+                        <div class="input-group">
+                            <label><input type="checkbox" id="use-bezier-curves"> 使用曲线连接</label>
+                        </div>
+                    </div>
+                    
+                    <!-- 🔘 节点样式 -->
+                    <div class="control-section">
+                        <h4>🔘 节点样式</h4>
+                        <div class="input-group">
+                            <label for="node-diameter">节点直径：</label>
+                            <input type="range" id="node-diameter" min="10" max="50" value="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="node-color">节点颜色：</label>
+                            <input type="color" id="node-color" value="#87CEFA">
+                        </div>
+                        <div class="input-group">
+                            <label for="node-border-color">节点边框色：</label>
+                            <input type="color" id="node-border-color" value="#333333">
+                        </div>
+                    </div>
+                    
+                    <!-- 📐 布局样式 -->
+                    <div class="control-section">
+                        <h4>📐 布局样式</h4>
+                        <div class="input-group">
+                            <label for="layer-spacing">层间距：</label>
+                            <input type="range" id="layer-spacing" min="50" max="300" value="150">
+                        </div>
+                        <div class="input-group">
+                            <label for="direction">绘图方向：</label>
+                            <select id="direction">
+                                <option value="horizontal">水平</option>
+                                <option value="vertical">垂直</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label><input type="checkbox" id="show-layer-labels" checked> 显示层标签</label>
+                        </div>
+                        <div class="input-group">
+                            <label for="show-arrowheads">显示箭头：</label>
+                            <select id="show-arrowheads">
+                                <option value="none">无</option>
+                                <option value="empty">空心</option>
+                                <option value="solid">实心</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- ⚙️ 高级模式 -->
+                    <div class="control-section">
+                        <h4>⚙️ 高级设置</h4>
+                        <div class="input-group">
+                            <label><input type="checkbox" id="advanced-mode"> 打开高级模式</label>
+                        </div>
+                        <div id="advanced-features" style="display: none;">
+                            <div class="input-group">
+                                <label><input type="checkbox" id="show-bias-units"> 显示偏置单元</label>
+                            </div>
+                            <div class="input-group">
+                                <label><input type="checkbox" id="edge-width-proportional"> 宽度映射权重</label>
+                            </div>
+                            <div class="input-group">
+                                <label><input type="checkbox" id="edge-opacity-proportional"> 透明度映射权重</label>
+                            </div>
+                            <div class="input-group">
+                                <label><input type="checkbox" id="edge-color-proportional"> 颜色映射权重</label>
+                            </div>
+                            <div class="input-group">
+                                <label for="positive-edge-color">正权重颜色：</label>
+                                <input type="color" id="positive-edge-color" value="#FF0000">
+                            </div>
+                            <div class="input-group">
+                                <label for="negative-edge-color">负权重颜色：</label>
+                                <input type="color" id="negative-edge-color" value="#0000FF">
+                            </div>
+                            <div class="input-group">
+                                <button id="random-weights-btn">随机化初始权重</button>
+                            </div>
+                            <div class="input-group" style="color: #666; font-size: 0.9rem; margin-top: 1rem;">
+                                <p>提示：该内容您可能暂时还未学习，这里仅仅作为展示扩展</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 💎 输出操作 -->
+                    <div class="control-section">
+                        <h4>💎 输出操作</h4>
+                        <div class="input-group">
+                            <button id="download-svg-btn">下载SVG</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="game2-visualization">
+                    <h3>神经网络可视化</h3>
+                    <div id="network-svg-container">
+                        <svg id="network-svg"></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <script src="d3.min.js"></script>
+    <script src="script.js"></script>
+    <script src="/games/platform-game-sdk.js"></script>
+    <script src="/games/builtin-adapter.js" data-mode="builder"></script>
+</body>
+</html>
