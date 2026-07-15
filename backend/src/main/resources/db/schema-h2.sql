@@ -409,6 +409,18 @@ CREATE TABLE IF NOT EXISTS file_resource (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS content_migration_record (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    migration_key VARCHAR(200) NOT NULL UNIQUE,
+    content_type VARCHAR(30) NOT NULL,
+    target_id BIGINT,
+    source_path VARCHAR(500),
+    source_hash VARCHAR(128),
+    details_json CLOB,
+    applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS discussion_topic (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     course_id BIGINT NOT NULL,

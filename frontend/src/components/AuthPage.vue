@@ -1,7 +1,7 @@
 <template>
   <main class="classic-auth-page" :class="{ 'register-auth-page': pageType === 'register' }">
     <button class="classic-auth-back" type="button" @click="router.push('/')">
-      <ArrowLeftOutlined /> 返回学习平台
+      <ArrowLeftOutlined /> 返回官网
     </button>
 
     <section class="classic-auth-card" :class="{ 'is-register': pageType === 'register', 'is-admin': isAdmin }">
@@ -77,7 +77,7 @@
           <a-button class="classic-register-submit" type="primary" size="large" html-type="submit" :loading="submitting">注册</a-button>
           <div class="classic-register-guest">
             <p>先看看平台内容</p>
-            <a-button block size="large" @click="router.push('/')">访客模式</a-button>
+            <a-button block size="large" @click="enterGuestMode">访客模式</a-button>
           </div>
           <p class="classic-auth-switch">已有账号？<button type="button" @click="router.push('/login')">立即登录</button></p>
         </a-form>
@@ -103,7 +103,7 @@
 
         <div v-if="!isAdmin && pageType === 'login' && !resetMode" class="classic-guest-entry">
           <span>快速体验平台</span>
-          <a-button block size="large" @click="router.push('/')">访客模式</a-button>
+          <a-button block size="large" @click="enterGuestMode">访客模式</a-button>
         </div>
         <p v-if="isAdmin" class="classic-admin-tip"><SafetyCertificateOutlined /> 仅授权管理员可进入</p>
       </section>
@@ -127,7 +127,7 @@ import {
   SafetyCertificateOutlined
 } from '@ant-design/icons-vue'
 import { apiPost } from '../api'
-import { saveAuthSession } from '../authStorage'
+import { clearAuthSession, saveAuthSession } from '../authStorage'
 
 const props = defineProps<{
   pageType: 'login' | 'register'
@@ -192,7 +192,7 @@ async function login() {
     }
     saveSession(result)
     message.success('登录成功')
-    await router.replace(result.user?.role === 'ADMIN' ? '/admin' : '/')
+    await router.replace(result.user?.role === 'ADMIN' ? '/admin' : '/learn')
   } catch (error: any) {
     message.error(error?.message || '登录失败，请检查账号和密码')
   } finally {
@@ -231,7 +231,7 @@ async function register() {
     const result: any = await apiPost('/api/auth/register', registerForm)
     saveSession(result)
     message.success('注册成功，欢迎开始学习')
-    await router.replace('/')
+    await router.replace('/learn')
   } catch (error: any) {
     message.error(error?.message || '注册失败，请检查填写内容')
   } finally {
@@ -255,5 +255,10 @@ async function resetPassword() {
 
 function saveSession(result: any) {
   saveAuthSession(isAdmin.value ? 'admin' : 'student', result)
+}
+
+function enterGuestMode() {
+  clearAuthSession('student')
+  void router.push('/learn')
 }
 </script>

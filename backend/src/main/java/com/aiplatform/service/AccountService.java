@@ -141,23 +141,24 @@ public class AccountService {
     @Transactional
     public Map<String, Object> register(RegisterRequest request) {
         validateRegisterRequest(request);
+        String phone = normalizePhone(request.phone);
         String qq = normalizeQq(request.qq);
         validateCode(qq, request.emailCode, "REGISTER");
-        ensureUnique(request.phone, qq);
+        ensureUnique(phone, qq);
 
         jdbc.update("""
                         INSERT INTO sys_user(nickname, phone, qq, school, college, password_hash, role, level, experience, level_name, created_at, updated_at)
                         VALUES(?, ?, ?, ?, ?, ?, 'STUDENT', 1, 0, '初学者', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
-                        """,
+                """,
                 request.nickname,
-                request.phone,
+                phone,
                 qq,
                 request.school,
                 request.college,
                 passwordEncoder.encode(request.password)
         );
         markCodeUsed(qq, request.emailCode, "REGISTER");
-        UserProfile user = userByAccount(request.phone);
+        UserProfile user = userByAccount(phone);
         return tokenResponse(user);
     }
 
@@ -171,6 +172,8 @@ public class AccountService {
         if (request.phone == null || request.phone.isBlank()) {
             throw new IllegalArgumentException("手机号不能为空");
         }
+        normalizePhone(request.phone);
+        normalizeQq(request.qq);
         if (request.password == null || request.password.isBlank()) {
             throw new IllegalArgumentException("密码不能为空");
         }
@@ -181,21 +184,44 @@ public class AccountService {
 
     @Transactional
     public Map<String, Object> resetPassword(ResetPasswordRequest request) {
-        String account = request.account == null || request.account.isBlank() ? request.qq : request.account;
-        String verifyQq = request.qq == null || request.qq.isBlank() ? account : request.qq;
-        String qq = normalizeQq(verifyQq);
-        validateCode(qq, request.emailCode, "RESET_PASSWORD");
-
-        int updated = jdbc.update(
-                "UPDATE sys_user SET password_hash = ?, updated_at = CURRENT_TIMESTAMP WHERE phone = ? OR qq = ?",
-                passwordEncoder.encode(request.password),
-                account,
-                normalizeQq(account)
-        );
-        if (updated == 0) {
-            throw new IllegalArgumentException("账号不存在");
+        if (request == null) {
+            throw new IllegalArgumentException("重置密码信息不能为空");
         }
-        markCodeUsed(qq, request.emailCode, "RESET_PASSWORD");
+        String account = request.account == null || request.account.isBlank() ? request.qq : request.account.trim();
+        if (account == null || account.isBlank()) {
+            throw new IllegalArgumentException("登录账号不能为空");
+        }
+        if (request.password == null || request.password.isBlank()) {
+            throw new IllegalArgumentException("新密码不能为空");
+        }
+        if (request.password.length() < 6) {
+            throw new IllegalArgumentException("密码至少需要 6 位");
+        }
+
+        String requestedQq = normalizeQq(request.qq);
+        String accountLookup = account.contains("@") ? normalizeQq(account) : account;
+        List<ResetTarget> targets = jdbc.query(
+                "SELECT id, qq FROM sys_user WHERE phone = ? OR qq = ? ORDER BY id",
+                (rs, rowNum) -> new ResetTarget(rs.getLong("id"), rs.getString("qq")),
+                account,
+                accountLookup
+        );
+        if (targets.size() != 1) {
+            throw new IllegalArgumentException("账号与 QQ 号不匹配");
+        }
+        ResetTarget target = targets.get(0);
+        String ownerQq = normalizeQq(target.qq());
+        if (!ownerQq.equals(requestedQq)) {
+            throw new IllegalArgumentException("账号与 QQ 号不匹配");
+        }
+
+        validateCode(ownerQq, request.emailCode, "RESET_PASSWORD");
+        jdbc.update(
+                "UPDATE sys_user SET password_hash = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+                passwordEncoder.encode(request.password),
+                target.id()
+        );
+        markCodeUsed(ownerQq, request.emailCode, "RESET_PASSWORD");
         return Map.of("reset", true);
     }
 
@@ -452,7 +478,25 @@ public class AccountService {
         }
         String trimmed = value.trim();
         int atIndex = trimmed.indexOf('@');
-        return atIndex > 0 ? trimmed.substring(0, atIndex) : trimmed;
+        if (atIndex >= 0 && !trimmed.substring(atIndex).equalsIgnoreCase("@qq.com")) {
+            throw new IllegalArgumentException("QQ 邮箱格式不正确");
+        }
+        String qq = atIndex > 0 ? trimmed.substring(0, atIndex) : trimmed;
+        if (!qq.matches("[1-9]\\d{4,11}")) {
+            throw new IllegalArgumentException("QQ 号格式不正确");
+        }
+        return qq;
+    }
+
+    private String normalizePhone(String value) {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException("手机号不能为空");
+        }
+        String phone = value.trim();
+        if (!phone.matches("1[3-9]\\d{9}")) {
+            throw new IllegalArgumentException("手机号格式不正确");
+        }
+        return phone;
     }
 
     private String normalizePurpose(String purpose) {
@@ -487,5 +531,8 @@ public class AccountService {
         public String nickname;
         public String school;
         public String college;
+    }
+
+    private record ResetTarget(long id, String qq) {
     }
 }

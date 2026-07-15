@@ -57,8 +57,9 @@ async function computedAudit(page) {
       sidebar: style('.sidebar'),
       activeNav: style('.side-item.active'),
       levelCard: style('.level-card'),
+      accountEntry: style('.account-entry'),
       firstTag: style('.main .ant-tag'),
-      firstCard: style('.main .ant-card'),
+      firstCard: style('.main .dashboard-stat-card, .main .recommended-course-card, .main .ant-card'),
       progress: style('.main .ant-progress-bg'),
       primaryButton: style('.main .ant-btn-primary'),
       searchButton: style('.topbar .ant-input-search-button'),
@@ -80,27 +81,46 @@ async function computedAudit(page) {
   browser = await chromium.launch({ headless: true, executablePath: edge })
   const result = { generatedAt: new Date().toISOString(), checks: [] }
 
-  const studentView = await openSession(browser, student, '/', { width: 1366, height: 768 })
+  const studentView = await openSession(browser, student, '/learn', { width: 1366, height: 768 })
   const studentAudit = await computedAudit(studentView.page)
   assert(studentAudit.body.backgroundColor === 'rgb(248, 250, 252)', `页面背景错误: ${studentAudit.body.backgroundColor}`)
   assert(studentAudit.sidebar.backgroundColor === 'rgb(255, 255, 255)', `边栏背景错误: ${studentAudit.sidebar.backgroundColor}`)
   assert(studentAudit.activeNav.backgroundColor === 'rgb(241, 245, 249)', `激活导航背景错误: ${studentAudit.activeNav.backgroundColor}`)
   assert(studentAudit.activeNav.color === 'rgb(15, 23, 42)', `激活导航文字错误: ${studentAudit.activeNav.color}`)
   assert(studentAudit.activeNav.backgroundImage === 'none', `激活导航仍有渐变: ${studentAudit.activeNav.backgroundImage}`)
-  assert(['rgba(0, 0, 0, 0)', 'rgb(255, 255, 255)'].includes(studentAudit.levelCard.backgroundColor), `等级区背景过重: ${studentAudit.levelCard.backgroundColor}`)
-  assert(studentAudit.levelCard.backgroundImage === 'none', `等级区仍有渐变: ${studentAudit.levelCard.backgroundImage}`)
+  assert(studentAudit.levelCard === null, '侧栏仍残留已要求删除的等级卡')
+  assert(studentAudit.accountEntry !== null, '顶部账号状态入口不存在')
   assert(studentAudit.progress.backgroundColor === 'rgb(37, 99, 235)', `进度条不是科技蓝: ${studentAudit.progress.backgroundColor}`)
   assert(studentAudit.primaryButton.backgroundColor === 'rgb(37, 99, 235)', `主按钮不是科技蓝: ${studentAudit.primaryButton.backgroundColor}`)
   assert(studentAudit.searchButton.backgroundColor === 'rgb(37, 99, 235)' && studentAudit.searchButton.color === 'rgb(255, 255, 255)', `搜索按钮不是科技蓝: ${JSON.stringify(studentAudit.searchButton)}`)
   assert(studentAudit.allTagBackgrounds.every((color) => color === 'rgb(241, 245, 249)'), `标签背景未统一: ${studentAudit.allTagBackgrounds.join(',')}`)
   assert(studentAudit.allTagColors.every((color) => color === 'rgb(100, 116, 139)'), `标签文字未统一: ${studentAudit.allTagColors.join(',')}`)
+  assert(studentAudit.firstCard !== null, '首页没有可审计的内容卡片')
   assert(studentAudit.firstCard.borderColor === 'rgb(226, 232, 240)', `卡片边框错误: ${studentAudit.firstCard.borderColor}`)
   assert(studentAudit.dimensions.scrollWidth <= studentAudit.dimensions.innerWidth + 2, '1366视口出现横向溢出')
+  await studentView.page.locator('.account-entry').hover()
+  await studentView.page.locator('.topbar-level-detail').waitFor({ state: 'visible', timeout: 5000 })
+  const levelPopoverAudit = await studentView.page.evaluate(() => {
+    const detail = getComputedStyle(document.querySelector('.topbar-level-detail'))
+    const progress = getComputedStyle(document.querySelector('.topbar-level-detail .ant-progress-bg'))
+    return {
+      backgroundColor: detail.backgroundColor,
+      backgroundImage: detail.backgroundImage,
+      progressColor: progress.backgroundColor,
+      hasProfileAction: [...document.querySelectorAll('.topbar-level-detail button')].some((node) => node.textContent.includes('个人中心')),
+      hasLogoutAction: [...document.querySelectorAll('.topbar-level-detail button')].some((node) => node.textContent.includes('退出登录'))
+    }
+  })
+  assert(['rgba(0, 0, 0, 0)', 'rgb(255, 255, 255)'].includes(levelPopoverAudit.backgroundColor), `等级悬浮层背景过重: ${levelPopoverAudit.backgroundColor}`)
+  assert(levelPopoverAudit.backgroundImage === 'none', `等级悬浮层仍有渐变: ${levelPopoverAudit.backgroundImage}`)
+  assert(levelPopoverAudit.progressColor === 'rgb(37, 99, 235)', `等级悬浮层进度条颜色错误: ${levelPopoverAudit.progressColor}`)
+  assert(levelPopoverAudit.hasProfileAction && levelPopoverAudit.hasLogoutAction, '等级悬浮层缺少个人中心或退出登录入口')
+  await studentView.page.mouse.move(600, 500)
   await studentView.page.screenshot({ path: path.join(evidenceDir, '07-minimal-home-1366.png'), fullPage: true })
-  result.checks.push({ view: 'student-1366', status: 'PASS', computed: studentAudit })
+  result.checks.push({ view: 'student-1366', status: 'PASS', computed: studentAudit, levelPopover: levelPopoverAudit })
 
   await studentView.page.getByText('课程学习', { exact: true }).click()
-  await studentView.page.locator('.course-card').first().getByRole('button', { name: '进入课程' }).click()
+  await studentView.page.locator('.catalog-course-card').first().getByRole('button', { name: '进入课程' }).click()
   const courseAudit = await studentView.page.evaluate(() => {
     const hero = getComputedStyle(document.querySelector('.detail-hero'))
     const tags = [...document.querySelectorAll('.detail-hero .ant-tag')].map((node) => {
@@ -123,7 +143,7 @@ async function computedAudit(page) {
   result.checks.push({ view: 'student-1920', status: 'PASS', computed: wideAudit })
   await studentView.context.close()
 
-  const mobileView = await openSession(browser, student, '/', { width: 390, height: 844 })
+  const mobileView = await openSession(browser, student, '/learn', { width: 390, height: 844 })
   const mobileAudit = await computedAudit(mobileView.page)
   assert(mobileAudit.body.backgroundColor === 'rgb(248, 250, 252)', '移动端背景色错误')
   assert(mobileAudit.activeNav.backgroundColor === 'rgb(241, 245, 249)', '移动端激活导航颜色错误')

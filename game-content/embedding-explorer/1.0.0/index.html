@@ -22,7 +22,7 @@
 
   <meta name="author" content="Daniel Smilkov, Nikhil Thorat, Charles Nicholson, Big Picture">
 
-  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
   
   <script>/**
  * @license
@@ -4914,12 +4914,7 @@ process.umask = function() { return 0; };
 },{}]},{},[1])(1)
 });
 </script><script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'UA-46457317-5', 'auto');
+  window.ga = window.ga || function() {};
 </script><script>//~~WEBPATH~~javascript/closure/base.js
 var fa;
 //~~WEBPATH~~javascript/closure/deps.js
@@ -7706,11 +7701,6 @@ this.scrollTarget.scrollTop+this.scrollTarget.offsetHeight>=this.scrollTarget.sc
 
 
 
-
-
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic,500,500italic,700,700italic">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,700">
 
 
 
@@ -13391,11 +13381,10 @@ Polymer({is:"vz-projector-app",properties:{pageViewLogging:{type:Boolean,value:!
   </style>
 
 <body>
-  <vz-projector-app documentation-link="https://www.tensorflow.org/get_started/embedding_viz" bug-report-link="https://github.com/tensorflow/tensorflow/issues" serving-mode="demo" projector-config-json-path="oss_data/oss_demo_projector_config.json" page-view-logging>
+  <vz-projector-app documentation-link="https://www.tensorflow.org/get_started/embedding_viz" bug-report-link="https://github.com/tensorflow/tensorflow/issues" serving-mode="demo" projector-config-json-path="oss_data/oss_demo_projector_config.json">
   </vz-projector-app>
 
   <script src="/games/platform-game-sdk.js"></script>
   <script src="/games/builtin-adapter.js" data-mode="embedding"></script>
 </body>
 </html>
-

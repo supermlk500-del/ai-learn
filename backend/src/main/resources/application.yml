@@ -53,8 +53,9 @@ app:
     refresh-token-seconds: 604800
   storage:
     upload-dir: ${UPLOAD_DIR:uploads-new}
-    game-dir: ${GAME_STORAGE_DIR:../game-content}
-    question-asset-dir: ${QUESTION_ASSET_DIR:../question-assets}
+    game-dir: ${GAME_STORAGE_DIR:game-content}
+    question-asset-dir: ${QUESTION_ASSET_DIR:question-assets}
+    legacy-content-dir: ${LEGACY_CONTENT_DIR:legacy-content}
   content-import:
     max-archive-entries: ${CONTENT_MAX_ARCHIVE_ENTRIES:2000}
     max-uncompressed-bytes: ${CONTENT_MAX_UNCOMPRESSED_BYTES:1073741824}

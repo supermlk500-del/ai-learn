@@ -26,8 +26,8 @@ function data(response) {
 (async () => {
   token = data(await request('POST', '/api/auth/login', { account: 'admin', password: 'admin' })).accessToken
   categoryId = Number(data(await request('POST', '/api/admin/categories', { name: `CASCADE-${runId}`, levelRequired: 1, sortOrder: 999 })).id)
-  courseId = Number(data(await request('POST', '/api/admin/courses', { categoryId, title: `CASCADE-${runId}`, description: '级联删除测试', difficulty: 1, totalExperience: 1, sortOrder: 999 })).id)
-  chapterId = Number(data(await request('POST', '/api/admin/chapters', { courseId, title: `CASCADE-${runId}`, description: '级联删除测试', sortOrder: 1 })).id)
+  courseId = Number(data(await request('POST', '/api/admin/courses', { courseCode: `cascade-course-${runId}`, categoryId, title: `CASCADE-${runId}`, description: '级联删除测试', difficulty: 1, totalExperience: 1, sortOrder: 999 })).id)
+  chapterId = Number(data(await request('POST', '/api/admin/chapters', { chapterCode: `cascade-chapter-${runId}`, courseId, title: `CASCADE-${runId}`, description: '级联删除测试', sortOrder: 1 })).id)
   resourceId = Number(data(await request('POST', '/api/admin/resources', { chapterId, type: 'CODE', title: `CASCADE-${runId}`, fileName: 'cascade.py', difficulty: 1, experience: 1, sortOrder: 1 })).id)
   data(await request('DELETE', `/api/admin/categories/${categoryId}`))
 

@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-07-15T02:44:39.574Z",
+  "target": "http://127.0.0.1:18100",
+  "note": "observed=true表示成功复现缺陷；只有 observedDefects=0 才算安全回归通过。",
+  "observedDefects": 0,
+  "results": [
+    {
+      "id": "BUG-001",
+      "title": "任意QQ验证码可重置其他手机号账号",
+      "observed": false,
+      "durationMs": 159,
+      "detail": "越权重置被正确拒绝: {\"code\":1,\"message\":\"账号与 QQ 号不匹配\",\"data\":null}"
+    },
+    {
+      "id": "BUG-002",
+      "title": "注册接口接受非法手机号和QQ格式",
+      "observed": false,
+      "durationMs": 6,
+      "detail": "{\"code\":1,\"message\":\"QQ 号格式不正确\",\"data\":null}"
+    },
+    {
+      "id": "BUG-003",
+      "title": "找回密码接口接受少于6位的新密码",
+      "observed": false,
+      "durationMs": 167,
+      "detail": "短密码已被正确拒绝: {\"code\":1,\"message\":\"密码至少需要 6 位\",\"data\":null}"
+    },
+    {
+      "id": "BUG-004",
+      "title": "不存在的课程返回成功空数据",
+      "observed": false,
+      "durationMs": 65,
+      "detail": "接口已正确返回失败: HTTP 404 {\"code\":1,\"message\":\"课程不存在\",\"data\":null}"
+    }
+  ],
+  "status": "PASS"
+}

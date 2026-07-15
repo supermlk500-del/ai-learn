@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-07-14T01:34:41.281Z",
+  "backendUser": {
+    "id": 1,
+    "nickname": "李同学",
+    "role": "STUDENT"
+  },
+  "studentSessionCleared": true,
+  "legacySessionCleared": true,
+  "adminSessionPreserved": true,
+  "firstAccount": "游客",
+  "refreshAccount": "游客",
+  "meCallsAfterGuest": 0,
+  "status": "PASS"
+}

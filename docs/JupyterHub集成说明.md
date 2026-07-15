@@ -216,3 +216,16 @@ MySQL: localhost:3306
 | Notebook 文件不存在 | 检查 `/opt/course` 挂载和后台路径 |
 | 学生文件丢失 | 检查 Docker volume 是否持久化 |
 | iframe 或弹窗打不开 | 检查 CSP、SameSite、HTTPS 配置 |
+
+## 14. 旧版课程 Notebook 迁移
+
+本次已迁入并挂载 4 份课程 Notebook：
+
+- `linear_regression_tutorial.ipynb`
+- `CNNImage.ipynb`
+- `MLPNumber.ipynb`
+- `ShakespereRNN001.ipynb`
+
+`tools/prepare_legacy_content_bundle.py` 会清空旧执行输出、补充稳定单元 ID，并同步到 `jupyterhub/course/`。`Dockerfile.lab` 已安装 TensorFlow；CNN 优先使用本地 CIFAR-10 缓存，缺失时使用 sklearn 内置 digits，RNN 优先使用本地 Shakespeare 缓存，缺失时使用内置文本，因此服务器无外网也能完成实验。
+
+2026-07-15 已验证 4 份 Notebook 全量执行无单元错误，并验证 Spring Boot 一次性 SSO、JupyterHub OAuth2、学生独立容器和课程目录只读挂载。更新 Notebook 后必须重建 `python-ai-platform-jupyterlab:local` 并重新执行四份实验。

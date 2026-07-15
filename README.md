@@ -9,7 +9,7 @@
 ```text
 new-ai/
 |- backend/              Spring Boot API、OAuth2、题库与游戏业务
-|- frontend/             Vue 3 学生端、/admin 管理端和 Nginx
+|- frontend/             Vue 3 官网、/learn 学生端、/admin 管理端和 Nginx
 |- face-service/         人脸识别 FastAPI/OpenCV 独立服务
 |- game-content/         八个内置游戏及活动版本
 |- question-assets/      题目图片持久化目录
@@ -40,7 +40,7 @@ npm install
 npm run dev
 ```
 
-前端地址：`http://localhost:5173`。Vite 代理 `/api`、`/games` 和 `/question-assets` 到后端。
+前端地址：`http://localhost:5173`。公开官网位于 `/`，学生学习平台位于 `/learn`；Vite 代理 `/api`、`/games` 和 `/question-assets` 到后端。
 
 本地 H2 演示账号：
 
@@ -77,9 +77,26 @@ mvn spring-boot:run -Dspring-boot.run.profiles=mysql
 1. `schema.sql`
 2. `platform-seed-mysql.sql`
 
-默认部署不写入示例课程。需要演示数据时，再手动执行 `data-mysql.sql`、`data-discussion-mysql.sql` 和 `content-seed-mysql.sql`。
+`schema.sql` 不再创建或切换固定库名，而是在 Compose 通过 `MYSQL_DATABASE`（与后端 `DB_NAME` 相同）选中的数据库中建表；因此自定义 `DB_NAME` 也能完成空库初始化。
 
-已有数据库先执行 `migration-v2-question-game.sql`，详见 [数据迁移方案.md](docs/数据迁移方案.md)。
+默认部署不写入课程。需要迁入旧版完整课程时，使用版本化 `legacy-content/` 内容包和管理员迁移接口；`content-seed-mysql.sql` 仅保留为历史测试夹具。
+
+已有数据库先执行 `migration-v2-question-game.sql` 和 `migration-v3-legacy-content.sql`，详见 [旧版课程内容迁移操作手册.md](docs/旧版课程内容迁移操作手册.md) 与 [数据迁移方案.md](docs/数据迁移方案.md)。
+
+## 旧版课程内容迁移
+
+当前内容包包含 4 门课程、13 章、22 个资源、50 道题、5 个题组、4 个 Notebook、4 份 Python 代码、1 个视频和 8 个小游戏。
+
+内容包生成器将 Notebook、Python 和清单统一写为 UTF-8 无 BOM、LF 行尾，保证 Windows 生成后提交到 Linux 服务器时文件哈希不漂移。
+
+管理员登录后先执行：
+
+```http
+GET /api/admin/migrations/legacy-content/preview
+POST /api/admin/migrations/legacy-content
+```
+
+迁移可重复执行，不会重复创建内容。成功后应为 123 条迁移登记、9 个文件映射且 `orphanManagedFiles=0`。已有同哈希上传文件会原路径复用，因此应通过迁移登记和下载哈希验收，不能只统计 `uploads-new/legacy` 目录。服务器操作和回滚步骤以迁移手册为准。
 
 ## 完整服务器部署
 

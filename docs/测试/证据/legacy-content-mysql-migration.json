@@ -1,0 +1,120 @@
+{
+    "generatedAt":  "2026-07-15T11:09:03.0914551+08:00",
+    "target":  "http://127.0.0.1:18100",
+    "databaseName":  "python_ai_platform_qa",
+    "databaseTimeZone":  "+08:00",
+    "preview":  {
+                    "valid":  true,
+                    "bundleVersion":  "2026.07.15",
+                    "summary":  {
+                                    "categoryCount":  4,
+                                    "courseCount":  4,
+                                    "chapterCount":  13,
+                                    "assetCount":  9,
+                                    "videoCount":  1,
+                                    "questionCount":  50,
+                                    "questionSetCount":  5,
+                                    "labCount":  4,
+                                    "codeCount":  4,
+                                    "gameCount":  8
+                                },
+                    "issues":  [
+
+                               ],
+                    "legacyContentDirectory":  "D:\\lhr\\Desktop\\ai\\new-ai\\legacy-content",
+                    "gameDirectory":  "D:\\lhr\\Desktop\\ai\\new-ai\\game-content",
+                    "registeredRecords":  0,
+                    "existingTarget":  {
+                                           "courses":  0,
+                                           "chapters":  0,
+                                           "resources":  0,
+                                           "questions":  0,
+                                           "questionSets":  0,
+                                           "games":  0
+                                       },
+                    "excluded":  [
+                                     {
+                                         "path":  "机器学习/afebd7bde1427acde9c30032c2112747.mp4",
+                                         "reason":  "与线性回归.mp4 的 SHA-256 完全相同，按内容去重"
+                                     },
+                                     {
+                                         "path":  "scr/linear_regression/linear_regression_tutorial2.ipynb",
+                                         "reason":  "内容实际为 Hello World、两数求和和飞机游戏，不属于线性回归课程"
+                                     },
+                                     {
+                                         "path":  "scr/linear_regression/linear_regression_tutorial2.py",
+                                         "reason":  "与同名 Notebook 一样属于误放的混合演示代码"
+                                     },
+                                     {
+                                         "path":  "小游戏目录中的 start_server.py、ZIP、README、CNAME、编辑器文档",
+                                         "reason":  "仅用于旧版本地开发或发布，不是浏览器运行资源"
+                                     }
+                                 ]
+                },
+    "first":  {
+                  "migrated":  true,
+                  "bundleVersion":  "2026.07.15",
+                  "statistics":  {
+                                     "file.created":  9,
+                                     "category.created":  4,
+                                     "course.created":  4,
+                                     "chapter.created":  13,
+                                     "resource.created":  22,
+                                     "question.created":  50,
+                                     "questionSet.created":  5,
+                                     "gameDefinition.created":  8,
+                                     "gameVersion.created":  8
+                                 },
+                  "adoptedExisting":  [
+
+                                      ],
+                  "database":  {
+                                   "legacyCourses":  4,
+                                   "legacyChapters":  13,
+                                   "legacyResources":  22,
+                                   "legacyQuestions":  50,
+                                   "legacyQuestionSets":  5,
+                                   "legacyFiles":  9,
+                                   "orphanManagedFiles":  0,
+                                   "legacyGames":  8
+                               },
+                  "registeredRecords":  123,
+                  "message":  "旧版课程内容迁移完成；再次执行会更新同一批业务数据，不会重复创建"
+              },
+    "second":  {
+                   "migrated":  true,
+                   "bundleVersion":  "2026.07.15",
+                   "statistics":  {
+                                      "file.updated":  9,
+                                      "category.updated":  4,
+                                      "course.updated":  4,
+                                      "chapter.updated":  13,
+                                      "resource.updated":  22,
+                                      "question.updated":  50,
+                                      "questionSet.updated":  5,
+                                      "gameDefinition.updated":  8,
+                                      "gameVersion.updated":  8
+                                  },
+                   "adoptedExisting":  [
+
+                                       ],
+                   "database":  {
+                                    "legacyCourses":  4,
+                                    "legacyChapters":  13,
+                                    "legacyResources":  22,
+                                    "legacyQuestions":  50,
+                                    "legacyQuestionSets":  5,
+                                    "legacyFiles":  9,
+                                    "orphanManagedFiles":  0,
+                                    "legacyGames":  8
+                                },
+                   "registeredRecords":  123,
+                   "message":  "旧版课程内容迁移完成；再次执行会更新同一批业务数据，不会重复创建"
+               },
+    "physicalFileVerification":  {
+                                     "status":  "PASS",
+                                     "verifiedFiles":  9,
+                                     "sha256Matched":  true,
+                                     "lineEndings":  "Notebook 与清单固定 UTF-8 LF"
+                                 }
+}

@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import PlatformApp from './PlatformApp.vue'
 import AuthPage from './components/AuthPage.vue'
+import HomePage from './components/HomePage.vue'
 import { getAccessToken } from './authStorage'
 
 const router = createRouter({
@@ -8,6 +9,11 @@ const router = createRouter({
   routes: [
     {
       path: '/',
+      name: 'website-home',
+      component: HomePage
+    },
+    {
+      path: '/learn',
       name: 'student-platform',
       component: PlatformApp,
       props: { area: 'student' }

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-07-12T03:46:25.362Z",
-  "target": "http://localhost:8100",
+  "generatedAt": "2026-07-15T02:44:41.400Z",
+  "target": "http://127.0.0.1:18100",
   "status": "PASS",
   "deleted": {
-    "categoryId": 9,
-    "courseId": 9,
-    "chapterId": 406,
-    "resourceId": 4024
+    "categoryId": 6,
+    "courseId": 6,
+    "chapterId": 15,
+    "resourceId": 28
   },
   "remaining": {
     "category": false,

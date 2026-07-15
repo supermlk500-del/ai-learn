@@ -280,7 +280,7 @@ async function main() {
   await test('ADM-005B', '创建测试课程', async () => {
     assert(categoryId, '分类创建失败')
     const created = data(await request('POST', '/api/admin/courses', { token: adminToken, body: {
-      categoryId, title: `E2E课程-${runId}`, description: '自动化测试课程', difficulty: 1, totalExperience: 100, sortOrder: 999
+      courseCode: `e2e-course-${runId}`, categoryId, title: `E2E课程-${runId}`, description: '自动化测试课程', difficulty: 1, totalExperience: 100, sortOrder: 999
     } }))
     courseId = Number(created.id)
     assert(courseId > 0, `课程ID无效: ${compact(created)}`)
@@ -299,7 +299,7 @@ async function main() {
   await test('ADM-005C', '创建测试章节', async () => {
     assert(courseId, '课程创建失败')
     const created = data(await request('POST', '/api/admin/chapters', { token: adminToken, body: {
-      courseId, title: `E2E章节-${runId}`, description: '自动化测试章节', sortOrder: 1
+      chapterCode: `e2e-chapter-${runId}`, courseId, title: `E2E章节-${runId}`, description: '自动化测试章节', sortOrder: 1
     } }))
     chapterId = Number(created.id)
     assert(chapterId > 0, `章节ID无效: ${compact(created)}`)

@@ -54,6 +54,7 @@ export function clearAuthSession(scope = authScopeFromPath()) {
   localStorage.removeItem(keys[scope].accessToken)
   localStorage.removeItem(keys[scope].refreshToken)
   localStorage.removeItem(keys[scope].role)
+  clearLegacySession()
 }
 
 function migrateLegacySession(scope: AuthScope) {

@@ -488,13 +488,13 @@ select {
 }
 
 .side-item.active {
-  color: var(--workspace-primary);
-  background: var(--workspace-soft-blue);
-  box-shadow: inset 3px 0 0 var(--workspace-primary);
+  color: var(--workspace-text);
+  background: var(--workspace-soft);
+  box-shadow: none;
 }
 
 .side-item.active .anticon {
-  color: var(--workspace-primary);
+  color: var(--workspace-text);
 }
 
 .sidebar-ai-entry {

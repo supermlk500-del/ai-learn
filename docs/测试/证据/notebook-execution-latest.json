@@ -1,0 +1,35 @@
+{
+    "generatedAt":  "2026-07-15T10:51:35.2077271+08:00",
+    "image":  "python-ai-platform-jupyterlab:local",
+    "status":  "PASS",
+    "notebooks":  [
+                      {
+                          "name":  "CNNImage.ipynb",
+                          "nonEmptyCodeCells":  1,
+                          "executedCodeCells":  1,
+                          "errorOutputs":  0,
+                          "sizeBytes":  30008
+                      },
+                      {
+                          "name":  "linear_regression_tutorial.ipynb",
+                          "nonEmptyCodeCells":  7,
+                          "executedCodeCells":  7,
+                          "errorOutputs":  0,
+                          "sizeBytes":  65684
+                      },
+                      {
+                          "name":  "MLPNumber.ipynb",
+                          "nonEmptyCodeCells":  1,
+                          "executedCodeCells":  1,
+                          "errorOutputs":  0,
+                          "sizeBytes":  55610
+                      },
+                      {
+                          "name":  "ShakespereRNN001.ipynb",
+                          "nonEmptyCodeCells":  1,
+                          "executedCodeCells":  1,
+                          "errorOutputs":  0,
+                          "sizeBytes":  24899
+                      }
+                  ]
+}

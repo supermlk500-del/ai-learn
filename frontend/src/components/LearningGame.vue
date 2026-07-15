@@ -17,7 +17,7 @@
           ref="gameFrame"
           :src="launchInfo.launchUrl"
           :title="resource.title"
-          sandbox="allow-scripts allow-forms allow-downloads"
+          sandbox="allow-scripts allow-forms allow-downloads allow-same-origin"
           :allow="permissionPolicy"
           @load="frameLoaded = true"
         />

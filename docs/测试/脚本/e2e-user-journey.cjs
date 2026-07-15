@@ -155,34 +155,41 @@ async function main() {
     const payload = await response.json()
     assert(payload?.code === 0, `注册接口失败: ${JSON.stringify(payload)}`)
     studentId = payload.data.user.id
-    await page.waitForURL(`${WEB}/`, { timeout: 10000 })
+    await page.waitForURL(`${WEB}/learn`, { timeout: 10000 })
     await page.locator('.app-loading').waitFor({ state: 'hidden', timeout: 15000 })
-    await page.locator('.topbar .ant-space button').first().waitFor({ state: 'visible', timeout: 5000 })
+    await page.locator('.account-entry').first().waitFor({ state: 'visible', timeout: 5000 })
     assert(await page.getByText('已登录', { exact: true }).count() === 0, '学生顶部栏仍显示“已登录”标签')
     await page.screenshot({ path: path.join(evidenceDir, '02-student-home.png'), fullPage: true })
     return { studentId, role: payload.data.user.role, level: payload.data.user.level, experience: payload.data.user.experience }
   })
 
-  await test('UI-HOME-001', '账号状态卡位于侧栏菜单上方', async () => {
-    const status = await page.locator('.level-card').boundingBox()
-    const caption = await page.getByText('学生学习空间', { exact: true }).boundingBox()
-    const firstMenu = await page.getByText('学习首页', { exact: true }).boundingBox()
-    assert(status && caption && firstMenu, '侧栏关键元素不存在')
-    assert(status.y < caption.y && status.y < firstMenu.y, '账号状态卡没有位于菜单上方')
-    return { statusY: status.y, captionY: caption.y, firstMenuY: firstMenu.y }
+  await test('UI-HOME-001', '账号状态合并到顶部悬浮入口且侧栏不再重复展示', async () => {
+    assert((await page.locator('.desktop-sidebar .level-card').count()) === 0, '侧栏仍重复展示等级卡')
+    await page.locator('.account-entry').first().hover()
+    const detail = page.locator('.topbar-level-detail')
+    await detail.waitFor({ state: 'visible', timeout: 5000 })
+    const text = await detail.innerText()
+    assert(text.includes('当前学习等级') && text.includes('累计经验'), `悬浮层等级信息不完整: ${text}`)
+    assert(await detail.getByRole('button', { name: /查看个人中心/ }).isVisible(), '悬浮层缺少个人中心入口')
+    assert(await detail.getByRole('button', { name: /退出登录/ }).isVisible(), '悬浮层缺少退出登录入口')
+    await page.mouse.move(600, 500)
+    return text
   })
 
   await test('UI-HOME-002', '推荐课程位于统计卡后、继续学习前', async () => {
-    const stats = await page.locator('.stats-grid').boundingBox()
+    const stats = await page.locator('.dashboard-stats').boundingBox()
     const recommended = await page.getByRole('heading', { name: '推荐课程' }).boundingBox()
-    const continuing = await page.getByText('继续学习', { exact: true }).first().boundingBox()
+    const continuing = await page.locator('#continue-title').boundingBox()
     assert(stats && recommended && continuing, '首页模块缺失')
     assert(stats.y < recommended.y && recommended.y < continuing.y, `模块顺序错误: stats=${stats.y}, recommended=${recommended.y}, continue=${continuing.y}`)
     return { statsY: stats.y, recommendedY: recommended.y, continueY: continuing.y }
   })
 
   await test('UI-GUEST-001', '退出后成为游客且受限菜单引导登录', async () => {
-    await page.locator('.topbar .ant-space button').first().click()
+    await page.locator('.account-entry').first().hover()
+    const logoutButton = page.locator('.topbar-level-detail').getByRole('button', { name: /退出登录/ })
+    await logoutButton.waitFor({ state: 'visible', timeout: 5000 })
+    await logoutButton.click()
     await page.waitForTimeout(500)
     assert(await page.getByText('游客浏览', { exact: true }).isVisible(), '退出后未进入游客态')
     await page.getByText('AI 助手', { exact: true }).click()
@@ -200,19 +207,19 @@ async function main() {
     assert(await page.locator('.ant-message-error').count() > 0, '错误密码没有错误反馈')
     await password.fill(user.password)
     await page.locator('.classic-login-actions .ant-btn-primary').click()
-    await page.waitForURL(`${WEB}/`, { timeout: 10000 })
+    await page.waitForURL(`${WEB}/learn`, { timeout: 10000 })
     await page.locator('.app-loading').waitFor({ state: 'hidden', timeout: 15000 })
     return page.url()
   })
 
   await test('UI-COURSE-001', '课程详情按章节展示配套学习资源', async () => {
     await page.getByText('课程学习', { exact: true }).click()
-    await page.locator('.course-card').first().getByRole('button', { name: '进入课程' }).click()
+    await page.locator('.catalog-course-card').first().getByRole('button', { name: '进入课程' }).click()
     assert(await page.locator('.detail-hero').isVisible(), '课程详情主区域不可见')
     const rows = page.locator('.resource-row')
     assert(await rows.count() >= 5, `配套资源数量不足: ${await rows.count()}`)
     const resourceText = (await rows.allTextContents()).join('\n')
-    for (const type of ['视频', '单选题', 'Notebook 实验', '互动游戏', '代码资源']) {
+    for (const type of ['视频', '题组练习', 'Notebook 实验', '互动游戏', '代码资源']) {
       assert(resourceText.includes(type), `课程章节缺少配套资源类型: ${type}`)
     }
     await page.getByRole('button', { name: '开始本章学习' }).first().click()
@@ -224,8 +231,12 @@ async function main() {
     for (const label of ['学习首页', '课程学习', '我的学习', 'AI 助手', '学习讨论', '排行榜', '个人中心']) {
       await page.getByText(label, { exact: true }).click()
       await page.waitForTimeout(250)
-      assert(page.url() === `${WEB}/`, `${label}导致异常路由: ${page.url()}`)
+      assert(page.url() === `${WEB}/learn`, `${label}导致异常路由: ${page.url()}`)
       assert((await page.locator('.app-loading').count()) === 0, `${label}持续加载`)
+      if (label === '个人中心') {
+        assert(await page.locator('.profile-level-block').isVisible(), '个人中心缺少等级与经验信息')
+        assert(await page.locator('.profile-page-heading').getByRole('button', { name: /退出登录/ }).isVisible(), '个人中心缺少退出登录按钮')
+      }
     }
     return '7/7菜单完成'
   })
