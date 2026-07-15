@@ -1,5 +1,4 @@
-CREATE DATABASE IF NOT EXISTS python_ai_platform_new CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE python_ai_platform_new;
+-- Run this schema in the database selected by MYSQL_DATABASE / DB_NAME.
 
 CREATE TABLE IF NOT EXISTS sys_user (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,
@@ -402,6 +401,18 @@ CREATE TABLE IF NOT EXISTS file_resource (
     mime_type VARCHAR(100),
     created_by BIGINT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS content_migration_record (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    migration_key VARCHAR(200) NOT NULL UNIQUE,
+    content_type VARCHAR(30) NOT NULL,
+    target_id BIGINT,
+    source_path VARCHAR(500),
+    source_hash VARCHAR(128),
+    details_json LONGTEXT,
+    applied_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS discussion_topic (

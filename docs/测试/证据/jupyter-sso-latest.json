@@ -1,5 +1,10 @@
 {
-  "generatedAt": "2026-07-11T12:39:45.163Z",
+  "generatedAt": "2026-07-14T04:02:40.053Z",
+  "lab": {
+    "id": 10,
+    "title": "鸢尾花一元线性回归实验",
+    "fileName": "linear_regression_tutorial.ipynb"
+  },
   "launch": {
     "workspacePath": "/home/jovyan/course/linear_regression_tutorial.ipynb",
     "workspace": "jupyterhub-user-1",
@@ -7,7 +12,7 @@
     "persistence": "独立持久化工作目录",
     "launched": true,
     "oauth": "OIDC Authorization Code + one-time SSO ticket",
-    "launchUrl": "http://localhost:8099/jupyter/sso?ticket=a9d1868e-30ef-4783-82f7-9341e15546f2-1fd3d025-ca98-4a91-84c1-032cee80b2b5"
+    "launchUrl": "http://localhost:8099/jupyter/sso?ticket=bab87b08-aadc-4229-8c88-aa290647f5e4-96260761-c7cb-405a-b653-723e244dbe06"
   },
   "initialStatus": 200,
   "finalUrl": "http://localhost:8000/hub/spawn-pending/student-1?next=%2Fuser%2Fstudent-1%2Flab%2Ftree%2Fcourse%2Flinear_regression_tutorial.ipynb",

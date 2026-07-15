@@ -43,7 +43,7 @@ async function test(id, title, fn) {
   await test('AUTH-009', '注册密码少于6位被后端拒绝', async () => {
     const qq = `91${runId}`
     const response = await request('POST', '/api/auth/register', {
-      nickname: '短注册密码', phone: `131${runId}`, qq, password: '12345', emailCode: await code(qq)
+      nickname: '短注册密码', phone: `1310${runId}`, qq, password: '12345', emailCode: await code(qq)
     })
     if (response.body?.code === 0) throw new Error('5位密码注册成功')
     return response.body.message
@@ -54,14 +54,14 @@ async function test(id, title, fn) {
     const correct = await code(qq)
     const wrong = correct === '000000' ? '000001' : '000000'
     const response = await request('POST', '/api/auth/register', {
-      nickname: '错误验证码', phone: `132${runId}`, qq, password: '123456', emailCode: wrong
+      nickname: '错误验证码', phone: `1320${runId}`, qq, password: '123456', emailCode: wrong
     })
     if (response.body?.code === 0) throw new Error('错误验证码注册成功')
     return response.body.message
   })
 
   await test('AUTH-013', '重复手机号被拒绝', async () => {
-    const phone = `133${runId}`
+    const phone = `1330${runId}`
     const qq1 = `93${runId}`
     const first = data(await request('POST', '/api/auth/register', {
       nickname: '手机号账户A', phone, qq: qq1, password: '123456', emailCode: await code(qq1)
@@ -81,7 +81,7 @@ async function test(id, title, fn) {
   await test('AUTH-014', '并发注册仍拒绝重复QQ', async () => {
     const qq = `95${runId}`
     const emailCode = await code(qq)
-    const payload = (suffix) => ({ nickname: `并发QQ${suffix}`, phone: `15${suffix}${runId}`, qq, password: '123456', emailCode })
+    const payload = (suffix) => ({ nickname: `并发QQ${suffix}`, phone: `150${suffix}${runId}`, qq, password: '123456', emailCode })
     const responses = await Promise.all([
       request('POST', '/api/auth/register', payload('1')),
       request('POST', '/api/auth/register', payload('2'))

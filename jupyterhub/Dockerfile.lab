@@ -1,6 +1,7 @@
 FROM quay.io/jupyter/scipy-notebook:python-3.12
 
 USER root
+RUN python -m pip install --no-cache-dir tensorflow-cpu==2.18.1
 COPY --chown=${NB_UID}:${NB_GID} course /home/jovyan/course
 RUN chmod -R a-w /home/jovyan/course
 USER ${NB_UID}

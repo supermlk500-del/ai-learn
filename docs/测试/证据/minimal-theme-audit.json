@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-12T06:26:52.196Z",
+  "generatedAt": "2026-07-15T02:46:18.811Z",
   "checks": [
     {
       "view": "student-1366",
@@ -14,7 +14,7 @@
           "boxShadow": "none"
         },
         "topbar": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(255, 255, 255, 0.98)",
           "backgroundImage": "none",
           "color": "rgba(0, 0, 0, 0.88)",
           "borderColor": "rgba(0, 0, 0, 0.88) rgba(0, 0, 0, 0.88) rgb(226, 232, 240)",
@@ -37,29 +37,23 @@
           "borderRadius": "6px",
           "boxShadow": "none"
         },
-        "levelCard": {
+        "levelCard": null,
+        "accountEntry": {
           "backgroundColor": "rgba(0, 0, 0, 0)",
           "backgroundImage": "none",
           "color": "rgb(15, 23, 42)",
-          "borderColor": "rgb(15, 23, 42) rgb(15, 23, 42) rgb(226, 232, 240)",
+          "borderColor": "rgb(15, 23, 42)",
           "borderRadius": "0px",
           "boxShadow": "none"
         },
-        "firstTag": {
-          "backgroundColor": "rgb(241, 245, 249)",
-          "backgroundImage": "none",
-          "color": "rgb(100, 116, 139)",
-          "borderColor": "rgb(226, 232, 240)",
-          "borderRadius": "4px",
-          "boxShadow": "none"
-        },
+        "firstTag": null,
         "firstCard": {
           "backgroundColor": "rgb(255, 255, 255)",
           "backgroundImage": "none",
-          "color": "rgba(0, 0, 0, 0.88)",
+          "color": "rgb(15, 23, 42)",
           "borderColor": "rgb(226, 232, 240)",
           "borderRadius": "8px",
-          "boxShadow": "rgba(15, 23, 42, 0.04) 0px 1px 2px 0px"
+          "boxShadow": "rgba(15, 23, 42, 0.03) 0px 1px 2px 0px"
         },
         "progress": {
           "backgroundColor": "rgb(37, 99, 235)",
@@ -82,23 +76,22 @@
           "backgroundImage": "none",
           "color": "rgb(255, 255, 255)",
           "borderColor": "rgb(37, 99, 235)",
-          "borderRadius": "0px 6px 6px 0px",
+          "borderRadius": "0px 8px 8px 0px",
           "boxShadow": "none"
         },
-        "allTagBackgrounds": [
-          "rgb(241, 245, 249)",
-          "rgb(241, 245, 249)",
-          "rgb(241, 245, 249)"
-        ],
-        "allTagColors": [
-          "rgb(100, 116, 139)",
-          "rgb(100, 116, 139)",
-          "rgb(100, 116, 139)"
-        ],
+        "allTagBackgrounds": [],
+        "allTagColors": [],
         "dimensions": {
           "innerWidth": 1366,
           "scrollWidth": 1366
         }
+      },
+      "levelPopover": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "backgroundImage": "none",
+        "progressColor": "rgb(37, 99, 235)",
+        "hasProfileAction": true,
+        "hasLogoutAction": true
       }
     },
     {
@@ -136,207 +129,7 @@
           "boxShadow": "none"
         },
         "topbar": {
-          "backgroundColor": "rgb(255, 255, 255)",
-          "backgroundImage": "none",
-          "color": "rgba(0, 0, 0, 0.88)",
-          "borderColor": "rgba(0, 0, 0, 0.88) rgba(0, 0, 0, 0.88) rgb(226, 232, 240)",
-          "borderRadius": "0px",
-          "boxShadow": "none"
-        },
-        "sidebar": {
-          "backgroundColor": "rgb(255, 255, 255)",
-          "backgroundImage": "none",
-          "color": "rgb(15, 23, 42)",
-          "borderColor": "rgb(15, 23, 42) rgb(226, 232, 240) rgb(15, 23, 42) rgb(15, 23, 42)",
-          "borderRadius": "0px",
-          "boxShadow": "none"
-        },
-        "activeNav": {
-          "backgroundColor": "rgb(241, 245, 249)",
-          "backgroundImage": "none",
-          "color": "rgb(15, 23, 42)",
-          "borderColor": "rgb(15, 23, 42)",
-          "borderRadius": "6px",
-          "boxShadow": "none"
-        },
-        "levelCard": {
-          "backgroundColor": "rgba(0, 0, 0, 0)",
-          "backgroundImage": "none",
-          "color": "rgb(15, 23, 42)",
-          "borderColor": "rgb(15, 23, 42) rgb(15, 23, 42) rgb(226, 232, 240)",
-          "borderRadius": "0px",
-          "boxShadow": "none"
-        },
-        "firstTag": {
-          "backgroundColor": "rgb(241, 245, 249)",
-          "backgroundImage": "none",
-          "color": "rgb(100, 116, 139)",
-          "borderColor": "rgb(226, 232, 240)",
-          "borderRadius": "4px",
-          "boxShadow": "none"
-        },
-        "firstCard": {
-          "backgroundColor": "rgb(255, 255, 255)",
-          "backgroundImage": "none",
-          "color": "rgba(0, 0, 0, 0.88)",
-          "borderColor": "rgb(226, 232, 240)",
-          "borderRadius": "8px",
-          "boxShadow": "rgba(15, 23, 42, 0.04) 0px 1px 2px 0px"
-        },
-        "progress": {
-          "backgroundColor": "rgb(37, 99, 235)",
-          "backgroundImage": "none",
-          "color": "rgba(0, 0, 0, 0.88)",
-          "borderColor": "rgba(0, 0, 0, 0.88)",
-          "borderRadius": "100px",
-          "boxShadow": "none"
-        },
-        "primaryButton": {
-          "backgroundColor": "rgb(37, 99, 235)",
-          "backgroundImage": "none",
-          "color": "rgb(255, 255, 255)",
-          "borderColor": "rgb(37, 99, 235)",
-          "borderRadius": "6px",
-          "boxShadow": "none"
-        },
-        "searchButton": {
-          "backgroundColor": "rgb(37, 99, 235)",
-          "backgroundImage": "none",
-          "color": "rgb(255, 255, 255)",
-          "borderColor": "rgb(37, 99, 235)",
-          "borderRadius": "0px 6px 6px 0px",
-          "boxShadow": "none"
-        },
-        "allTagBackgrounds": [
-          "rgb(241, 245, 249)",
-          "rgb(241, 245, 249)",
-          "rgb(241, 245, 249)"
-        ],
-        "allTagColors": [
-          "rgb(100, 116, 139)",
-          "rgb(100, 116, 139)",
-          "rgb(100, 116, 139)"
-        ],
-        "dimensions": {
-          "innerWidth": 1920,
-          "scrollWidth": 1920
-        }
-      }
-    },
-    {
-      "view": "student-mobile-390",
-      "status": "PASS",
-      "computed": {
-        "body": {
-          "backgroundColor": "rgb(248, 250, 252)",
-          "backgroundImage": "none",
-          "color": "rgb(15, 23, 42)",
-          "borderColor": "rgb(15, 23, 42)",
-          "borderRadius": "0px",
-          "boxShadow": "none"
-        },
-        "topbar": {
-          "backgroundColor": "rgb(255, 255, 255)",
-          "backgroundImage": "none",
-          "color": "rgba(0, 0, 0, 0.88)",
-          "borderColor": "rgba(0, 0, 0, 0.88) rgba(0, 0, 0, 0.88) rgb(226, 232, 240)",
-          "borderRadius": "0px",
-          "boxShadow": "none"
-        },
-        "sidebar": {
-          "backgroundColor": "rgb(255, 255, 255)",
-          "backgroundImage": "none",
-          "color": "rgb(15, 23, 42)",
-          "borderColor": "rgb(15, 23, 42) rgb(15, 23, 42) rgb(226, 232, 240)",
-          "borderRadius": "0px",
-          "boxShadow": "none"
-        },
-        "activeNav": {
-          "backgroundColor": "rgb(241, 245, 249)",
-          "backgroundImage": "none",
-          "color": "rgb(15, 23, 42)",
-          "borderColor": "rgb(15, 23, 42)",
-          "borderRadius": "6px",
-          "boxShadow": "none"
-        },
-        "levelCard": {
-          "backgroundColor": "rgba(0, 0, 0, 0)",
-          "backgroundImage": "none",
-          "color": "rgb(15, 23, 42)",
-          "borderColor": "rgb(15, 23, 42) rgb(15, 23, 42) rgb(226, 232, 240)",
-          "borderRadius": "0px",
-          "boxShadow": "none"
-        },
-        "firstTag": {
-          "backgroundColor": "rgb(241, 245, 249)",
-          "backgroundImage": "none",
-          "color": "rgb(100, 116, 139)",
-          "borderColor": "rgb(226, 232, 240)",
-          "borderRadius": "4px",
-          "boxShadow": "none"
-        },
-        "firstCard": {
-          "backgroundColor": "rgb(255, 255, 255)",
-          "backgroundImage": "none",
-          "color": "rgba(0, 0, 0, 0.88)",
-          "borderColor": "rgb(226, 232, 240)",
-          "borderRadius": "8px",
-          "boxShadow": "rgba(15, 23, 42, 0.04) 0px 1px 2px 0px"
-        },
-        "progress": {
-          "backgroundColor": "rgb(37, 99, 235)",
-          "backgroundImage": "none",
-          "color": "rgba(0, 0, 0, 0.88)",
-          "borderColor": "rgba(0, 0, 0, 0.88)",
-          "borderRadius": "100px",
-          "boxShadow": "none"
-        },
-        "primaryButton": {
-          "backgroundColor": "rgb(37, 99, 235)",
-          "backgroundImage": "none",
-          "color": "rgb(255, 255, 255)",
-          "borderColor": "rgb(37, 99, 235)",
-          "borderRadius": "6px",
-          "boxShadow": "none"
-        },
-        "searchButton": {
-          "backgroundColor": "rgb(37, 99, 235)",
-          "backgroundImage": "none",
-          "color": "rgb(255, 255, 255)",
-          "borderColor": "rgb(37, 99, 235)",
-          "borderRadius": "0px 6px 6px 0px",
-          "boxShadow": "none"
-        },
-        "allTagBackgrounds": [
-          "rgb(241, 245, 249)",
-          "rgb(241, 245, 249)",
-          "rgb(241, 245, 249)"
-        ],
-        "allTagColors": [
-          "rgb(100, 116, 139)",
-          "rgb(100, 116, 139)",
-          "rgb(100, 116, 139)"
-        ],
-        "dimensions": {
-          "innerWidth": 390,
-          "scrollWidth": 390
-        }
-      }
-    },
-    {
-      "view": "admin-1366",
-      "status": "PASS",
-      "computed": {
-        "body": {
-          "backgroundColor": "rgb(248, 250, 252)",
-          "backgroundImage": "none",
-          "color": "rgb(15, 23, 42)",
-          "borderColor": "rgb(15, 23, 42)",
-          "borderRadius": "0px",
-          "boxShadow": "none"
-        },
-        "topbar": {
-          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(255, 255, 255, 0.98)",
           "backgroundImage": "none",
           "color": "rgba(0, 0, 0, 0.88)",
           "borderColor": "rgba(0, 0, 0, 0.88) rgba(0, 0, 0, 0.88) rgb(226, 232, 240)",
@@ -360,30 +153,193 @@
           "boxShadow": "none"
         },
         "levelCard": null,
-        "firstTag": {
-          "backgroundColor": "rgb(241, 245, 249)",
+        "accountEntry": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
           "backgroundImage": "none",
-          "color": "rgb(100, 116, 139)",
-          "borderColor": "rgb(226, 232, 240)",
-          "borderRadius": "4px",
+          "color": "rgb(15, 23, 42)",
+          "borderColor": "rgb(15, 23, 42)",
+          "borderRadius": "0px",
           "boxShadow": "none"
         },
+        "firstTag": null,
+        "firstCard": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundImage": "none",
+          "color": "rgb(15, 23, 42)",
+          "borderColor": "rgb(226, 232, 240)",
+          "borderRadius": "8px",
+          "boxShadow": "rgba(15, 23, 42, 0.03) 0px 1px 2px 0px"
+        },
+        "progress": {
+          "backgroundColor": "rgb(37, 99, 235)",
+          "backgroundImage": "none",
+          "color": "rgba(0, 0, 0, 0.88)",
+          "borderColor": "rgba(0, 0, 0, 0.88)",
+          "borderRadius": "100px",
+          "boxShadow": "none"
+        },
+        "primaryButton": {
+          "backgroundColor": "rgb(37, 99, 235)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(37, 99, 235)",
+          "borderRadius": "6px",
+          "boxShadow": "none"
+        },
+        "searchButton": {
+          "backgroundColor": "rgb(37, 99, 235)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(37, 99, 235)",
+          "borderRadius": "0px 8px 8px 0px",
+          "boxShadow": "none"
+        },
+        "allTagBackgrounds": [],
+        "allTagColors": [],
+        "dimensions": {
+          "innerWidth": 1920,
+          "scrollWidth": 1920
+        }
+      }
+    },
+    {
+      "view": "student-mobile-390",
+      "status": "PASS",
+      "computed": {
+        "body": {
+          "backgroundColor": "rgb(248, 250, 252)",
+          "backgroundImage": "none",
+          "color": "rgb(15, 23, 42)",
+          "borderColor": "rgb(15, 23, 42)",
+          "borderRadius": "0px",
+          "boxShadow": "none"
+        },
+        "topbar": {
+          "backgroundColor": "rgba(255, 255, 255, 0.98)",
+          "backgroundImage": "none",
+          "color": "rgba(0, 0, 0, 0.88)",
+          "borderColor": "rgba(0, 0, 0, 0.88) rgba(0, 0, 0, 0.88) rgb(226, 232, 240)",
+          "borderRadius": "0px",
+          "boxShadow": "none"
+        },
+        "sidebar": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundImage": "none",
+          "color": "rgb(15, 23, 42)",
+          "borderColor": "rgb(15, 23, 42) rgb(15, 23, 42) rgb(226, 232, 240)",
+          "borderRadius": "0px",
+          "boxShadow": "none"
+        },
+        "activeNav": {
+          "backgroundColor": "rgb(241, 245, 249)",
+          "backgroundImage": "none",
+          "color": "rgb(15, 23, 42)",
+          "borderColor": "rgb(15, 23, 42)",
+          "borderRadius": "6px",
+          "boxShadow": "none"
+        },
+        "levelCard": null,
+        "accountEntry": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(15, 23, 42)",
+          "borderColor": "rgb(15, 23, 42)",
+          "borderRadius": "0px",
+          "boxShadow": "none"
+        },
+        "firstTag": null,
+        "firstCard": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundImage": "none",
+          "color": "rgb(15, 23, 42)",
+          "borderColor": "rgb(226, 232, 240)",
+          "borderRadius": "8px",
+          "boxShadow": "rgba(15, 23, 42, 0.03) 0px 1px 2px 0px"
+        },
+        "progress": {
+          "backgroundColor": "rgb(37, 99, 235)",
+          "backgroundImage": "none",
+          "color": "rgba(0, 0, 0, 0.88)",
+          "borderColor": "rgba(0, 0, 0, 0.88)",
+          "borderRadius": "100px",
+          "boxShadow": "none"
+        },
+        "primaryButton": {
+          "backgroundColor": "rgb(37, 99, 235)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(37, 99, 235)",
+          "borderRadius": "6px",
+          "boxShadow": "none"
+        },
+        "searchButton": {
+          "backgroundColor": "rgb(37, 99, 235)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "borderColor": "rgb(37, 99, 235)",
+          "borderRadius": "0px 8px 8px 0px",
+          "boxShadow": "none"
+        },
+        "allTagBackgrounds": [],
+        "allTagColors": [],
+        "dimensions": {
+          "innerWidth": 390,
+          "scrollWidth": 390
+        }
+      }
+    },
+    {
+      "view": "admin-1366",
+      "status": "PASS",
+      "computed": {
+        "body": {
+          "backgroundColor": "rgb(248, 250, 252)",
+          "backgroundImage": "none",
+          "color": "rgb(15, 23, 42)",
+          "borderColor": "rgb(15, 23, 42)",
+          "borderRadius": "0px",
+          "boxShadow": "none"
+        },
+        "topbar": {
+          "backgroundColor": "rgba(255, 255, 255, 0.98)",
+          "backgroundImage": "none",
+          "color": "rgba(0, 0, 0, 0.88)",
+          "borderColor": "rgba(0, 0, 0, 0.88) rgba(0, 0, 0, 0.88) rgb(226, 232, 240)",
+          "borderRadius": "0px",
+          "boxShadow": "none"
+        },
+        "sidebar": {
+          "backgroundColor": "rgb(255, 255, 255)",
+          "backgroundImage": "none",
+          "color": "rgb(15, 23, 42)",
+          "borderColor": "rgb(15, 23, 42) rgb(226, 232, 240) rgb(15, 23, 42) rgb(15, 23, 42)",
+          "borderRadius": "0px",
+          "boxShadow": "none"
+        },
+        "activeNav": {
+          "backgroundColor": "rgb(241, 245, 249)",
+          "backgroundImage": "none",
+          "color": "rgb(15, 23, 42)",
+          "borderColor": "rgb(15, 23, 42)",
+          "borderRadius": "6px",
+          "boxShadow": "none"
+        },
+        "levelCard": null,
+        "accountEntry": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none",
+          "color": "rgb(15, 23, 42)",
+          "borderColor": "rgb(15, 23, 42)",
+          "borderRadius": "0px",
+          "boxShadow": "none"
+        },
+        "firstTag": null,
         "firstCard": null,
         "progress": null,
         "primaryButton": null,
         "searchButton": null,
-        "allTagBackgrounds": [
-          "rgb(241, 245, 249)",
-          "rgb(241, 245, 249)",
-          "rgb(241, 245, 249)",
-          "rgb(241, 245, 249)"
-        ],
-        "allTagColors": [
-          "rgb(100, 116, 139)",
-          "rgb(100, 116, 139)",
-          "rgb(100, 116, 139)",
-          "rgb(100, 116, 139)"
-        ],
+        "allTagBackgrounds": [],
+        "allTagColors": [],
         "dimensions": {
           "innerWidth": 1366,
           "scrollWidth": 1366
@@ -394,19 +350,19 @@
           "x": 0,
           "y": 0,
           "width": 1366,
-          "height": 76
+          "height": 72
         },
         "heading": {
-          "x": 278,
-          "y": 104,
-          "width": 1060,
-          "height": 32.1875
+          "x": 294,
+          "y": 100,
+          "width": 1042,
+          "height": 27.59375
         },
         "sidebar": {
           "x": 0,
-          "y": 76,
-          "width": 250,
-          "height": 692
+          "y": 72,
+          "width": 264,
+          "height": 696
         }
       }
     }

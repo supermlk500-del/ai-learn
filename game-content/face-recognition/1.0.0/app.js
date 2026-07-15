@@ -90,8 +90,12 @@
       status.textContent = '识别成功，本次实验已完成。'
       if (window.PlatformGame) {
         window.PlatformGame.complete({
-          score: Math.max(60, Math.round(payload.confidence * 100)),
-          evidence: { completion: 'recognition-success', label: payload.label }
+          score: 100,
+          evidence: {
+            completion: 'recognition-success',
+            label: payload.label,
+            confidence: payload.confidence
+          }
         })
       }
     } catch (error) {

@@ -1,5 +1,6 @@
 package com.aiplatform.service;
 
+import com.aiplatform.config.StoragePathResolver;
 import com.aiplatform.security.CurrentUser;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -55,7 +56,7 @@ public class GamePackageService {
         this.jdbc = jdbc;
         this.objectMapper = objectMapper;
         this.platformService = platformService;
-        this.gameRoot = Path.of(gameDir).toAbsolutePath().normalize();
+        this.gameRoot = StoragePathResolver.resolveExistingDirectory(gameDir);
         this.maxArchiveEntries = maxArchiveEntries;
         this.maxUncompressedBytes = maxUncompressedBytes;
         Files.createDirectories(gameRoot);
@@ -311,11 +312,12 @@ public class GamePackageService {
     @Transactional
     public Map<String, Object> launch(Long resourceId) {
         List<Map<String, Object>> rows = jdbc.queryForList("""
-                        SELECT d.id AS definition_id, d.game_code, d.name,
+                        SELECT d.id AS definition_id, d.game_code, d.name, r.difficulty,
                                v.id AS version_id, v.version, v.runtime, v.package_path, v.entry_path,
                                v.service_url, v.pass_score, v.viewport_width, v.viewport_height,
                                v.responsive, v.permissions_json
                         FROM game_definition d
+                        JOIN learning_resource r ON r.id = d.resource_id
                         JOIN game_version v ON v.id = d.active_version_id
                         WHERE d.resource_id = ? AND d.status = 'PUBLISHED' AND v.status = 'PUBLISHED'
                         """, resourceId);
@@ -323,9 +325,20 @@ public class GamePackageService {
             throw new IllegalStateException("游戏尚未发布可运行版本");
         }
         Map<String, Object> row = rows.get(0);
+        Long userId = CurrentUser.id().orElse(null);
+        if (userId != null) {
+            Integer userLevel = jdbc.queryForObject(
+                    "SELECT level FROM sys_user WHERE id = ?",
+                    Integer.class,
+                    userId
+            );
+            int requiredLevel = intValue(row, "DIFFICULTY", "difficulty", 1);
+            if (userLevel == null || userLevel < requiredLevel) {
+                throw new IllegalStateException("等级不足，Lv." + requiredLevel + " 解锁");
+            }
+        }
         String sessionId = UUID.randomUUID().toString().replace("-", "");
         String nonce = UUID.randomUUID().toString().replace("-", "");
-        Long userId = CurrentUser.id().orElse(null);
         Long versionId = longValue(row, "VERSION_ID", "version_id");
         jdbc.update("""
                         INSERT INTO game_session(

@@ -1,6 +1,7 @@
 package com.aiplatform.controller;
 
 import com.aiplatform.common.ApiResponse;
+import com.aiplatform.common.ResourceNotFoundException;
 import com.aiplatform.model.CourseModels;
 import com.aiplatform.service.FileStorageService;
 import com.aiplatform.service.PlatformService;
@@ -54,7 +55,11 @@ public class LearningController {
 
     @GetMapping("/courses/{id}")
     public ApiResponse<CourseModels.Course> course(@PathVariable Long id) {
-        return ApiResponse.ok(service.course(id));
+        CourseModels.Course course = service.course(id);
+        if (course == null) {
+            throw new ResourceNotFoundException("课程不存在");
+        }
+        return ApiResponse.ok(course);
     }
 
     @GetMapping("/chapters/{id}")

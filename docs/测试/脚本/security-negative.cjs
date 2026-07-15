@@ -134,10 +134,12 @@ async function check(id, title, fn) {
   const report = {
     generatedAt: new Date().toISOString(),
     target: BASE,
-    note: 'observed=true表示成功复现缺陷，不表示测试通过。',
+    note: 'observed=true表示成功复现缺陷；只有 observedDefects=0 才算安全回归通过。',
     observedDefects: results.filter((item) => item.observed).length,
     results
   }
+  report.status = report.observedDefects === 0 ? 'PASS' : 'FAIL'
   fs.writeFileSync(path.join(evidenceDir, 'security-negative-latest.json'), JSON.stringify(report, null, 2), 'utf8')
   console.log(JSON.stringify(report, null, 2))
+  process.exitCode = report.observedDefects === 0 ? 0 : 1
 })

@@ -40,6 +40,7 @@ services:
       UPLOAD_DIR: /data/uploads
       GAME_STORAGE_DIR: /data/games
       QUESTION_ASSET_DIR: /data/question-assets
+      LEGACY_CONTENT_DIR: /data/legacy-content
       QQ_MAIL_USERNAME: ${QQ_MAIL_USERNAME:-}
       QQ_MAIL_AUTH_CODE: ${QQ_MAIL_AUTH_CODE:-}
       EMAIL_ENABLED: ${EMAIL_ENABLED:-true}
@@ -59,6 +60,7 @@ services:
       - backend_uploads:/data/uploads
       - ./game-content:/data/games
       - ./question-assets:/data/question-assets
+      - ./legacy-content:/data/legacy-content:ro
     depends_on:
       mysql:
         condition: service_healthy

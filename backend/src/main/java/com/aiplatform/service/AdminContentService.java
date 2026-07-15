@@ -126,6 +126,7 @@ public class AdminContentService {
         if (count == null || count == 0) {
             throw new IllegalArgumentException("学生用户不存在");
         }
+        String qq = jdbc.queryForObject("SELECT qq FROM sys_user WHERE id = ?", String.class, userId);
         jdbc.update("DELETE FROM discussion_reply WHERE topic_id IN (SELECT id FROM discussion_topic WHERE user_id = ?)", userId);
         jdbc.update("DELETE FROM discussion_reply WHERE user_id = ?", userId);
         jdbc.update("DELETE FROM discussion_topic WHERE user_id = ?", userId);
@@ -133,11 +134,17 @@ public class AdminContentService {
         jdbc.update("DELETE FROM ai_call_log WHERE user_id = ?", userId);
         jdbc.update("DELETE FROM ai_conversation WHERE user_id = ?", userId);
         jdbc.update("DELETE FROM jupyter_lab_session WHERE user_id = ?", userId);
+        jdbc.update("DELETE FROM question_session_item WHERE session_id IN (SELECT id FROM question_session WHERE user_id = ?)", userId);
+        jdbc.update("DELETE FROM question_session WHERE user_id = ?", userId);
         jdbc.update("DELETE FROM game_attempt WHERE user_id = ?", userId);
+        jdbc.update("DELETE FROM game_session WHERE user_id = ?", userId);
         jdbc.update("DELETE FROM question_attempt WHERE user_id = ?", userId);
         jdbc.update("DELETE FROM experience_log WHERE user_id = ?", userId);
         jdbc.update("DELETE FROM user_resource_progress WHERE user_id = ?", userId);
         jdbc.update("UPDATE file_resource SET created_by = NULL WHERE created_by = ?", userId);
+        if (qq != null && !qq.isBlank()) {
+            jdbc.update("DELETE FROM email_verification_code WHERE qq = ?", qq);
+        }
         jdbc.update("DELETE FROM sys_user WHERE id = ?", userId);
         return Map.of("deleted", true, "id", userId);
     }

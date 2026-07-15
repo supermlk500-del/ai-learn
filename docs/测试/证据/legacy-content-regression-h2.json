@@ -1,0 +1,392 @@
+{
+  "generatedAt": "2026-07-15T02:52:47.886Z",
+  "target": {
+    "web": "http://127.0.0.1:5175",
+    "api": "http://127.0.0.1:18099"
+  },
+  "checks": [
+    {
+      "id": "LEGACY-API-001",
+      "title": "迁移预检和真实库数量正确",
+      "status": "PASS",
+      "durationMs": 570,
+      "actual": {
+        "courses": 4,
+        "chapters": 13,
+        "resources": 22,
+        "questions": 50,
+        "questionSets": 5,
+        "games": 8
+      }
+    },
+    {
+      "id": "LEGACY-COURSE-001",
+      "title": "四门课程、十三章和资源编排完整",
+      "status": "PASS",
+      "durationMs": 30,
+      "actual": {
+        "codes": [
+          "DL-CNN",
+          "ML-LR",
+          "NLP-RNN-EMBED",
+          "NN-BASIC"
+        ],
+        "chapterCount": 13,
+        "resourceCount": 22,
+        "typeCounts": {
+          "VIDEO": 1,
+          "QUESTION": 5,
+          "GAME": 8,
+          "LAB": 4,
+          "CODE": 4
+        }
+      }
+    },
+    {
+      "id": "LEGACY-QUESTION-001",
+      "title": "五十道题和五个题组完整且答案合法",
+      "status": "PASS",
+      "durationMs": 12,
+      "actual": {
+        "questionCount": 50,
+        "setCounts": {
+          "ML-LR-LOSS": 5,
+          "ML-LR-EVAL": 11,
+          "ML-LR-ISSUES": 14,
+          "ML-LR-APP": 10,
+          "ML-LR-BASIC": 10
+        }
+      }
+    },
+    {
+      "id": "LEGACY-FILE-001",
+      "title": "九个迁移文件下载内容与清单哈希一致",
+      "status": "PASS",
+      "durationMs": 189,
+      "actual": {
+        "verifiedFiles": 9
+      }
+    },
+    {
+      "id": "LEGACY-USER-001",
+      "title": "创建可清理的临时学生账号",
+      "status": "PASS",
+      "durationMs": 125,
+      "actual": {
+        "id": 125,
+        "phone": "13983968788",
+        "initialExperience": 0
+      }
+    },
+    {
+      "id": "LEGACY-REWARD-001",
+      "title": "视频、题目、实验和代码只奖励一次",
+      "status": "PASS",
+      "durationMs": 145,
+      "actual": {
+        "video": [
+          20,
+          0
+        ],
+        "question": [
+          5,
+          0
+        ],
+        "lab": [
+          30,
+          0
+        ],
+        "code": [
+          10,
+          0
+        ]
+      }
+    },
+    {
+      "id": "LEGACY-QUESTION-002",
+      "title": "五十道迁移题目均可作答且只奖励唯一首次答对",
+      "status": "PASS",
+      "durationMs": 749,
+      "actual": {
+        "submitted": 50,
+        "experienceGained": 245,
+        "level": 2,
+        "totalExperience": 310
+      }
+    },
+    {
+      "id": "LEGACY-GAME-001",
+      "title": "八个小游戏均可渲染、提交并获得一次经验",
+      "status": "PASS",
+      "durationMs": 20817,
+      "actual": {
+        "rendered": 8,
+        "firstRewards": [
+          25,
+          30,
+          25,
+          35,
+          20,
+          25,
+          25,
+          25
+        ],
+        "repeatReward": 0
+      }
+    },
+    {
+      "id": "LEGACY-REWARD-002",
+      "title": "临时学生最终经验流水汇总正确",
+      "status": "PASS",
+      "durationMs": 7,
+      "actual": {
+        "experience": 520,
+        "expected": 520
+      }
+    }
+  ],
+  "games": [
+    {
+      "code": "linear-regression",
+      "runtime": "STATIC",
+      "visual": {
+        "title": "线性回归与损失函数可视化教学界面",
+        "textLength": 138,
+        "interactiveCount": 15,
+        "canvasCount": 2,
+        "nonBlankCanvasCount": 2,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyHeight": 900,
+        "faceStatus": "",
+        "currentStep": "",
+        "embeddingShape": "",
+        "canvasPixels": [
+          {
+            "type": "2d",
+            "readable": true,
+            "nonBlank": true
+          },
+          {
+            "type": "2d",
+            "readable": true,
+            "nonBlank": true
+          }
+        ]
+      },
+      "experienceGained": 25
+    },
+    {
+      "code": "cnn-visualization",
+      "runtime": "STATIC",
+      "visual": {
+        "title": "3D CNN Interactive Visualization",
+        "textLength": 57,
+        "interactiveCount": 8,
+        "canvasCount": 1,
+        "nonBlankCanvasCount": 0,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyHeight": 900,
+        "faceStatus": "",
+        "currentStep": "特征提取",
+        "embeddingShape": "",
+        "canvasPixels": [
+          {
+            "type": "webgl",
+            "readable": true,
+            "nonBlank": false
+          }
+        ],
+        "webglScreenshot": {
+          "width": 997,
+          "height": 698,
+          "samples": 12209,
+          "luminanceRange": 229
+        }
+      },
+      "experienceGained": 30
+    },
+    {
+      "code": "lenet",
+      "runtime": "STATIC",
+      "visual": {
+        "title": "TensorSpace - LeNet Demo",
+        "textLength": 43,
+        "interactiveCount": 7,
+        "canvasCount": 5,
+        "nonBlankCanvasCount": 3,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyHeight": 900,
+        "faceStatus": "",
+        "currentStep": "",
+        "embeddingShape": "",
+        "canvasPixels": [
+          {
+            "type": "2d",
+            "readable": true,
+            "nonBlank": false
+          },
+          {
+            "type": "webgl",
+            "readable": true,
+            "nonBlank": false
+          },
+          {
+            "type": "2d",
+            "readable": true,
+            "nonBlank": true
+          },
+          {
+            "type": "2d",
+            "readable": true,
+            "nonBlank": true
+          },
+          {
+            "type": "2d",
+            "readable": true,
+            "nonBlank": true
+          }
+        ]
+      },
+      "experienceGained": 25
+    },
+    {
+      "code": "face-recognition",
+      "runtime": "SERVICE",
+      "visual": {
+        "title": "人脸识别训练实验",
+        "textLength": 191,
+        "interactiveCount": 6,
+        "canvasCount": 0,
+        "nonBlankCanvasCount": 0,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyHeight": 900,
+        "faceStatus": "人脸识别服务已连接。",
+        "currentStep": "",
+        "embeddingShape": "",
+        "canvasPixels": []
+      },
+      "experienceGained": 35
+    },
+    {
+      "code": "neural-terms",
+      "runtime": "STATIC",
+      "visual": {
+        "title": "神经网络术语挑战",
+        "textLength": 65,
+        "interactiveCount": 6,
+        "canvasCount": 1,
+        "nonBlankCanvasCount": 1,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyHeight": 855.3125,
+        "faceStatus": "",
+        "currentStep": "",
+        "embeddingShape": "",
+        "canvasPixels": [
+          {
+            "type": "2d",
+            "readable": true,
+            "nonBlank": true
+          }
+        ]
+      },
+      "experienceGained": 20
+    },
+    {
+      "code": "network-builder",
+      "runtime": "STATIC",
+      "visual": {
+        "title": "可视化构建神经网络",
+        "textLength": 429,
+        "interactiveCount": 33,
+        "canvasCount": 0,
+        "nonBlankCanvasCount": 0,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyHeight": 900,
+        "faceStatus": "",
+        "currentStep": "",
+        "embeddingShape": "",
+        "canvasPixels": []
+      },
+      "experienceGained": 25
+    },
+    {
+      "code": "backpropagation",
+      "runtime": "STATIC",
+      "visual": {
+        "title": "前向传播与反向传播体验",
+        "textLength": 99,
+        "interactiveCount": 7,
+        "canvasCount": 1,
+        "nonBlankCanvasCount": 1,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyHeight": 892.203125,
+        "faceStatus": "",
+        "currentStep": "",
+        "embeddingShape": "",
+        "canvasPixels": [
+          {
+            "type": "2d",
+            "readable": true,
+            "nonBlank": true
+          }
+        ]
+      },
+      "experienceGained": 25
+    },
+    {
+      "code": "embedding-explorer",
+      "runtime": "STATIC",
+      "visual": {
+        "title": "Embedding projector - visualization of high-dimensional data",
+        "textLength": 433,
+        "interactiveCount": 83,
+        "canvasCount": 3,
+        "nonBlankCanvasCount": 0,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyHeight": 900,
+        "faceStatus": "",
+        "currentStep": "",
+        "embeddingShape": "Points: 10000\nDimension: 200",
+        "canvasPixels": [
+          {
+            "type": "webgl",
+            "readable": true,
+            "nonBlank": false
+          },
+          {
+            "type": "none",
+            "readable": false,
+            "nonBlank": false
+          },
+          {
+            "type": "2d",
+            "readable": true,
+            "nonBlank": false
+          }
+        ],
+        "webglScreenshot": {
+          "width": 826,
+          "height": 779,
+          "samples": 12141,
+          "luminanceRange": 255
+        }
+      },
+      "experienceGained": 25
+    }
+  ],
+  "cleanup": {
+    "studentId": 125,
+    "status": "PASS"
+  },
+  "passed": 9,
+  "failed": 0,
+  "status": "PASS"
+}

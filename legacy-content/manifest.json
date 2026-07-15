@@ -1,0 +1,2467 @@
+{
+  "schemaVersion": 1,
+  "bundleVersion": "2026.07.15",
+  "sourceProject": "ai",
+  "summary": {
+    "categoryCount": 4,
+    "courseCount": 4,
+    "chapterCount": 13,
+    "assetCount": 9,
+    "videoCount": 1,
+    "questionCount": 50,
+    "questionSetCount": 5,
+    "labCount": 4,
+    "codeCount": 4,
+    "gameCount": 8
+  },
+  "categories": [
+    {
+      "key": "category.ml",
+      "name": "机器学习",
+      "levelRequired": 1,
+      "sortOrder": 1
+    },
+    {
+      "key": "category.dl",
+      "name": "深度学习",
+      "levelRequired": 1,
+      "sortOrder": 2
+    },
+    {
+      "key": "category.nn",
+      "name": "神经网络",
+      "levelRequired": 1,
+      "sortOrder": 3
+    },
+    {
+      "key": "category.nlp",
+      "name": "自然语言处理",
+      "levelRequired": 2,
+      "sortOrder": 4
+    }
+  ],
+  "courses": [
+    {
+      "key": "course.ml.lr",
+      "courseCode": "ML-LR",
+      "categoryKey": "category.ml",
+      "title": "线性回归与回归预测",
+      "description": "从线性关系、损失函数和模型评价出发，通过视频、50 道题、Notebook、代码与互动游戏完成回归预测学习闭环。",
+      "difficulty": 1,
+      "totalExperience": 335,
+      "sortOrder": 1,
+      "aliases": {
+        "codes": [
+          "01"
+        ],
+        "titles": [
+          "回归预测",
+          "线性回归"
+        ]
+      },
+      "preserveAdoptedTitle": true,
+      "chapters": [
+        {
+          "key": "chapter.ml.lr.01",
+          "chapterCode": "ML-LR-01",
+          "title": "第 1 章：线性回归基础",
+          "description": "理解线性回归目标、数学表达式、截距、斜率与残差。",
+          "sortOrder": 1,
+          "resources": [
+            {
+              "key": "resource.ml.lr.video",
+              "type": "VIDEO",
+              "title": "线性回归课程视频",
+              "fileName": "线性回归.mp4",
+              "assetKey": "asset.video.linear-regression",
+              "difficulty": 1,
+              "experience": 20,
+              "sortOrder": 1,
+              "aliases": {
+                "titles": [
+                  "线性回归"
+                ]
+              }
+            },
+            {
+              "key": "resource.ml.lr.questions.basic",
+              "type": "QUESTION",
+              "title": "线性回归基础练习",
+              "difficulty": 1,
+              "experience": 0,
+              "sortOrder": 2
+            }
+          ],
+          "aliases": {
+            "codes": [
+              "01"
+            ],
+            "titles": [
+              "视频学习"
+            ]
+          }
+        },
+        {
+          "key": "chapter.ml.lr.02",
+          "chapterCode": "ML-LR-02",
+          "title": "第 2 章：损失函数与优化",
+          "description": "掌握最小二乘、均方误差、梯度下降与学习率。",
+          "sortOrder": 2,
+          "resources": [
+            {
+              "key": "resource.ml.lr.questions.loss",
+              "type": "QUESTION",
+              "title": "损失函数与优化练习",
+              "difficulty": 1,
+              "experience": 0,
+              "sortOrder": 1
+            },
+            {
+              "key": "resource.ml.lr.game",
+              "type": "GAME",
+              "title": "线性回归可视化挑战",
+              "difficulty": 2,
+              "experience": 25,
+              "sortOrder": 2,
+              "gameCode": "linear-regression"
+            }
+          ]
+        },
+        {
+          "key": "chapter.ml.lr.03",
+          "chapterCode": "ML-LR-03",
+          "title": "第 3 章：模型评价与诊断",
+          "description": "使用 R²、残差、交叉验证和信息准则评价模型。",
+          "sortOrder": 3,
+          "resources": [
+            {
+              "key": "resource.ml.lr.questions.evaluation",
+              "type": "QUESTION",
+              "title": "模型评价与诊断练习",
+              "difficulty": 1,
+              "experience": 0,
+              "sortOrder": 1
+            }
+          ]
+        },
+        {
+          "key": "chapter.ml.lr.04",
+          "chapterCode": "ML-LR-04",
+          "title": "第 4 章：常见问题与正则化",
+          "description": "识别多重共线性、异方差、异常值与过拟合，并理解 Ridge 和 Lasso。",
+          "sortOrder": 4,
+          "resources": [
+            {
+              "key": "resource.ml.lr.questions.issues",
+              "type": "QUESTION",
+              "title": "常见问题与正则化练习",
+              "difficulty": 1,
+              "experience": 0,
+              "sortOrder": 1
+            }
+          ]
+        },
+        {
+          "key": "chapter.ml.lr.05",
+          "chapterCode": "ML-LR-05",
+          "title": "第 5 章：工程应用与实验",
+          "description": "通过特征工程、数据划分和鸢尾花 Notebook 完成实际回归建模。",
+          "sortOrder": 5,
+          "resources": [
+            {
+              "key": "resource.ml.lr.questions.application",
+              "type": "QUESTION",
+              "title": "线性回归工程应用练习",
+              "difficulty": 1,
+              "experience": 0,
+              "sortOrder": 1
+            },
+            {
+              "key": "resource.ml.lr.lab",
+              "type": "LAB",
+              "title": "鸢尾花一元线性回归实验",
+              "fileName": "linear_regression_tutorial.ipynb",
+              "assetKey": "asset.lab.linear-regression",
+              "difficulty": 1,
+              "experience": 30,
+              "sortOrder": 2
+            },
+            {
+              "key": "resource.ml.lr.code",
+              "type": "CODE",
+              "title": "一元线性回归配套代码",
+              "fileName": "linear_regression_tutorial.py",
+              "assetKey": "asset.code.linear-regression",
+              "difficulty": 1,
+              "experience": 10,
+              "sortOrder": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "course.dl.cnn",
+      "courseCode": "DL-CNN",
+      "categoryKey": "category.dl",
+      "title": "卷积神经网络与图像识别",
+      "description": "通过 CIFAR-10 实验、卷积特征可视化、LeNet 手写数字识别与人脸识别理解 CNN 的完整处理流程。",
+      "difficulty": 2,
+      "totalExperience": 130,
+      "sortOrder": 2,
+      "chapters": [
+        {
+          "key": "chapter.dl.cnn.01",
+          "chapterCode": "DL-CNN-01",
+          "title": "第 1 章：卷积与图像特征",
+          "description": "运行 CNN 图像分类实验并观察卷积、池化和特征提取过程。",
+          "sortOrder": 1,
+          "resources": [
+            {
+              "key": "resource.dl.cnn.lab",
+              "type": "LAB",
+              "title": "CIFAR-10 卷积神经网络实验",
+              "fileName": "CNNImage.ipynb",
+              "assetKey": "asset.lab.cnn",
+              "difficulty": 2,
+              "experience": 30,
+              "sortOrder": 1
+            },
+            {
+              "key": "resource.dl.cnn.code",
+              "type": "CODE",
+              "title": "CNN 图像分类配套代码",
+              "fileName": "CNNImage.py",
+              "assetKey": "asset.code.cnn",
+              "difficulty": 2,
+              "experience": 10,
+              "sortOrder": 2
+            },
+            {
+              "key": "resource.dl.cnn.game",
+              "type": "GAME",
+              "title": "卷积神经网络特征提取",
+              "difficulty": 2,
+              "experience": 30,
+              "sortOrder": 3,
+              "gameCode": "cnn-visualization"
+            }
+          ]
+        },
+        {
+          "key": "chapter.dl.cnn.02",
+          "chapterCode": "DL-CNN-02",
+          "title": "第 2 章：LeNet 手写数字识别",
+          "description": "通过经典 LeNet 结构完成手写数字预测。",
+          "sortOrder": 2,
+          "resources": [
+            {
+              "key": "resource.dl.lenet.game",
+              "type": "GAME",
+              "title": "LeNet 手写数字识别",
+              "difficulty": 2,
+              "experience": 25,
+              "sortOrder": 1,
+              "gameCode": "lenet"
+            }
+          ]
+        },
+        {
+          "key": "chapter.dl.cnn.03",
+          "chapterCode": "DL-CNN-03",
+          "title": "第 3 章：人脸识别实践",
+          "description": "准备样本、训练识别器并完成一次识别验证。",
+          "sortOrder": 3,
+          "resources": [
+            {
+              "key": "resource.dl.face.game",
+              "type": "GAME",
+              "title": "人脸识别训练实验",
+              "difficulty": 2,
+              "experience": 35,
+              "sortOrder": 1,
+              "gameCode": "face-recognition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "course.nn.basic",
+      "courseCode": "NN-BASIC",
+      "categoryKey": "category.nn",
+      "title": "神经网络基础与多层感知机",
+      "description": "从神经网络术语、网络结构到前向与反向传播，配合 MLP 手写数字实验建立完整认知。",
+      "difficulty": 2,
+      "totalExperience": 110,
+      "sortOrder": 3,
+      "chapters": [
+        {
+          "key": "chapter.nn.01",
+          "chapterCode": "NN-BASIC-01",
+          "title": "第 1 章：神经网络核心术语",
+          "description": "认识神经元、权重、偏置、激活函数、损失函数和优化器。",
+          "sortOrder": 1,
+          "resources": [
+            {
+              "key": "resource.nn.terms.game",
+              "type": "GAME",
+              "title": "神经网络术语挑战",
+              "difficulty": 1,
+              "experience": 20,
+              "sortOrder": 1,
+              "gameCode": "neural-terms"
+            }
+          ]
+        },
+        {
+          "key": "chapter.nn.02",
+          "chapterCode": "NN-BASIC-02",
+          "title": "第 2 章：网络结构与 MLP",
+          "description": "搭建多层感知机并完成手写数字分类。",
+          "sortOrder": 2,
+          "resources": [
+            {
+              "key": "resource.nn.mlp.lab",
+              "type": "LAB",
+              "title": "MLP 手写数字分类实验",
+              "fileName": "MLPNumber.ipynb",
+              "assetKey": "asset.lab.mlp",
+              "difficulty": 2,
+              "experience": 30,
+              "sortOrder": 1
+            },
+            {
+              "key": "resource.nn.mlp.code",
+              "type": "CODE",
+              "title": "MLP 手写数字配套代码",
+              "fileName": "MLPNumber.py",
+              "assetKey": "asset.code.mlp",
+              "difficulty": 2,
+              "experience": 10,
+              "sortOrder": 2
+            },
+            {
+              "key": "resource.nn.builder.game",
+              "type": "GAME",
+              "title": "可视化构建神经网络",
+              "difficulty": 2,
+              "experience": 25,
+              "sortOrder": 3,
+              "gameCode": "network-builder"
+            }
+          ]
+        },
+        {
+          "key": "chapter.nn.03",
+          "chapterCode": "NN-BASIC-03",
+          "title": "第 3 章：前向与反向传播",
+          "description": "观察信息前向流动和梯度反向更新的过程。",
+          "sortOrder": 3,
+          "resources": [
+            {
+              "key": "resource.nn.backprop.game",
+              "type": "GAME",
+              "title": "前向传播与反向传播体验",
+              "difficulty": 2,
+              "experience": 25,
+              "sortOrder": 1,
+              "gameCode": "backpropagation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "course.nlp.rnn-embedding",
+      "courseCode": "NLP-RNN-EMBED",
+      "categoryKey": "category.nlp",
+      "title": "循环神经网络与词向量",
+      "description": "通过字符级 RNN 文本生成和 Embedding 高维向量可视化，理解序列建模与语义空间。",
+      "difficulty": 3,
+      "totalExperience": 65,
+      "sortOrder": 4,
+      "chapters": [
+        {
+          "key": "chapter.nlp.01",
+          "chapterCode": "NLP-RNN-01",
+          "title": "第 1 章：RNN 字符级文本生成",
+          "description": "将字符映射为序列，训练循环神经网络并生成文本。",
+          "sortOrder": 1,
+          "resources": [
+            {
+              "key": "resource.nlp.rnn.lab",
+              "type": "LAB",
+              "title": "RNN 字符级文本生成实验",
+              "fileName": "ShakespereRNN001.ipynb",
+              "assetKey": "asset.lab.rnn",
+              "difficulty": 2,
+              "experience": 30,
+              "sortOrder": 1
+            },
+            {
+              "key": "resource.nlp.rnn.code",
+              "type": "CODE",
+              "title": "RNN 文本生成配套代码",
+              "fileName": "ShakespereRNN001.py",
+              "assetKey": "asset.code.rnn",
+              "difficulty": 2,
+              "experience": 10,
+              "sortOrder": 2
+            }
+          ]
+        },
+        {
+          "key": "chapter.nlp.02",
+          "chapterCode": "NLP-EMBED-02",
+          "title": "第 2 章：Embedding 语义空间",
+          "description": "在高维向量投影中观察距离、聚类和语义关系。",
+          "sortOrder": 2,
+          "resources": [
+            {
+              "key": "resource.nlp.embedding.game",
+              "type": "GAME",
+              "title": "Embedding 高维向量探索",
+              "difficulty": 2,
+              "experience": 25,
+              "sortOrder": 1,
+              "gameCode": "embedding-explorer"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "key": "asset.video.linear-regression",
+      "path": "files/videos/线性回归.mp4",
+      "originalName": "线性回归.mp4",
+      "fileType": "VIDEO",
+      "mimeType": "video/mp4",
+      "sizeBytes": 3520761,
+      "sha256": "4a5bd3eb5a1efb995805f3c21600647375806a9fc0a17549e7812347a8194175",
+      "sourcePath": "机器学习/线性回归.mp4",
+      "sourceSha256": "4a5bd3eb5a1efb995805f3c21600647375806a9fc0a17549e7812347a8194175",
+      "compatibilityAdjusted": false,
+      "normalized": false
+    },
+    {
+      "key": "asset.lab.linear-regression",
+      "path": "files/labs/linear_regression_tutorial.ipynb",
+      "originalName": "linear_regression_tutorial.ipynb",
+      "fileType": "LAB",
+      "mimeType": "application/x-ipynb+json",
+      "sizeBytes": 5584,
+      "sha256": "2789156a8c07c4925c4dafa85e17413c34c84947007c1d5d7b68ecde60f83b9d",
+      "sourcePath": "scr/linear_regression/linear_regression_tutorial.ipynb",
+      "sourceSha256": "9e41cdf1c00134edf8a92569476448069f412d545a62ddd40f76a3dff310c5aa",
+      "compatibilityAdjusted": false,
+      "normalized": true
+    },
+    {
+      "key": "asset.code.linear-regression",
+      "path": "files/code/linear_regression_tutorial.py",
+      "originalName": "linear_regression_tutorial.py",
+      "fileType": "CODE",
+      "mimeType": "text/x-python",
+      "sizeBytes": 1429,
+      "sha256": "1e46fb57dd151f4c4e987012a049b79e6ff63a934822d4bf0c3b55226bc90e1e",
+      "sourcePath": "scr/linear_regression/linear_regression_tutorial.py",
+      "sourceSha256": "b2bb6563135f1dc667181f4583220cde789dffe5d85c1ae3d0224bbdf1002af2",
+      "compatibilityAdjusted": false,
+      "normalized": true
+    },
+    {
+      "key": "asset.lab.cnn",
+      "path": "files/labs/CNNImage.ipynb",
+      "originalName": "CNNImage.ipynb",
+      "fileType": "LAB",
+      "mimeType": "application/x-ipynb+json",
+      "sizeBytes": 4493,
+      "sha256": "0ecbbb63a806261024045e7453901586870f45df8c67efef4261bf0e0e54e82b",
+      "sourcePath": "scr/cnn/CNNImage.ipynb",
+      "sourceSha256": "177f9085bed1b8b9cd2ad52442f89d33c531ae7aaaaafe97180a8f483fcd9d0c",
+      "compatibilityAdjusted": true,
+      "normalized": true
+    },
+    {
+      "key": "asset.code.cnn",
+      "path": "files/code/CNNImage.py",
+      "originalName": "CNNImage.py",
+      "fileType": "CODE",
+      "mimeType": "text/x-python",
+      "sizeBytes": 2932,
+      "sha256": "d0f07e69f9406d05bcef2d808b5d33c1e38d555cecbd2cff4729995704fd27bb",
+      "sourcePath": "scr/cnn/CNNImage.py",
+      "sourceSha256": "aa18e6de028486bd3573fe02807d6f71d8cf1e37d4b4d208f2c702ae62987855",
+      "compatibilityAdjusted": true,
+      "normalized": true
+    },
+    {
+      "key": "asset.lab.mlp",
+      "path": "files/labs/MLPNumber.ipynb",
+      "originalName": "MLPNumber.ipynb",
+      "fileType": "LAB",
+      "mimeType": "application/x-ipynb+json",
+      "sizeBytes": 4076,
+      "sha256": "eb8ecef4a3c4522b19542fa75d4622610d7a219a617aaba957fdd6c8c4a0d71e",
+      "sourcePath": "scr/mlp/MLPNumber.ipynb",
+      "sourceSha256": "0a983c90bbf25518688ff68c9428b2568ac0815f21f273bf1cc1bc6be7d2d5b5",
+      "compatibilityAdjusted": false,
+      "normalized": true
+    },
+    {
+      "key": "asset.code.mlp",
+      "path": "files/code/MLPNumber.py",
+      "originalName": "MLPNumber.py",
+      "fileType": "CODE",
+      "mimeType": "text/x-python",
+      "sizeBytes": 1939,
+      "sha256": "299fe1eaa83f42a2ac2a8c20af118aaaeb78f80db623c648c412f9925f0b12d1",
+      "sourcePath": "scr/mlp/MLPNumber.py",
+      "sourceSha256": "a29ea641d46786a66b71c981827748f14ce90f2adc145722f305396927df629e",
+      "compatibilityAdjusted": false,
+      "normalized": true
+    },
+    {
+      "key": "asset.lab.rnn",
+      "path": "files/labs/ShakespereRNN001.ipynb",
+      "originalName": "ShakespereRNN001.ipynb",
+      "fileType": "LAB",
+      "mimeType": "application/x-ipynb+json",
+      "sizeBytes": 3556,
+      "sha256": "998358f588104982514ca71e819c3a1137e8dd6a0ea2f5abff581681c0761a6f",
+      "sourcePath": "scr/rnn/ShakespereRNN001.ipynb",
+      "sourceSha256": "77aba20952bb383702247bc740101b51f815d5df35da1d849da15386eee74883",
+      "compatibilityAdjusted": true,
+      "normalized": true
+    },
+    {
+      "key": "asset.code.rnn",
+      "path": "files/code/ShakespereRNN001.py",
+      "originalName": "ShakespereRNN001.py",
+      "fileType": "CODE",
+      "mimeType": "text/x-python",
+      "sizeBytes": 2213,
+      "sha256": "22897f59eab051ddc2da569ba8c29aa2facbc8952223678c977ad83ac2aad11f",
+      "sourcePath": "scr/rnn/ShakespereRNN001.py",
+      "sourceSha256": "2838763f54294e6e0598e85ca526c683cbff026bbc73ad8fcd11c7bb7c5c6e3c",
+      "compatibilityAdjusted": true,
+      "normalized": true
+    }
+  ],
+  "questionSets": [
+    {
+      "key": "question-set.ml-lr-basic",
+      "setCode": "ML-LR-BASIC",
+      "resourceKey": "resource.ml.lr.questions.basic",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.01",
+      "title": "线性回归基础练习",
+      "mode": "ORDERED",
+      "drawCount": 0,
+      "passScore": 60,
+      "status": "PUBLISHED",
+      "sortOrder": 2,
+      "questionKeys": [
+        "question.ml.lr.001",
+        "question.ml.lr.003",
+        "question.ml.lr.004",
+        "question.ml.lr.005",
+        "question.ml.lr.009",
+        "question.ml.lr.011",
+        "question.ml.lr.013",
+        "question.ml.lr.014",
+        "question.ml.lr.015",
+        "question.ml.lr.018"
+      ]
+    },
+    {
+      "key": "question-set.ml-lr-loss",
+      "setCode": "ML-LR-LOSS",
+      "resourceKey": "resource.ml.lr.questions.loss",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.02",
+      "title": "损失函数与优化练习",
+      "mode": "ORDERED",
+      "drawCount": 0,
+      "passScore": 60,
+      "status": "PUBLISHED",
+      "sortOrder": 1,
+      "questionKeys": [
+        "question.ml.lr.002",
+        "question.ml.lr.012",
+        "question.ml.lr.028",
+        "question.ml.lr.031",
+        "question.ml.lr.033"
+      ]
+    },
+    {
+      "key": "question-set.ml-lr-eval",
+      "setCode": "ML-LR-EVAL",
+      "resourceKey": "resource.ml.lr.questions.evaluation",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.03",
+      "title": "模型评价与诊断练习",
+      "mode": "ORDERED",
+      "drawCount": 0,
+      "passScore": 60,
+      "status": "PUBLISHED",
+      "sortOrder": 1,
+      "questionKeys": [
+        "question.ml.lr.006",
+        "question.ml.lr.007",
+        "question.ml.lr.016",
+        "question.ml.lr.020",
+        "question.ml.lr.022",
+        "question.ml.lr.024",
+        "question.ml.lr.026",
+        "question.ml.lr.034",
+        "question.ml.lr.036",
+        "question.ml.lr.041",
+        "question.ml.lr.050"
+      ]
+    },
+    {
+      "key": "question-set.ml-lr-issues",
+      "setCode": "ML-LR-ISSUES",
+      "resourceKey": "resource.ml.lr.questions.issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "title": "常见问题与正则化练习",
+      "mode": "ORDERED",
+      "drawCount": 0,
+      "passScore": 60,
+      "status": "PUBLISHED",
+      "sortOrder": 1,
+      "questionKeys": [
+        "question.ml.lr.008",
+        "question.ml.lr.010",
+        "question.ml.lr.017",
+        "question.ml.lr.021",
+        "question.ml.lr.023",
+        "question.ml.lr.027",
+        "question.ml.lr.029",
+        "question.ml.lr.030",
+        "question.ml.lr.035",
+        "question.ml.lr.039",
+        "question.ml.lr.040",
+        "question.ml.lr.043",
+        "question.ml.lr.044",
+        "question.ml.lr.047"
+      ]
+    },
+    {
+      "key": "question-set.ml-lr-app",
+      "setCode": "ML-LR-APP",
+      "resourceKey": "resource.ml.lr.questions.application",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.05",
+      "title": "线性回归工程应用练习",
+      "mode": "ORDERED",
+      "drawCount": 0,
+      "passScore": 60,
+      "status": "PUBLISHED",
+      "sortOrder": 1,
+      "questionKeys": [
+        "question.ml.lr.019",
+        "question.ml.lr.025",
+        "question.ml.lr.032",
+        "question.ml.lr.037",
+        "question.ml.lr.038",
+        "question.ml.lr.042",
+        "question.ml.lr.045",
+        "question.ml.lr.046",
+        "question.ml.lr.048",
+        "question.ml.lr.049"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "key": "question.ml.lr.001",
+      "questionCode": "ML-LR-001",
+      "sourceId": 1,
+      "sourceCategory": "linear-basic",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.01",
+      "questionType": "SINGLE",
+      "stem": "线性回归的主要目的是什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "分类数据"
+        },
+        {
+          "key": "B",
+          "label": "聚类数据"
+        },
+        {
+          "key": "C",
+          "label": "预测数值"
+        },
+        {
+          "key": "D",
+          "label": "降维"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "正确答案为 C：预测数值。本题考查“线性回归基础”相关知识。",
+      "difficulty": 1,
+      "experience": 5,
+      "knowledgePoints": "线性回归基础|linear-basic",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.002",
+      "questionCode": "ML-LR-002",
+      "sourceId": 2,
+      "sourceCategory": "linear-loss",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.02",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，我们通常使用哪种损失函数？",
+      "options": [
+        {
+          "key": "A",
+          "label": "交叉熵损失"
+        },
+        {
+          "key": "B",
+          "label": "均方误差"
+        },
+        {
+          "key": "C",
+          "label": "Hinge损失"
+        },
+        {
+          "key": "D",
+          "label": "KL散度"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "正确答案为 B：均方误差。本题考查“损失函数与优化”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "损失函数与优化|linear-loss",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.003",
+      "questionCode": "ML-LR-003",
+      "sourceId": 3,
+      "sourceCategory": "linear-basic",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.01",
+      "questionType": "SINGLE",
+      "stem": "以下哪个是线性回归模型的数学表达式？",
+      "options": [
+        {
+          "key": "A",
+          "label": "y = a + bx"
+        },
+        {
+          "key": "B",
+          "label": "y = ax² + bx + c"
+        },
+        {
+          "key": "C",
+          "label": "y = e^(a + bx)"
+        },
+        {
+          "key": "D",
+          "label": "y = sin(a + bx)"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：y = a + bx。本题考查“线性回归基础”相关知识。",
+      "difficulty": 1,
+      "experience": 5,
+      "knowledgePoints": "线性回归基础|linear-basic",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.004",
+      "questionCode": "ML-LR-004",
+      "sourceId": 4,
+      "sourceCategory": "linear-basic",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.01",
+      "questionType": "SINGLE",
+      "stem": "在简单线性回归中，自变量的个数是多少？",
+      "options": [
+        {
+          "key": "A",
+          "label": "1个"
+        },
+        {
+          "key": "B",
+          "label": "2个"
+        },
+        {
+          "key": "C",
+          "label": "3个"
+        },
+        {
+          "key": "D",
+          "label": "任意个"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：1个。本题考查“线性回归基础”相关知识。",
+      "difficulty": 1,
+      "experience": 5,
+      "knowledgePoints": "线性回归基础|linear-basic",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.005",
+      "questionCode": "ML-LR-005",
+      "sourceId": 5,
+      "sourceCategory": "linear-basic",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.01",
+      "questionType": "SINGLE",
+      "stem": "线性回归假设自变量和因变量之间存在什么关系？",
+      "options": [
+        {
+          "key": "A",
+          "label": "非线性关系"
+        },
+        {
+          "key": "B",
+          "label": "线性关系"
+        },
+        {
+          "key": "C",
+          "label": "指数关系"
+        },
+        {
+          "key": "D",
+          "label": "对数关系"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "正确答案为 B：线性关系。本题考查“线性回归基础”相关知识。",
+      "difficulty": 1,
+      "experience": 5,
+      "knowledgePoints": "线性回归基础|linear-basic",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.006",
+      "questionCode": "ML-LR-006",
+      "sourceId": 6,
+      "sourceCategory": "linear-evaluation",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.03",
+      "questionType": "SINGLE",
+      "stem": "以下哪个指标可以用来评估线性回归模型的拟合程度？",
+      "options": [
+        {
+          "key": "A",
+          "label": "准确率"
+        },
+        {
+          "key": "B",
+          "label": "F1分数"
+        },
+        {
+          "key": "C",
+          "label": "R²得分"
+        },
+        {
+          "key": "D",
+          "label": "召回率"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "正确答案为 C：R²得分。本题考查“模型评价与诊断”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "模型评价与诊断|linear-evaluation",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.007",
+      "questionCode": "ML-LR-007",
+      "sourceId": 7,
+      "sourceCategory": "linear-evaluation",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.03",
+      "questionType": "SINGLE",
+      "stem": "如果线性回归模型的R²得分接近1，说明什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "模型拟合效果差"
+        },
+        {
+          "key": "B",
+          "label": "模型拟合效果好"
+        },
+        {
+          "key": "C",
+          "label": "自变量与因变量无关"
+        },
+        {
+          "key": "D",
+          "label": "存在过拟合"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "正确答案为 B：模型拟合效果好。本题考查“模型评价与诊断”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "模型评价与诊断|linear-evaluation",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.008",
+      "questionCode": "ML-LR-008",
+      "sourceId": 8,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "在多元线性回归中，当自变量之间存在高度相关性时，会出现什么问题？",
+      "options": [
+        {
+          "key": "A",
+          "label": "过拟合"
+        },
+        {
+          "key": "B",
+          "label": "欠拟合"
+        },
+        {
+          "key": "C",
+          "label": "多重共线性"
+        },
+        {
+          "key": "D",
+          "label": "异方差性"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "正确答案为 C：多重共线性。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.009",
+      "questionCode": "ML-LR-009",
+      "sourceId": 9,
+      "sourceCategory": "linear-basic",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.01",
+      "questionType": "SINGLE",
+      "stem": "线性回归模型中的截距项表示什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "当自变量为0时，因变量的预测值"
+        },
+        {
+          "key": "B",
+          "label": "自变量每变化1单位，因变量的变化量"
+        },
+        {
+          "key": "C",
+          "label": "模型的拟合程度"
+        },
+        {
+          "key": "D",
+          "label": "自变量之间的相关性"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：当自变量为0时，因变量的预测值。本题考查“线性回归基础”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "线性回归基础|linear-basic",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.010",
+      "questionCode": "ML-LR-010",
+      "sourceId": 10,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "以下哪个方法可以用来解决线性回归中的过拟合问题？",
+      "options": [
+        {
+          "key": "A",
+          "label": "增加训练数据"
+        },
+        {
+          "key": "B",
+          "label": "减少特征数量"
+        },
+        {
+          "key": "C",
+          "label": "使用正则化"
+        },
+        {
+          "key": "D",
+          "label": "以上都是"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "正确答案为 D：以上都是。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.011",
+      "questionCode": "ML-LR-011",
+      "sourceId": 11,
+      "sourceCategory": "linear-basic",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.01",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，残差是指什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "预测值与真实值之间的差值"
+        },
+        {
+          "key": "B",
+          "label": "自变量的平均值"
+        },
+        {
+          "key": "C",
+          "label": "因变量的标准差"
+        },
+        {
+          "key": "D",
+          "label": "模型的斜率"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：预测值与真实值之间的差值。本题考查“线性回归基础”相关知识。",
+      "difficulty": 1,
+      "experience": 5,
+      "knowledgePoints": "线性回归基础|linear-basic",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.012",
+      "questionCode": "ML-LR-012",
+      "sourceId": 12,
+      "sourceCategory": "linear-loss",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.02",
+      "questionType": "SINGLE",
+      "stem": "最小二乘法在线性回归中用于什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "最小化残差平方和"
+        },
+        {
+          "key": "B",
+          "label": "最大化似然函数"
+        },
+        {
+          "key": "C",
+          "label": "最小化绝对值误差"
+        },
+        {
+          "key": "D",
+          "label": "最大化相关系数"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：最小化残差平方和。本题考查“损失函数与优化”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "损失函数与优化|linear-loss",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.013",
+      "questionCode": "ML-LR-013",
+      "sourceId": 13,
+      "sourceCategory": "linear-basic",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.01",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，斜率的含义是什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "自变量变化一个单位时，因变量的平均变化量"
+        },
+        {
+          "key": "B",
+          "label": "自变量和因变量的相关系数"
+        },
+        {
+          "key": "C",
+          "label": "模型的截距值"
+        },
+        {
+          "key": "D",
+          "label": "残差的标准差"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：自变量变化一个单位时，因变量的平均变化量。本题考查“线性回归基础”相关知识。",
+      "difficulty": 1,
+      "experience": 5,
+      "knowledgePoints": "线性回归基础|linear-basic",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.014",
+      "questionCode": "ML-LR-014",
+      "sourceId": 14,
+      "sourceCategory": "linear-basic",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.01",
+      "questionType": "SINGLE",
+      "stem": "以下哪个假设是线性回归的基本假设？",
+      "options": [
+        {
+          "key": "A",
+          "label": "自变量和因变量呈线性关系"
+        },
+        {
+          "key": "B",
+          "label": "自变量服从正态分布"
+        },
+        {
+          "key": "C",
+          "label": "因变量是分类变量"
+        },
+        {
+          "key": "D",
+          "label": "样本量必须大于100"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：自变量和因变量呈线性关系。本题考查“线性回归基础”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "线性回归基础|linear-basic",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.015",
+      "questionCode": "ML-LR-015",
+      "sourceId": 15,
+      "sourceCategory": "linear-basic",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.01",
+      "questionType": "SINGLE",
+      "stem": "多元线性回归与简单线性回归的主要区别是什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "多元线性回归有多个自变量"
+        },
+        {
+          "key": "B",
+          "label": "多元线性回归有多个因变量"
+        },
+        {
+          "key": "C",
+          "label": "多元线性回归使用非线性关系"
+        },
+        {
+          "key": "D",
+          "label": "多元线性回归不需要假设检验"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：多元线性回归有多个自变量。本题考查“线性回归基础”相关知识。",
+      "difficulty": 1,
+      "experience": 5,
+      "knowledgePoints": "线性回归基础|linear-basic",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.016",
+      "questionCode": "ML-LR-016",
+      "sourceId": 16,
+      "sourceCategory": "linear-evaluation",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.03",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，p-value用于检验什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "自变量的系数是否显著不为零"
+        },
+        {
+          "key": "B",
+          "label": "模型的R²值是否显著"
+        },
+        {
+          "key": "C",
+          "label": "残差是否服从正态分布"
+        },
+        {
+          "key": "D",
+          "label": "自变量之间是否存在多重共线性"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：自变量的系数是否显著不为零。本题考查“模型评价与诊断”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "模型评价与诊断|linear-evaluation",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.017",
+      "questionCode": "ML-LR-017",
+      "sourceId": 17,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "岭回归（Ridge Regression）主要用于解决什么问题？",
+      "options": [
+        {
+          "key": "A",
+          "label": "多重共线性"
+        },
+        {
+          "key": "B",
+          "label": "异方差性"
+        },
+        {
+          "key": "C",
+          "label": "样本量不足"
+        },
+        {
+          "key": "D",
+          "label": "非线性关系"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：多重共线性。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.018",
+      "questionCode": "ML-LR-018",
+      "sourceId": 18,
+      "sourceCategory": "linear-basic",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.01",
+      "questionType": "SINGLE",
+      "stem": "以下哪个是线性回归模型的优点？",
+      "options": [
+        {
+          "key": "A",
+          "label": "计算简单，易于解释"
+        },
+        {
+          "key": "B",
+          "label": "可以处理非线性关系"
+        },
+        {
+          "key": "C",
+          "label": "对异常值不敏感"
+        },
+        {
+          "key": "D",
+          "label": "不需要任何假设"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：计算简单，易于解释。本题考查“线性回归基础”相关知识。",
+      "difficulty": 1,
+      "experience": 5,
+      "knowledgePoints": "线性回归基础|linear-basic",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.019",
+      "questionCode": "ML-LR-019",
+      "sourceId": 19,
+      "sourceCategory": "linear-application",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.05",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，标准化（Standardization）的作用是什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "使不同尺度的特征具有可比性"
+        },
+        {
+          "key": "B",
+          "label": "提高模型的R²值"
+        },
+        {
+          "key": "C",
+          "label": "减少样本量需求"
+        },
+        {
+          "key": "D",
+          "label": "消除多重共线性"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：使不同尺度的特征具有可比性。本题考查“线性回归工程应用”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "线性回归工程应用|linear-application",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.020",
+      "questionCode": "ML-LR-020",
+      "sourceId": 20,
+      "sourceCategory": "linear-evaluation",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.03",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，残差分析的主要目的是什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "检查模型假设是否成立"
+        },
+        {
+          "key": "B",
+          "label": "计算模型的预测精度"
+        },
+        {
+          "key": "C",
+          "label": "选择最优的自变量"
+        },
+        {
+          "key": "D",
+          "label": "确定样本量大小"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：检查模型假设是否成立。本题考查“模型评价与诊断”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "模型评价与诊断|linear-evaluation",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.021",
+      "questionCode": "ML-LR-021",
+      "sourceId": 21,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，如果残差呈现漏斗形状，说明存在什么问题？",
+      "options": [
+        {
+          "key": "A",
+          "label": "异方差性"
+        },
+        {
+          "key": "B",
+          "label": "多重共线性"
+        },
+        {
+          "key": "C",
+          "label": "自相关"
+        },
+        {
+          "key": "D",
+          "label": "非线性关系"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：异方差性。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.022",
+      "questionCode": "ML-LR-022",
+      "sourceId": 22,
+      "sourceCategory": "linear-evaluation",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.03",
+      "questionType": "SINGLE",
+      "stem": "调整R²（Adjusted R²）与普通R²的主要区别是什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "调整R²考虑了自变量的数量"
+        },
+        {
+          "key": "B",
+          "label": "调整R²的取值范围更大"
+        },
+        {
+          "key": "C",
+          "label": "调整R²不适用于多元线性回归"
+        },
+        {
+          "key": "D",
+          "label": "调整R²可以处理分类变量"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：调整R²考虑了自变量的数量。本题考查“模型评价与诊断”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "模型评价与诊断|linear-evaluation",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.023",
+      "questionCode": "ML-LR-023",
+      "sourceId": 23,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，Lasso回归的主要特点是什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "可以进行特征选择"
+        },
+        {
+          "key": "B",
+          "label": "只能处理线性关系"
+        },
+        {
+          "key": "C",
+          "label": "对异常值敏感"
+        },
+        {
+          "key": "D",
+          "label": "不需要正则化参数"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：可以进行特征选择。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.024",
+      "questionCode": "ML-LR-024",
+      "sourceId": 24,
+      "sourceCategory": "linear-evaluation",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.03",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，决定系数（R²）的取值范围是多少？",
+      "options": [
+        {
+          "key": "A",
+          "label": "0到1之间"
+        },
+        {
+          "key": "B",
+          "label": "-1到1之间"
+        },
+        {
+          "key": "C",
+          "label": "任意实数"
+        },
+        {
+          "key": "D",
+          "label": "大于0"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：0到1之间。本题考查“模型评价与诊断”相关知识。",
+      "difficulty": 1,
+      "experience": 5,
+      "knowledgePoints": "模型评价与诊断|linear-evaluation",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.025",
+      "questionCode": "ML-LR-025",
+      "sourceId": 25,
+      "sourceCategory": "linear-application",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.05",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，如果自变量是分类变量，应该如何处理？",
+      "options": [
+        {
+          "key": "A",
+          "label": "使用哑变量（Dummy Variables）"
+        },
+        {
+          "key": "B",
+          "label": "直接作为数值变量使用"
+        },
+        {
+          "key": "C",
+          "label": "取对数后使用"
+        },
+        {
+          "key": "D",
+          "label": "标准化后使用"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：使用哑变量（Dummy Variables）。本题考查“线性回归工程应用”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "线性回归工程应用|linear-application",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.026",
+      "questionCode": "ML-LR-026",
+      "sourceId": 26,
+      "sourceCategory": "linear-evaluation",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.03",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，置信区间和预测区间的区别是什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "置信区间针对参数，预测区间针对单个预测值"
+        },
+        {
+          "key": "B",
+          "label": "置信区间更宽"
+        },
+        {
+          "key": "C",
+          "label": "预测区间只适用于训练数据"
+        },
+        {
+          "key": "D",
+          "label": "两者没有区别"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：置信区间针对参数，预测区间针对单个预测值。本题考查“模型评价与诊断”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "模型评价与诊断|linear-evaluation",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.027",
+      "questionCode": "ML-LR-027",
+      "sourceId": 27,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，如果两个自变量高度相关，会导致什么问题？",
+      "options": [
+        {
+          "key": "A",
+          "label": "系数估计不稳定"
+        },
+        {
+          "key": "B",
+          "label": "R²值降低"
+        },
+        {
+          "key": "C",
+          "label": "残差增大"
+        },
+        {
+          "key": "D",
+          "label": "模型无法拟合"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：系数估计不稳定。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.028",
+      "questionCode": "ML-LR-028",
+      "sourceId": 28,
+      "sourceCategory": "linear-loss",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.02",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，均方误差（MSE）和均方根误差（RMSE）的关系是什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "RMSE是MSE的平方根"
+        },
+        {
+          "key": "B",
+          "label": "MSE是RMSE的平方"
+        },
+        {
+          "key": "C",
+          "label": "两者没有关系"
+        },
+        {
+          "key": "D",
+          "label": "MSE总是大于RMSE"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：RMSE是MSE的平方根。本题考查“损失函数与优化”相关知识。",
+      "difficulty": 1,
+      "experience": 5,
+      "knowledgePoints": "损失函数与优化|linear-loss",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.029",
+      "questionCode": "ML-LR-029",
+      "sourceId": 29,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，异常值（Outliers）对模型有什么影响？",
+      "options": [
+        {
+          "key": "A",
+          "label": "可能导致系数估计偏差"
+        },
+        {
+          "key": "B",
+          "label": "提高模型的R²值"
+        },
+        {
+          "key": "C",
+          "label": "减少多重共线性"
+        },
+        {
+          "key": "D",
+          "label": "使模型更稳健"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：可能导致系数估计偏差。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.030",
+      "questionCode": "ML-LR-030",
+      "sourceId": 30,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，正则化的主要目的是什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "防止过拟合"
+        },
+        {
+          "key": "B",
+          "label": "提高计算速度"
+        },
+        {
+          "key": "C",
+          "label": "增加模型复杂度"
+        },
+        {
+          "key": "D",
+          "label": "减少样本量需求"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：防止过拟合。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.031",
+      "questionCode": "ML-LR-031",
+      "sourceId": 31,
+      "sourceCategory": "linear-loss",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.02",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，梯度下降法用于什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "最小化损失函数"
+        },
+        {
+          "key": "B",
+          "label": "最大化似然函数"
+        },
+        {
+          "key": "C",
+          "label": "计算相关系数"
+        },
+        {
+          "key": "D",
+          "label": "进行假设检验"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：最小化损失函数。本题考查“损失函数与优化”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "损失函数与优化|linear-loss",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.032",
+      "questionCode": "ML-LR-032",
+      "sourceId": 32,
+      "sourceCategory": "linear-application",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.05",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，特征工程的主要目的是什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "提取更有意义的特征"
+        },
+        {
+          "key": "B",
+          "label": "减少计算时间"
+        },
+        {
+          "key": "C",
+          "label": "增加数据量"
+        },
+        {
+          "key": "D",
+          "label": "简化模型表达式"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：提取更有意义的特征。本题考查“线性回归工程应用”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "线性回归工程应用|linear-application",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.033",
+      "questionCode": "ML-LR-033",
+      "sourceId": 33,
+      "sourceCategory": "linear-loss",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.02",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，学习率（Learning Rate）是什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "梯度下降中的步长参数"
+        },
+        {
+          "key": "B",
+          "label": "模型的准确率"
+        },
+        {
+          "key": "C",
+          "label": "自变量的系数"
+        },
+        {
+          "key": "D",
+          "label": "残差的标准差"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：梯度下降中的步长参数。本题考查“损失函数与优化”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "损失函数与优化|linear-loss",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.034",
+      "questionCode": "ML-LR-034",
+      "sourceId": 34,
+      "sourceCategory": "linear-evaluation",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.03",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，训练集和测试集的划分是为了什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "评估模型的泛化能力"
+        },
+        {
+          "key": "B",
+          "label": "增加数据量"
+        },
+        {
+          "key": "C",
+          "label": "减少计算时间"
+        },
+        {
+          "key": "D",
+          "label": "简化模型"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：评估模型的泛化能力。本题考查“模型评价与诊断”相关知识。",
+      "difficulty": 1,
+      "experience": 5,
+      "knowledgePoints": "模型评价与诊断|linear-evaluation",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.035",
+      "questionCode": "ML-LR-035",
+      "sourceId": 35,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，如果残差不服从正态分布，会影响什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "假设检验的准确性"
+        },
+        {
+          "key": "B",
+          "label": "模型的预测能力"
+        },
+        {
+          "key": "C",
+          "label": "自变量的选择"
+        },
+        {
+          "key": "D",
+          "label": "特征工程的效果"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：假设检验的准确性。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.036",
+      "questionCode": "ML-LR-036",
+      "sourceId": 36,
+      "sourceCategory": "linear-evaluation",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.03",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，交叉验证（Cross-Validation）的主要目的是什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "更可靠地评估模型性能"
+        },
+        {
+          "key": "B",
+          "label": "减少数据量"
+        },
+        {
+          "key": "C",
+          "label": "提高计算速度"
+        },
+        {
+          "key": "D",
+          "label": "简化模型"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：更可靠地评估模型性能。本题考查“模型评价与诊断”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "模型评价与诊断|linear-evaluation",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.037",
+      "questionCode": "ML-LR-037",
+      "sourceId": 37,
+      "sourceCategory": "linear-application",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.05",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，如果自变量和因变量都是对数形式，模型表示什么关系？",
+      "options": [
+        {
+          "key": "A",
+          "label": "弹性关系（弹性系数）"
+        },
+        {
+          "key": "B",
+          "label": "二次关系"
+        },
+        {
+          "key": "C",
+          "label": "指数关系"
+        },
+        {
+          "key": "D",
+          "label": "逻辑关系"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：弹性关系（弹性系数）。本题考查“线性回归工程应用”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "线性回归工程应用|linear-application",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.038",
+      "questionCode": "ML-LR-038",
+      "sourceId": 38,
+      "sourceCategory": "linear-application",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.05",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，逐步回归（Stepwise Regression）用于什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "选择重要的自变量"
+        },
+        {
+          "key": "B",
+          "label": "计算最优的截距"
+        },
+        {
+          "key": "C",
+          "label": "确定样本量"
+        },
+        {
+          "key": "D",
+          "label": "检验异方差性"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：选择重要的自变量。本题考查“线性回归工程应用”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "线性回归工程应用|linear-application",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.039",
+      "questionCode": "ML-LR-039",
+      "sourceId": 39,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，如果模型的R²很高但预测效果差，可能是什么原因？",
+      "options": [
+        {
+          "key": "A",
+          "label": "过拟合"
+        },
+        {
+          "key": "B",
+          "label": "欠拟合"
+        },
+        {
+          "key": "C",
+          "label": "样本量不足"
+        },
+        {
+          "key": "D",
+          "label": "自变量太少"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：过拟合。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.040",
+      "questionCode": "ML-LR-040",
+      "sourceId": 40,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，虚拟变量陷阱（Dummy Variable Trap）是指什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "引入过多虚拟变量导致多重共线性"
+        },
+        {
+          "key": "B",
+          "label": "虚拟变量与因变量无关"
+        },
+        {
+          "key": "C",
+          "label": "虚拟变量无法计算"
+        },
+        {
+          "key": "D",
+          "label": "虚拟变量不符合正态分布"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：引入过多虚拟变量导致多重共线性。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.041",
+      "questionCode": "ML-LR-041",
+      "sourceId": 41,
+      "sourceCategory": "linear-evaluation",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.03",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，AIC和BIC准则用于什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "模型选择"
+        },
+        {
+          "key": "B",
+          "label": "计算残差"
+        },
+        {
+          "key": "C",
+          "label": "确定截距"
+        },
+        {
+          "key": "D",
+          "label": "检验正态性"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：模型选择。本题考查“模型评价与诊断”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "模型评价与诊断|linear-evaluation",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.042",
+      "questionCode": "ML-LR-042",
+      "sourceId": 42,
+      "sourceCategory": "linear-application",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.05",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，交互作用（Interaction）是指什么？",
+      "options": [
+        {
+          "key": "A",
+          "label": "两个自变量共同对因变量产生影响"
+        },
+        {
+          "key": "B",
+          "label": "自变量和因变量之间的关系"
+        },
+        {
+          "key": "C",
+          "label": "残差之间的相关性"
+        },
+        {
+          "key": "D",
+          "label": "模型截距的变化"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：两个自变量共同对因变量产生影响。本题考查“线性回归工程应用”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "线性回归工程应用|linear-application",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.043",
+      "questionCode": "ML-LR-043",
+      "sourceId": 43,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，如果残差存在自相关，会导致什么问题？",
+      "options": [
+        {
+          "key": "A",
+          "label": "标准误估计不准确"
+        },
+        {
+          "key": "B",
+          "label": "R²值偏高"
+        },
+        {
+          "key": "C",
+          "label": "系数估计偏差"
+        },
+        {
+          "key": "D",
+          "label": "模型无法收敛"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：标准误估计不准确。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.044",
+      "questionCode": "ML-LR-044",
+      "sourceId": 44,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，稳健回归（Robust Regression）主要用于什么情况？",
+      "options": [
+        {
+          "key": "A",
+          "label": "数据中存在异常值"
+        },
+        {
+          "key": "B",
+          "label": "自变量高度相关"
+        },
+        {
+          "key": "C",
+          "label": "样本量很小"
+        },
+        {
+          "key": "D",
+          "label": "因变量是分类变量"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：数据中存在异常值。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.045",
+      "questionCode": "ML-LR-045",
+      "sourceId": 45,
+      "sourceCategory": "linear-application",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.05",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，如果因变量是二分类变量，应该使用什么模型？",
+      "options": [
+        {
+          "key": "A",
+          "label": "逻辑回归"
+        },
+        {
+          "key": "B",
+          "label": "仍然可以使用线性回归"
+        },
+        {
+          "key": "C",
+          "label": "决策树"
+        },
+        {
+          "key": "D",
+          "label": "聚类分析"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：逻辑回归。本题考查“线性回归工程应用”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "线性回归工程应用|linear-application",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.046",
+      "questionCode": "ML-LR-046",
+      "sourceId": 46,
+      "sourceCategory": "linear-application",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.05",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，特征缩放（Feature Scaling）的方法有哪些？",
+      "options": [
+        {
+          "key": "A",
+          "label": "标准化和归一化"
+        },
+        {
+          "key": "B",
+          "label": "取对数和平方根"
+        },
+        {
+          "key": "C",
+          "label": "主成分分析和因子分析"
+        },
+        {
+          "key": "D",
+          "label": "聚类和分类"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：标准化和归一化。本题考查“线性回归工程应用”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "线性回归工程应用|linear-application",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.047",
+      "questionCode": "ML-LR-047",
+      "sourceId": 47,
+      "sourceCategory": "linear-issues",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.04",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，如果自变量存在测量误差，会导致什么问题？",
+      "options": [
+        {
+          "key": "A",
+          "label": "系数估计偏差"
+        },
+        {
+          "key": "B",
+          "label": "R²值提高"
+        },
+        {
+          "key": "C",
+          "label": "残差减小"
+        },
+        {
+          "key": "D",
+          "label": "模型更简单"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：系数估计偏差。本题考查“常见问题与正则化”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "常见问题与正则化|linear-issues",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.048",
+      "questionCode": "ML-LR-048",
+      "sourceId": 48,
+      "sourceCategory": "linear-application",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.05",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，时间序列数据需要注意什么问题？",
+      "options": [
+        {
+          "key": "A",
+          "label": "自相关和趋势"
+        },
+        {
+          "key": "B",
+          "label": "多重共线性"
+        },
+        {
+          "key": "C",
+          "label": "异方差性"
+        },
+        {
+          "key": "D",
+          "label": "非线性关系"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：自相关和趋势。本题考查“线性回归工程应用”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "线性回归工程应用|linear-application",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.049",
+      "questionCode": "ML-LR-049",
+      "sourceId": 49,
+      "sourceCategory": "linear-application",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.05",
+      "questionType": "SINGLE",
+      "stem": "在线性回归中，如果模型包含交互项，如何解释系数？",
+      "options": [
+        {
+          "key": "A",
+          "label": "需要考虑两个自变量的联合效应"
+        },
+        {
+          "key": "B",
+          "label": "与普通系数解释相同"
+        },
+        {
+          "key": "C",
+          "label": "无法解释"
+        },
+        {
+          "key": "D",
+          "label": "只解释主效应"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：需要考虑两个自变量的联合效应。本题考查“线性回归工程应用”相关知识。",
+      "difficulty": 5,
+      "experience": 5,
+      "knowledgePoints": "线性回归工程应用|linear-application",
+      "status": "PUBLISHED"
+    },
+    {
+      "key": "question.ml.lr.050",
+      "questionCode": "ML-LR-050",
+      "sourceId": 50,
+      "sourceCategory": "linear-evaluation",
+      "courseKey": "course.ml.lr",
+      "chapterKey": "chapter.ml.lr.03",
+      "questionType": "SINGLE",
+      "stem": "线性回归中，模型诊断（Model Diagnostics）包括哪些内容？",
+      "options": [
+        {
+          "key": "A",
+          "label": "残差分析、共线性检验、异方差检验等"
+        },
+        {
+          "key": "B",
+          "label": "只计算R²值"
+        },
+        {
+          "key": "C",
+          "label": "仅进行假设检验"
+        },
+        {
+          "key": "D",
+          "label": "只检查样本量"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "正确答案为 A：残差分析、共线性检验、异方差检验等。本题考查“模型评价与诊断”相关知识。",
+      "difficulty": 3,
+      "experience": 5,
+      "knowledgePoints": "模型评价与诊断|linear-evaluation",
+      "status": "PUBLISHED"
+    }
+  ],
+  "games": [
+    {
+      "key": "game.backpropagation",
+      "resourceKey": "resource.nn.backprop.game",
+      "gameCode": "backpropagation",
+      "version": "1.0.0",
+      "packagePath": "backpropagation/1.0.0",
+      "packageHash": "bff74f8cadd3205c674839794dedecd0a97377f60b07cd9ba31ba09cfb10d250"
+    },
+    {
+      "key": "game.cnn-visualization",
+      "resourceKey": "resource.dl.cnn.game",
+      "gameCode": "cnn-visualization",
+      "version": "1.0.0",
+      "packagePath": "cnn-visualization/1.0.0",
+      "packageHash": "446fb3543b8493bdb1959924aa4ab65d18e26faef1c067ff046a57c282367cdd"
+    },
+    {
+      "key": "game.embedding-explorer",
+      "resourceKey": "resource.nlp.embedding.game",
+      "gameCode": "embedding-explorer",
+      "version": "1.0.0",
+      "packagePath": "embedding-explorer/1.0.0",
+      "packageHash": "c983d9d3d2b0046f8d7c685a35da11db495aed0a894904f699be3a03b3af79a4"
+    },
+    {
+      "key": "game.face-recognition",
+      "resourceKey": "resource.dl.face.game",
+      "gameCode": "face-recognition",
+      "version": "1.0.0",
+      "packagePath": "face-recognition/1.0.0",
+      "packageHash": "bec933488136a4ef709fe6decedb9e045ce9220cbac69feb419c4e177cd25a93"
+    },
+    {
+      "key": "game.lenet",
+      "resourceKey": "resource.dl.lenet.game",
+      "gameCode": "lenet",
+      "version": "1.0.0",
+      "packagePath": "lenet/1.0.0",
+      "packageHash": "da616b7947fb578792dfc0d83002d6026a9dd53b34dfda3973c5b043f34b5383"
+    },
+    {
+      "key": "game.linear-regression",
+      "resourceKey": "resource.ml.lr.game",
+      "gameCode": "linear-regression",
+      "version": "1.0.0",
+      "packagePath": "linear-regression/1.0.0",
+      "packageHash": "cd469a774458cf5d068bce4517dd0baa86bdd59919b7672c14475f3f6ba37d4a"
+    },
+    {
+      "key": "game.network-builder",
+      "resourceKey": "resource.nn.builder.game",
+      "gameCode": "network-builder",
+      "version": "1.0.0",
+      "packagePath": "network-builder/1.0.0",
+      "packageHash": "32d647d14468bbcf5e0989cc83ecd287e8ca20ce373593fcc913c5f4210de910"
+    },
+    {
+      "key": "game.neural-terms",
+      "resourceKey": "resource.nn.terms.game",
+      "gameCode": "neural-terms",
+      "version": "1.0.0",
+      "packagePath": "neural-terms/1.0.0",
+      "packageHash": "d5b07bae89bbff9904769ff2341278e333c23f37bdd538763b6153fe6f0f52fc"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "机器学习/afebd7bde1427acde9c30032c2112747.mp4",
+      "reason": "与线性回归.mp4 的 SHA-256 完全相同，按内容去重"
+    },
+    {
+      "path": "scr/linear_regression/linear_regression_tutorial2.ipynb",
+      "reason": "内容实际为 Hello World、两数求和和飞机游戏，不属于线性回归课程"
+    },
+    {
+      "path": "scr/linear_regression/linear_regression_tutorial2.py",
+      "reason": "与同名 Notebook 一样属于误放的混合演示代码"
+    },
+    {
+      "path": "小游戏目录中的 start_server.py、ZIP、README、CNAME、编辑器文档",
+      "reason": "仅用于旧版本地开发或发布，不是浏览器运行资源"
+    }
+  ]
+}

@@ -7,15 +7,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -30,6 +33,9 @@ class PlatformIntegrationTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+
+    @Autowired
+    private JdbcTemplate jdbc;
 
     @Test
     void publicCourseDoesNotRevealQuestionSolution() throws Exception {
@@ -95,6 +101,124 @@ class PlatformIntegrationTest {
                         .header("Authorization", "Bearer " + studentAccessToken()))
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.message").value("当前账号没有权限执行此操作"));
+    }
+
+    @Test
+    @Transactional
+    void passwordResetCodeMustBelongToTheRequestedAccount() throws Exception {
+        long userId = 77_778L;
+        String phone = "17777777778";
+        String ownerQq = "97777778";
+        String attackerQq = "98888888";
+        jdbc.update("""
+                INSERT INTO sys_user(id, nickname, phone, qq, password_hash, role, level, experience, level_name)
+                VALUES(?, '密码归属测试用户', ?, ?, '{noop}Before123', 'STUDENT', 1, 0, '初学者')
+                """, userId, phone, ownerQq);
+        jdbc.update("""
+                INSERT INTO email_verification_code(target_email, qq, code, purpose, used, expires_at)
+                VALUES(?, ?, '654321', 'RESET_PASSWORD', FALSE, DATEADD('MINUTE', 10, CURRENT_TIMESTAMP))
+                """, attackerQq + "@qq.com", attackerQq);
+
+        mockMvc.perform(post("/api/auth/reset-password")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"account":"17777777778","qq":"98888888","password":"Hacked123","emailCode":"654321"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("账号与 QQ 号不匹配"));
+
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"account":"17777777778","password":"Before123"}
+                                """))
+                .andExpect(status().isOk());
+        assertThat(jdbc.queryForObject(
+                "SELECT used FROM email_verification_code WHERE qq = ? AND code = '654321'",
+                Boolean.class,
+                attackerQq
+        )).isFalse();
+    }
+
+    @Test
+    @Transactional
+    void authWriteEndpointsRejectInvalidIdentityFormatsAndShortResetPassword() throws Exception {
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"nickname":"非法手机号","phone":"abc-123","qq":"97777779","password":"123456","emailCode":"000000"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("手机号格式不正确"));
+
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"nickname":"非法QQ","phone":"17777777779","qq":"qq-invalid","password":"123456","emailCode":"000000"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("QQ 号格式不正确"));
+
+        mockMvc.perform(post("/api/auth/reset-password")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"account":"13800000000","qq":"123456","password":"1","emailCode":"000000"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("密码至少需要 6 位"));
+    }
+
+    @Test
+    void unknownCourseReturnsNotFoundBusinessResponse() throws Exception {
+        mockMvc.perform(get("/api/learning/courses/99999999"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value(1))
+                .andExpect(jsonPath("$.message").value("课程不存在"))
+                .andExpect(jsonPath("$.data").value(org.hamcrest.Matchers.nullValue()));
+    }
+
+    @Test
+    @Transactional
+    void physicalUserDeletionRemovesSessionsAndVerificationCodes() throws Exception {
+        long userId = 77_777L;
+        String qq = "97777777";
+        jdbc.update("""
+                INSERT INTO sys_user(id, nickname, phone, qq, password_hash, role, level, experience, level_name)
+                VALUES(?, '待删除测试用户', '17777777777', ?, '{noop}123456', 'STUDENT', 1, 0, '初学者')
+                """, userId, qq);
+        jdbc.update("""
+                INSERT INTO email_verification_code(target_email, qq, code, purpose, used, expires_at)
+                VALUES(?, ?, '123456', 'REGISTER', TRUE, DATEADD('MINUTE', 10, CURRENT_TIMESTAMP))
+                """, qq + "@qq.com", qq);
+        jdbc.update("""
+                INSERT INTO question_session(
+                    id, user_id, question_set_id, resource_id, source_type,
+                    total_count, pass_score, expires_at
+                ) VALUES('delete-user-question-session', ?, 1, 1002, 'SET', 1, 60,
+                         DATEADD('MINUTE', 10, CURRENT_TIMESTAMP))
+                """, userId);
+        Long questionId = jdbc.queryForObject("SELECT MIN(id) FROM question_bank", Long.class);
+        jdbc.update("""
+                INSERT INTO question_session_item(session_id, question_id, sort_order)
+                VALUES('delete-user-question-session', ?, 1)
+                """, questionId);
+        jdbc.update("""
+                INSERT INTO game_session(
+                    id, nonce, user_id, resource_id, game_version_id, status, expires_at
+                ) VALUES('delete-user-game-session', 'delete-user-nonce', ?, 1004, 1, 'STARTED',
+                         DATEADD('MINUTE', 10, CURRENT_TIMESTAMP))
+                """, userId);
+
+        mockMvc.perform(delete("/api/admin/users/{id}", userId)
+                        .header("Authorization", "Bearer " + adminAccessToken()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.deleted").value(true));
+
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM sys_user WHERE id = ?", Long.class, userId)).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM email_verification_code WHERE qq = ?", Long.class, qq)).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM question_session WHERE user_id = ?", Long.class, userId)).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM question_session_item WHERE session_id = 'delete-user-question-session'", Long.class)).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM game_session WHERE user_id = ?", Long.class, userId)).isZero();
     }
 
     @Test

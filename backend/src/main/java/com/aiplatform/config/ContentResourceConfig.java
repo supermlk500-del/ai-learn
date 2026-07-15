@@ -17,8 +17,8 @@ public class ContentResourceConfig implements WebMvcConfigurer {
             @Value("${app.storage.game-dir}") String gameDir,
             @Value("${app.storage.question-asset-dir}") String questionAssetDir
     ) {
-        this.gameRoot = Path.of(gameDir).toAbsolutePath().normalize();
-        this.questionAssetRoot = Path.of(questionAssetDir).toAbsolutePath().normalize();
+        this.gameRoot = StoragePathResolver.resolveExistingDirectory(gameDir);
+        this.questionAssetRoot = StoragePathResolver.resolveExistingDirectory(questionAssetDir);
     }
 
     @Override

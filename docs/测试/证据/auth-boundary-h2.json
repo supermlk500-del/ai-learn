@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-07-12T03:40:54.988Z",
-  "target": "http://localhost:8099",
+  "generatedAt": "2026-07-14T03:45:43.861Z",
+  "target": "http://localhost:18099",
   "total": 6,
   "passed": 6,
   "failed": 0,
@@ -29,12 +29,12 @@
       "status": "PASS",
       "actual": [
         {
-          "status": 500
-        },
-        {
           "status": 200,
           "code": 0,
           "message": "success"
+        },
+        {
+          "status": 500
         }
       ]
     },
@@ -48,7 +48,7 @@
       "id": "NFR-007",
       "title": "伪造JWT不能访问受限接口",
       "status": "PASS",
-      "actual": "HTTP 403"
+      "actual": "HTTP 401"
     }
   ]
 }

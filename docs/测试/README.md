@@ -16,7 +16,11 @@
 - `脚本/jupyter-sso-smoke.cjs`：JupyterHub一次性SSO、OAuth和独立容器冒烟脚本。
 - `脚本/admin-cascade.cjs`：验证删除含下级数据的分类时不遗留课程、章节或资源孤儿数据。
 - `脚本/minimal-theme-audit.cjs`：读取浏览器计算样式，核对极简配色色值、无渐变、响应式与后台独立滚动。
+- `脚本/guest-mode-regression.cjs`：验证从已有学生/管理员会话进入游客模式时只清理学生会话，不串用旧账号。
+- `脚本/legacy-content-regression.cjs`：验证旧版 4 门课程、50 题、9 文件、8 游戏与经验幂等。
 - `证据/`：JSON 原始结果、页面截图和浏览器日志。
+
+旧内容迁移的环境级证据分别保存在 `legacy-content-regression-h2.json`、`legacy-content-regression-mysql.json`；Notebook 容器执行证据保存在 `notebook-execution-latest.json`，避免用单一“latest”文件混淆数据库场景。
 
 ## 注册规则基线
 
@@ -35,6 +39,10 @@ $env:NODE_PATH = "$modules;$modules\.pnpm\node_modules"
 & $node .\docs\测试\脚本\security-negative.cjs
 & $node .\docs\测试\脚本\auth-boundary.cjs
 & $node .\docs\测试\脚本\jupyter-sso-smoke.cjs
+& $node .\docs\测试\脚本\guest-mode-regression.cjs
+& $node .\docs\测试\脚本\minimal-theme-audit.cjs
+$env:LEGACY_MIGRATION_FIXTURE = 'adopted' # 空 MySQL 改为 clean
+& $node .\docs\测试\脚本\legacy-content-regression.cjs
 ```
 
 脚本使用唯一测试账号，执行结束后由管理员接口物理删除测试学生；后台临时分类、课程、章节和资源也会清理。

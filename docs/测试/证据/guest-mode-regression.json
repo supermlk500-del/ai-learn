@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-07-15T02:46:05.165Z",
+  "homepageGuest": {
+    "state": {
+      "studentAccess": null,
+      "studentRefresh": null,
+      "studentRole": null,
+      "adminAccess": "admin-access-token",
+      "adminRefresh": "admin-refresh-token",
+      "adminRole": "ADMIN",
+      "legacyAccess": null,
+      "legacyRefresh": null,
+      "legacyRole": null
+    },
+    "meCalls": 0,
+    "refreshStillGuest": true
+  },
+  "resourceEntry": {
+    "studentAccess": "student-access-token",
+    "meCalls": 1,
+    "account": "测试学生"
+  },
+  "loginGuest": {
+    "route": "/login",
+    "cleared": true
+  },
+  "registerGuest": {
+    "route": "/register",
+    "cleared": true
+  },
+  "mobileGuest": {
+    "viewport": "390x844",
+    "cleared": true
+  },
+  "status": "PASS"
+}
