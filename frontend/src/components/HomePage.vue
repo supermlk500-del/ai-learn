@@ -1,5 +1,11 @@
 <template>
   <div ref="pageRoot" class="legacy-home">
+    <div class="bg-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="blob blob-4"></div>
+    </div>
     <header class="home-nav">
       <div class="home-nav-inner">
         <router-link class="home-brand" to="/" aria-label="领域大模型网站首页">
@@ -85,59 +91,120 @@ metrics = evaluate(model, X_test, y_test)
           </div>
         </section>
 
-        <section id="products" class="home-product-strip" aria-label="平台核心能力">
-          <article class="home-product-card reveal-item">
-            <h2>云端学习平台</h2>
-            <p>整合课程、题库与实验，统一学习入口。</p>
-          </article>
-          <article class="home-product-card reveal-item">
-            <h2>实训项目矩阵</h2>
-            <p>真实业务场景驱动AI实践能力提升。</p>
-          </article>
-          <article class="home-product-card reveal-item">
-            <h2>AI应用支持</h2>
-            <p>内置工具链，快速完成模型部署与评估。</p>
-          </article>
-        </section>
-      </div>
+        </div>
 
-      <section id="services" class="home-services">
-        <div class="home-container">
-          <h2>丰富、高效的产品及服务</h2>
-          <div class="home-service-grid">
-            <article class="home-service-card reveal-item">
-              <span>01</span>
-              <h3>云数据平台</h3>
-              <p>提供稳定的数据处理与训练环境。</p>
-            </article>
-            <article class="home-service-card reveal-item">
-              <span>02</span>
-              <h3>智能实践平台</h3>
-              <p>模型训练、AI解析、项目评估全覆盖。</p>
-            </article>
-            <article class="home-service-card reveal-item">
-              <span>03</span>
-              <h3>行业应用方案</h3>
-              <p>面向企业与教学场景的落地方案。</p>
-            </article>
-          </div>
+      <section id="features" class="home-container home-bento-section">
+        <h2 class="section-title text-center">平台核心能力</h2>
+        <div class="home-bento-grid">
+          <!-- Main Feature (Span 2x2) -->
+          <article class="glass-card bento-item bento-feature-main" v-reveal>
+            <div class="bento-content">
+              <span class="bento-tag">核心</span>
+              <h2>云端学习平台</h2>
+              <p>整合课程、题库与实验，统一学习入口，提供一站式AI学习体验。</p>
+            </div>
+            <div class="bento-visual">
+              <div class="mockup-window">
+                <div class="mockup-header"><i></i><i></i><i></i></div>
+                <div class="mockup-body">
+                  <div class="skeleton-line w-3/4"></div>
+                  <div class="skeleton-line w-1/2"></div>
+                  <div class="skeleton-box"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+          
+          <!-- Secondary Feature 1 (Span 2x1) -->
+          <article class="glass-card bento-item bento-feature-wide bento-bg-gradient-1" v-reveal>
+            <div class="bento-content">
+              <h2>实训项目矩阵</h2>
+              <p>真实业务场景驱动AI实践能力提升，涵盖CV、NLP、推荐系统等领域。</p>
+            </div>
+          </article>
+          
+          <!-- Secondary Feature 2 (Span 2x1) -->
+          <article class="glass-card bento-item bento-feature-wide bento-bg-gradient-2" v-reveal>
+            <div class="bento-content">
+              <h2>AI应用支持</h2>
+              <p>内置工具链，快速完成模型部署与评估，加速从理论到落地的闭环。</p>
+            </div>
+          </article>
+          
+          <!-- Service 1 (Span 1x1) -->
+          <article class="glass-card bento-item bento-service" v-reveal>
+            <div class="bento-icon">01</div>
+            <h3>云数据平台</h3>
+            <p>提供稳定的数据处理与训练环境。</p>
+          </article>
+          
+          <!-- Service 2 (Span 1x1) -->
+          <article class="glass-card bento-item bento-service" v-reveal>
+            <div class="bento-icon">02</div>
+            <h3>智能实践</h3>
+            <p>模型训练、AI解析、项目评估全覆盖。</p>
+          </article>
+          
+          <!-- Service 3 (Span 2x1) -->
+          <article class="glass-card bento-item bento-service-wide" v-reveal>
+            <div class="bento-content">
+              <div class="bento-icon">03</div>
+              <div>
+                <h3>行业应用方案</h3>
+                <p>面向企业与教学场景的落地，连接产业与课堂。</p>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
+
+      
       <section id="news" class="home-container home-news-section">
-        <div class="home-news-grid">
-          <article class="home-news-card reveal-item">
-            <span class="home-section-kicker">平台动态</span>
+        <h2 class="section-title">平台动态</h2>
+        <div class="home-news-bento">
+          <article class="glass-card home-news-featured" v-reveal>
+            <span class="home-section-kicker">最新发布</span>
             <h2>数据新动态</h2>
-            <p>了解平台最新课程与产品迭代。</p>
+            <p>了解平台最新课程与产品迭代。我们持续优化学习体验，为您提供更优质的内容。</p>
+            <button class="home-btn home-btn-primary mt-auto" style="width: fit-content; margin-top: 20px;">查看全部</button>
           </article>
+          
           <div class="home-news-list">
-            <article class="home-news-item reveal-item"><time>2026/03/20</time><span>AI课程更新与实训发布</span></article>
-            <article class="home-news-item reveal-item"><time>2026/03/10</time><span>新增大模型应用训练营</span></article>
-            <article class="home-news-item reveal-item"><time>2026/02/28</time><span>发布教学数据监测功能</span></article>
+            <article class="glass-card home-news-item" v-reveal>
+              <div class="news-date">
+                <span class="news-day">20</span>
+                <span class="news-month">03 / 2026</span>
+              </div>
+              <div class="news-content">
+                <h3>AI课程更新与实训发布</h3>
+                <p>全新深度学习实战课程上线</p>
+              </div>
+            </article>
+            <article class="glass-card home-news-item" v-reveal>
+              <div class="news-date">
+                <span class="news-day">10</span>
+                <span class="news-month">03 / 2026</span>
+              </div>
+              <div class="news-content">
+                <h3>新增大模型应用训练营</h3>
+                <p>基于最新开源大模型的应用开发实战</p>
+              </div>
+            </article>
+            <article class="glass-card home-news-item" v-reveal>
+              <div class="news-date">
+                <span class="news-day">28</span>
+                <span class="news-month">02 / 2026</span>
+              </div>
+              <div class="news-content">
+                <h3>发布教学数据监测功能</h3>
+                <p>为教师提供全方位的学习行为分析看板</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
+
     </main>
 
     <footer class="home-footer">
@@ -235,17 +302,6 @@ function handleKeydown(event: KeyboardEvent) {
 }
 
 onMounted(() => {
-  const items = pageRoot.value?.querySelectorAll<HTMLElement>('.reveal-item') || []
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('is-visible')
-      })
-    }, { threshold: 0.14 })
-    items.forEach((item) => revealObserver?.observe(item))
-  } else {
-    items.forEach((item) => item.classList.add('is-visible'))
-  }
   window.addEventListener('keydown', handleKeydown)
 })
 
@@ -258,19 +314,21 @@ onUnmounted(() => {
 
 <style scoped>
 .legacy-home {
-  --home-primary: #4f7cff;
-  --home-primary-dark: #3a63e6;
+  --home-primary: #6366f1;
+  --home-primary-dark: #4f46e5;
+  --home-accent-cyan: #06b6d4;
+  --home-accent-purple: #8b5cf6;
   --home-text: #0f172a;
   --home-muted: #64748b;
-  --home-border: #e2e8f0;
+  --home-border: rgba(255, 255, 255, 0.4);
   --home-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
   min-height: 100vh;
   overflow-x: clip;
-  background:
-    linear-gradient(180deg, rgba(243, 245, 255, 0.98) 0%, rgba(247, 248, 255, 0.98) 52%, rgba(238, 241, 255, 0.98) 100%);
+  background: #f8fafc;
   color: var(--home-text);
   font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
   line-height: 1.6;
+  position: relative;
 }
 
 .legacy-home * {
@@ -285,17 +343,6 @@ onUnmounted(() => {
 .home-container {
   width: min(1200px, 92vw);
   margin: 0 auto;
-}
-
-.home-nav {
-  position: sticky;
-  top: 0;
-  z-index: 80;
-  width: 100%;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
 }
 
 .home-nav-inner {
@@ -416,7 +463,7 @@ onUnmounted(() => {
   justify-content: center;
   min-height: 42px;
   padding: 0 19px;
-  border: 1px solid var(--home-border);
+  border: 1px solid rgba(0,0,0,0.1);
   border-radius: 999px;
   background: #fff;
   color: var(--home-text);
@@ -438,7 +485,7 @@ onUnmounted(() => {
   border-color: transparent;
   background: var(--home-primary);
   color: #fff;
-  box-shadow: 0 12px 26px rgba(79, 124, 255, 0.28);
+  box-shadow: 0 12px 26px rgba(99, 102, 241, 0.28);
 }
 
 .home-btn-primary:hover {
@@ -486,7 +533,7 @@ onUnmounted(() => {
   margin-bottom: 16px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: #edf2ff;
+  background: rgba(99, 102, 241, 0.1);
   color: var(--home-primary);
   font-size: 12px;
   font-weight: 700;
@@ -522,8 +569,9 @@ onUnmounted(() => {
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 30px;
-  background: linear-gradient(135deg, rgba(79, 124, 255, 0.17), rgba(122, 92, 255, 0.12));
-  box-shadow: var(--home-shadow);
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
 }
 
 .home-code-shell {
@@ -591,153 +639,9 @@ onUnmounted(() => {
 .home-code-string { color: #fcd34d; }
 .home-code-comment { color: #94a3b8; }
 
-.home-product-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  padding: 42px 0 10px;
-  scroll-margin-top: 84px;
-}
-
-.home-product-card {
-  min-height: 126px;
-  padding: 24px;
-  border: 1px solid var(--home-border);
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: var(--home-shadow);
-}
-
-.home-product-card h2 {
-  margin: 0 0 10px;
-  color: #172033;
-  font-size: 17px;
-}
-
-.home-product-card p {
-  margin: 0;
-  color: var(--home-muted);
-  font-size: 14px;
-}
-
-.home-services {
-  margin-top: 70px;
-  padding: 64px 0;
-  scroll-margin-top: 64px;
-  background: #101d4d;
-  color: #e0e7ff;
-}
-
-.home-services > .home-container > h2 {
-  margin: 0 0 34px;
-  text-align: center;
-  font-size: 27px;
-}
-
-.home-service-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.home-service-card {
-  min-height: 156px;
-  padding: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.07);
-}
-
-.home-service-card > span {
-  color: #91a8ff;
-  font-family: Consolas, monospace;
-  font-size: 12px;
-}
-
-.home-service-card h3 {
-  margin: 16px 0 8px;
-  color: #fff;
-  font-size: 17px;
-}
-
-.home-service-card p {
-  margin: 0;
-  color: #c6d0f3;
-  font-size: 14px;
-}
-
-.home-news-section {
-  margin-top: 64px;
-  margin-bottom: 48px;
-  scroll-margin-top: 84px;
-}
-
-.home-news-grid {
-  display: grid;
-  grid-template-columns: minmax(300px, 0.85fr) minmax(360px, 1.15fr);
-  align-items: stretch;
-  gap: 24px;
-  max-width: 980px;
-  margin: 0 auto;
-}
-
-.home-news-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 26px;
-  border: 1px solid var(--home-border);
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: var(--home-shadow);
-}
-
-.home-section-kicker {
-  color: var(--home-primary);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.home-news-card h2 {
-  margin: 8px 0;
-  font-size: 22px;
-}
-
-.home-news-card p {
-  margin: 0;
-  color: var(--home-muted);
-}
-
-.home-news-list {
-  display: grid;
-  gap: 14px;
-}
-
-.home-news-item {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  align-items: center;
-  min-height: 64px;
-  padding: 12px 18px;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  background: #f8fafc;
-}
-
-.home-news-item time {
-  color: #7c8aa5;
-  font-size: 13px;
-}
-
-.home-news-item span {
-  color: #26334d;
-  font-size: 14px;
-  font-weight: 600;
-}
-
 .home-footer {
   padding: 44px 0 26px;
-  background: #3f4fd8;
+  background: #0f172a;
   color: #eef2ff;
 }
 
@@ -756,7 +660,7 @@ onUnmounted(() => {
 
 .home-footer p {
   margin: 0;
-  color: #dbe3ff;
+  color: #94a3b8;
   font-size: 13px;
 }
 
@@ -764,7 +668,7 @@ onUnmounted(() => {
   display: block;
   width: fit-content;
   margin-bottom: 8px;
-  color: #dbe3ff;
+  color: #94a3b8;
   font-size: 13px;
 }
 
@@ -780,7 +684,7 @@ onUnmounted(() => {
   margin-top: 30px;
   padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  color: #dbe3ff;
+  color: #64748b;
   font-size: 12px;
 }
 
@@ -853,11 +757,9 @@ onUnmounted(() => {
   .home-nav-inner {
     grid-template-columns: minmax(180px, 1fr) auto;
   }
-
   .home-nav-links {
     display: none;
   }
-
   .home-hero {
     gap: 36px;
   }
@@ -868,17 +770,14 @@ onUnmounted(() => {
     min-height: 62px;
     padding: 0 18px;
   }
-
   .home-brand-text small,
   .home-nav-actions > .home-btn {
     display: none;
   }
-
   .home-menu-button {
     display: grid;
     place-items: center;
   }
-
   .home-mobile-menu {
     display: grid;
     grid-template-rows: repeat(8, minmax(0, 0fr));
@@ -888,14 +787,12 @@ onUnmounted(() => {
     opacity: 0;
     transition: max-height 220ms ease, opacity 180ms ease, padding 220ms ease;
   }
-
   .home-mobile-menu.open {
     grid-template-rows: repeat(8, minmax(44px, auto));
     max-height: 420px;
     padding-bottom: 14px;
     opacity: 1;
   }
-
   .home-mobile-menu a,
   .home-mobile-menu button {
     display: flex;
@@ -903,7 +800,7 @@ onUnmounted(() => {
     min-height: 44px;
     padding: 0 6px;
     border: 0;
-    border-bottom: 1px solid #eef2f7;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
     background: transparent;
     color: #334155;
     font: inherit;
@@ -911,69 +808,39 @@ onUnmounted(() => {
     font-weight: 600;
     text-align: left;
   }
-
   .home-hero {
     grid-template-columns: 1fr;
     gap: 32px;
     padding: 48px 0 30px;
   }
-
   .home-hero-copy {
     padding: 0;
     text-align: center;
   }
-
   .home-hero h1 {
     font-size: 36px;
   }
-
   .home-hero p {
     max-width: 330px;
     margin-right: auto;
     margin-left: auto;
     font-size: 15px;
   }
-
   .home-hero-actions {
     justify-content: center;
   }
-
   .home-hero-visual {
     height: 330px;
     padding: 18px;
     border-radius: 22px;
   }
-
   .home-code-body {
     padding: 18px 16px;
     font-size: 10px;
   }
-
-  .home-product-strip,
-  .home-service-grid,
-  .home-news-grid,
   .home-footer-grid {
     grid-template-columns: 1fr;
   }
-
-  .home-product-strip {
-    gap: 14px;
-    padding-top: 28px;
-  }
-
-  .home-services {
-    margin-top: 50px;
-    padding: 48px 0;
-  }
-
-  .home-news-grid {
-    gap: 16px;
-  }
-
-  .home-news-item {
-    grid-template-columns: 92px minmax(0, 1fr);
-  }
-
   .home-filing {
     flex-wrap: wrap;
     text-align: center;
@@ -984,39 +851,27 @@ onUnmounted(() => {
   .home-container {
     width: min(100% - 28px, 1200px);
   }
-
   .home-brand-text strong {
     font-size: 16px;
   }
-
   .home-hero h1 {
     font-size: 32px;
   }
-
   .home-hero-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
-
   .home-btn {
     padding: 0 14px;
   }
-
   .home-hero-visual {
     height: 300px;
   }
-
   .home-code-shell {
     border-radius: 14px;
   }
-
   .home-code-body {
     font-size: 9px;
-  }
-
-  .home-news-item {
-    grid-template-columns: 1fr;
-    gap: 4px;
   }
 }
 
@@ -1024,11 +879,418 @@ onUnmounted(() => {
   .home-code-shell::after {
     display: none;
   }
-
   .reveal-item {
     opacity: 1;
     transform: none;
     transition: none;
   }
 }
+/* --- Glassmorphism & Background Blobs --- */
+.bg-blobs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  filter: blur(120px);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 20s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+  top: -10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: rgba(99, 102, 241, 0.3); /* Indigo */
+}
+
+.blob-2 {
+  top: 20%;
+  right: -20%;
+  width: 60vw;
+  height: 60vw;
+  background: rgba(6, 182, 212, 0.25); /* Cyan */
+  animation-delay: -5s;
+}
+
+.blob-3 {
+  bottom: -20%;
+  left: 20%;
+  width: 50vw;
+  height: 50vw;
+  background: rgba(139, 92, 246, 0.25); /* Purple */
+  animation-delay: -10s;
+}
+
+.blob-4 {
+  bottom: 30%;
+  right: 10%;
+  width: 40vw;
+  height: 40vw;
+  background: rgba(59, 130, 246, 0.2); /* Blue */
+  animation-delay: -15s;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5%, 5%) scale(1.1); }
+  100% { transform: translate(-5%, 10%) scale(0.9); }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Make sure content sits above blobs */
+.home-nav, main, .home-footer {
+  position: relative;
+  z-index: 10;
+}
+
+/* --- Floating Nav --- */
+.home-nav {
+  margin: 16px auto 0;
+  width: min(1200px, 92vw);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 24px -2px rgba(15, 23, 42, 0.05);
+}
+
+/* --- Bento Grid Layout --- */
+.section-title {
+  margin: 0 0 40px;
+  font-size: 32px;
+  font-weight: 800;
+  color: #0b1328;
+}
+
+.text-center { text-align: center; }
+
+.home-bento-section {
+  padding: 80px 0 40px;
+}
+
+.home-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(180px, auto);
+  gap: 24px;
+}
+
+.bento-item {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bento-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.1);
+}
+
+.bento-content {
+  position: relative;
+  z-index: 2;
+}
+
+.bento-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--home-primary);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.bento-item h2, .bento-item h3 {
+  color: #0f172a;
+  font-weight: 800;
+  margin: 0 0 12px 0;
+}
+
+.bento-item h2 { font-size: 24px; }
+.bento-item h3 { font-size: 18px; }
+
+.bento-item p {
+  color: var(--home-text-secondary, #475569);
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Specific Bento Items */
+.bento-feature-main {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.4));
+  justify-content: space-between;
+}
+
+.bento-visual {
+  margin-top: 32px;
+  flex-grow: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+.mockup-window {
+  width: 100%;
+  height: 180px;
+  background: #0f172a;
+  border-radius: 16px 16px 0 0;
+  padding: 16px;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: none;
+}
+
+.mockup-header {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.mockup-header i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #334155;
+}
+.mockup-header i:nth-child(1) { background: #ef4444; }
+.mockup-header i:nth-child(2) { background: #eab308; }
+.mockup-header i:nth-child(3) { background: #22c55e; }
+
+.skeleton-line {
+  height: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+.w-3-4 { width: 75%; }
+.w-1-2 { width: 50%; }
+.skeleton-box {
+  height: 60px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.bento-feature-wide {
+  grid-column: span 2;
+  grid-row: span 1;
+  justify-content: center;
+}
+
+.bento-bg-gradient-1 {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(255, 255, 255, 0.5));
+}
+
+.bento-bg-gradient-2 {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(255, 255, 255, 0.5));
+}
+
+.bento-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--home-primary), var(--home-accent-purple));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Consolas, monospace;
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 16px rgba(99, 102, 241, 0.25);
+}
+
+.bento-service {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.bento-service-wide {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.bento-service-wide .bento-content {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+.bento-service-wide .bento-icon {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+/* --- News Bento --- */
+.home-news-section {
+  padding: 40px 0 80px;
+}
+
+.home-news-bento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.home-news-featured {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+}
+
+.home-news-featured h2 {
+  font-size: 32px;
+  margin: 12px 0 16px;
+  font-weight: 800;
+}
+
+.home-news-featured p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.home-news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.home-news-item {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transition: transform 0.2s ease, background 0.2s;
+  cursor: pointer;
+}
+
+.home-news-item:hover {
+  transform: translateX(8px);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.news-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--home-primary);
+  flex-shrink: 0;
+}
+
+.news-day {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.news-month {
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.news-content h3 {
+  margin: 0 0 8px 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.news-content p {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) {
+  .home-bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .home-news-bento {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-nav {
+    margin: 8px auto 0;
+    width: calc(100% - 16px);
+  }
+  
+  .home-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .bento-feature-main,
+  .bento-feature-wide,
+  .bento-service,
+  .bento-service-wide {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+  
+  .bento-service-wide .bento-content {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .home-news-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .news-date {
+    width: auto;
+    height: auto;
+    flex-direction: row;
+    gap: 8px;
+    background: transparent;
+    color: #64748b;
+  }
+  
+  .news-day, .news-month {
+    font-size: 14px;
+    margin: 0;
+  }
+  
+  .news-month::before {
+    content: "/ ";
+  }
+}
+
 </style>
