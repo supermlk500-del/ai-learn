@@ -350,7 +350,7 @@ onUnmounted(() => {
   grid-template-columns: minmax(190px, 1fr) auto minmax(310px, 1fr);
   align-items: center;
   gap: 24px;
-  min-height: 64px;
+  min-height: 48px;
   padding: 0 24px;
 }
 
@@ -421,34 +421,22 @@ onUnmounted(() => {
   cursor: pointer;
 }
 
-.home-nav-links a::after,
-.home-nav-links button::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  background: var(--home-primary);
-  content: "";
-  opacity: 0;
-  transform: scaleX(0);
-  transition: opacity 180ms ease, transform 180ms ease;
-}
 
 .home-nav-links a:hover,
 .home-nav-links button:hover,
 .home-nav-links a:focus-visible,
 .home-nav-links button:focus-visible {
   color: var(--home-primary);
+  background: rgba(99, 102, 241, 0.05);
 }
 
-.home-nav-links a:hover::after,
-.home-nav-links button:hover::after,
-.home-nav-links a:focus-visible::after,
-.home-nav-links button:focus-visible::after {
-  opacity: 1;
-  transform: scaleX(1);
+.home-nav-links a, .home-nav-links button {
+  border-radius: 999px;
+  height: 38px;
+  padding: 0 16px;
+  transition: all 0.2s ease;
 }
+
 
 .home-nav-actions {
   display: flex;
@@ -461,7 +449,7 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
+  min-height: 38px;
   padding: 0 19px;
   border: 1px solid rgba(0,0,0,0.1);
   border-radius: 999px;
@@ -495,9 +483,9 @@ onUnmounted(() => {
 }
 
 .home-btn-guest {
-  border-color: #dbe2ff;
-  background: #eef2ff;
-  color: #3a5bdc;
+  border-color: rgba(99, 102, 241, 0.2);
+  background: rgba(99, 102, 241, 0.05);
+  color: var(--home-primary);
 }
 
 .home-menu-button {
