@@ -1,51 +1,90 @@
 <template>
   <div v-if="course">
-    <section v-if="!activeChapter" class="detail-hero">
-      <div>
-        <a-button class="back-btn" @click="$emit('back')">返回课程学习</a-button>
-        <h1>{{ course.title }}</h1>
-        <p>{{ course.description }}</p>
-        <div class="hero-tags">
-          <a-tag color="blue">分类：{{ course.categoryName }}</a-tag>
-          <a-tag color="purple">难度：Lv.{{ course.difficulty }}</a-tag>
-          <a-tag color="green">总经验：{{ course.totalExperience }}</a-tag>
-        </div>
-      </div>
-      <div class="growth-card transparent">
-        <h3>课程进度</h3>
-        <a-progress :percent="course.progress" />
-        <p>资源按章节组织：视频、题目、Notebook 实验、互动游戏、代码资源。</p>
-      </div>
-    </section>
-
-    <div v-if="!activeChapter" class="chapter-list">
-      <a-card v-for="chapter in course.chapters" :key="chapter.id" class="chapter-card">
-        <div class="chapter-head">
-          <div>
-            <h2>{{ chapter.title }}</h2>
-            <p>{{ chapter.description }}</p>
-          </div>
-          <a-progress type="circle" :percent="chapter.progress" :size="72" />
-        </div>
-        <div class="chapter-start">
-          <a-button type="primary" @click="startChapter(chapter)">开始本章学习</a-button>
-          <span>正文中按顺序串联视频、题目、Notebook 实验、游戏和代码。</span>
-        </div>
-        <div class="resource-list">
-          <div v-for="resource in chapter.resources" :key="resource.id" class="resource-row" :class="{ locked: resource.locked }">
-            <div class="resource-icon">{{ typeIcon(resource.type) }}</div>
-            <div>
-              <b>{{ resource.title }}</b>
-              <p>{{ typeLabel(resource.type) }} · Lv.{{ resource.difficulty }} · 奖励 {{ resource.experience }} 经验</p>
+    <template v-if="!activeChapter">
+      <section class="course-detail-overview">
+        <a-button class="course-overview-back" @click="$emit('back')">
+          <LeftOutlined />
+          返回课程
+        </a-button>
+        <div class="course-overview-copy">
+          <div class="course-overview-heading">
+            <h1>{{ course.title }}</h1>
+            <div class="course-overview-meta">
+              <a-tag class="course-meta-tag">{{ course.categoryName }}</a-tag>
+              <span>Lv.{{ course.difficulty }}</span>
+              <span>{{ course.totalExperience }} 经验</span>
             </div>
-            <a-tag :color="resource.completed ? 'green' : resource.locked ? 'orange' : 'blue'">
-              {{ resource.completed ? '已完成' : resource.locked ? `Lv.${resource.difficulty} 解锁` : '可学习' }}
-            </a-tag>
-            <a-button :disabled="resource.locked" @click="openResource(resource)">{{ actionLabel(resource.type) }}</a-button>
           </div>
+          <p>{{ course.description }}</p>
         </div>
-      </a-card>
-    </div>
+        <div class="course-overview-progress">
+          <div class="course-progress-label">
+            <span>课程进度</span>
+            <strong>{{ course.progress }}%</strong>
+          </div>
+          <a-progress :percent="course.progress" :show-info="false" />
+          <small>{{ course.chapters.length }} 个章节</small>
+        </div>
+      </section>
+
+      <nav class="chapter-route-nav" aria-label="课程章节导航">
+        <button
+          v-for="(chapter, index) in course.chapters"
+          :key="chapter.id"
+          type="button"
+          class="chapter-route-item"
+          @click="scrollToChapter(chapter.id)"
+        >
+          <span class="chapter-route-index">{{ String(index + 1).padStart(2, '0') }}</span>
+          <span class="chapter-route-copy">
+            <strong>{{ chapter.title }}</strong>
+            <small>{{ completedCount(chapter) }} / {{ chapter.resources.length }} 个资源</small>
+          </span>
+          <span class="chapter-route-progress">{{ chapter.progress }}%</span>
+        </button>
+      </nav>
+
+      <div class="chapter-list course-chapter-list">
+        <a-card
+          v-for="(chapter, index) in course.chapters"
+          :id="`chapter-${chapter.id}`"
+          :key="chapter.id"
+          class="chapter-card course-chapter-card"
+        >
+          <div class="chapter-head">
+            <div class="chapter-heading-copy">
+              <span class="chapter-order">第 {{ index + 1 }} 章</span>
+              <h2>{{ chapter.title }}</h2>
+              <p>{{ chapter.description }}</p>
+            </div>
+            <div class="chapter-card-actions">
+              <div class="chapter-inline-progress">
+                <span>{{ completedCount(chapter) }} / {{ chapter.resources.length }} 个资源</span>
+                <strong>{{ chapter.progress }}%</strong>
+                <a-progress :percent="chapter.progress" :show-info="false" />
+              </div>
+              <a-button type="primary" @click="startChapter(chapter)">
+                进入章节
+                <ArrowRightOutlined />
+              </a-button>
+            </div>
+          </div>
+          <div class="resource-list">
+            <div v-for="resource in chapter.resources" :key="resource.id" class="resource-row" :class="{ locked: resource.locked }">
+              <div class="resource-icon">{{ typeIcon(resource.type) }}</div>
+              <div>
+                <b>{{ resource.title }}</b>
+                <p>{{ typeLabel(resource.type) }} · Lv.{{ resource.difficulty }} · 奖励 {{ resource.experience }} 经验</p>
+              </div>
+              <a-tag :color="resource.completed ? 'green' : resource.locked ? 'orange' : 'blue'">
+                {{ resource.completed ? '已完成' : resource.locked ? `Lv.${resource.difficulty} 解锁` : '可学习' }}
+              </a-tag>
+              <a-button :disabled="resource.locked" @click="openResource(resource)">{{ actionLabel(resource.type) }}</a-button>
+            </div>
+          </div>
+        </a-card>
+      </div>
+    </template>
 
     <section v-else class="chapter-study-page">
       <div class="study-head">
@@ -96,17 +135,14 @@
           </div>
 
           <template v-if="resource.type === 'VIDEO'">
-            <div class="inline-player">
-              <video
-                v-if="resource.fileResourceId && protectedFileUrl(resource)"
-                :src="protectedFileUrl(resource)"
-                controls
-                preload="metadata"
-                @timeupdate="updateVideoProgress($event, resource)"
-                @ended="finishInlineVideo($event, resource)"
-              />
-              <div v-else class="video-box">视频播放区：{{ resource.title }}</div>
-            </div>
+            <button class="inline-media-launch" type="button" @click="openResource(resource)">
+              <span class="media-launch-icon"><PlayCircleOutlined /></span>
+              <span class="media-launch-copy">
+                <strong>{{ resource.title }}</strong>
+                <small>进入独立视频学习页，自动记录观看进度</small>
+              </span>
+              <span class="media-launch-action">进入视频演示</span>
+            </button>
             <a-alert message="观看到 100% 才会触发完成；游客只能浏览公开信息，登录后保存进度。" type="info" show-icon />
           </template>
 
@@ -125,10 +161,14 @@
           </template>
 
           <template v-else-if="resource.type === 'GAME'">
-            <div class="inline-game">
-              <b>{{ resource.title }}</b>
-              <p>通过得分和用时记录学习挑战，完成后累计到个人成长和排行榜。</p>
-            </div>
+            <button class="inline-media-launch" type="button" @click="openResource(resource)">
+              <span class="media-launch-icon"><CodeOutlined /></span>
+              <span class="media-launch-copy">
+                <strong>{{ resource.title }}</strong>
+                <small>进入沉浸式代码游戏，完成目标后自动保存成绩</small>
+              </span>
+              <span class="media-launch-action">进入代码游戏</span>
+            </button>
           </template>
 
           <template v-else>
@@ -155,30 +195,10 @@ def predict(x, w, b):
     <a-drawer
       v-model:open="drawerOpen"
       :title="activeResource?.title"
-      :width="['QUESTION', 'GAME'].includes(activeResource?.type) ? 'min(1040px, calc(100vw - 32px))' : 620"
+      :width="activeResource?.type === 'QUESTION' ? 'min(1040px, calc(100vw - 32px))' : 620"
     >
       <div v-if="activeResource" class="resource-panel">
-        <template v-if="activeResource.type === 'VIDEO'">
-          <video
-            v-if="activeResource.fileResourceId && protectedFileUrl(activeResource)"
-            class="video-player"
-            :src="protectedFileUrl(activeResource)"
-            controls
-            preload="metadata"
-            @timeupdate="updateVideoProgress($event, activeResource)"
-            @ended="finishVideo"
-          />
-          <a-alert v-else-if="activeResource.fileResourceId" message="登录后才能播放受保护视频文件。" type="warning" show-icon />
-          <div v-else class="video-box">视频：{{ activeResource.title }}</div>
-          <a-progress :percent="activeResource.completed ? 100 : videoProgress" />
-          <a-alert message="视频观看到 100% 后首次发放经验，重复观看不再发放。" type="info" show-icon />
-          <a-space>
-            <a-button v-if="activeResource.fileResourceId" @click="openBoundFile(activeResource)">新窗口打开</a-button>
-            <a-button v-if="!activeResource.fileResourceId" type="primary" @click="complete(activeResource)">模拟观看到 100%</a-button>
-          </a-space>
-        </template>
-
-        <template v-else-if="activeResource.type === 'QUESTION'">
+        <template v-if="activeResource.type === 'QUESTION'">
           <QuestionSetPlayer
             :key="activeResource.id"
             :resource="activeResource"
@@ -201,10 +221,6 @@ def predict(x, w, b):
           </a-space>
         </template>
 
-        <template v-else-if="activeResource.type === 'GAME'">
-          <LearningGame :key="activeResource.id" :resource="activeResource" @complete="submitGame" />
-        </template>
-
         <template v-else>
           <pre class="code-box">import numpy as np
 def predict(x, w, b):
@@ -220,19 +236,19 @@ def predict(x, w, b):
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
-import LearningGame from './LearningGame.vue'
+import { ArrowRightOutlined, CodeOutlined, LeftOutlined, PlayCircleOutlined } from '@ant-design/icons-vue'
 import QuestionSetPlayer from './QuestionSetPlayer.vue'
 import { getAccessToken } from '../authStorage'
 
-defineProps<{ course: any; authenticated: boolean }>()
+const props = defineProps<{ course: any; authenticated: boolean; initialChapterId?: number | null }>()
 const emit = defineEmits(['complete', 'video-progress', 'complete-game', 'question-progress', 'launch-lab', 'back'])
+const router = useRouter()
 const drawerOpen = ref(false)
 const activeResource = ref<any>(null)
 const activeChapter = ref<any>(null)
-const videoProgress = ref(0)
-const reportedVideoSeconds = new Map<number, number>()
 
 const typeIcon = (type: string) => ({ VIDEO: '视', QUESTION: '题', LAB: '实', GAME: '游', CODE: '码' }[type] || '资')
 const typeLabel = (type: string) => ({ VIDEO: '视频', QUESTION: '题组练习', LAB: 'Notebook 实验', GAME: '互动游戏', CODE: '代码资源' }[type] || type)
@@ -241,6 +257,28 @@ const actionLabel = (type: string) => ({ VIDEO: '学习', QUESTION: '答题', LA
 function startChapter(chapter: any) {
   activeChapter.value = chapter
 }
+
+function scrollToChapter(chapterId: number) {
+  document.getElementById(`chapter-${chapterId}`)?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  })
+}
+
+watch(
+  () => [props.course?.id, props.initialChapterId],
+  () => {
+    if (!props.course) {
+      activeChapter.value = null
+      return
+    }
+    const chapterId = Number(props.initialChapterId || activeChapter.value?.id || 0)
+    if (chapterId) {
+      activeChapter.value = (props.course.chapters || []).find((item: any) => item.id === chapterId) || null
+    }
+  },
+  { immediate: true }
+)
 
 function completedCount(chapter: any) {
   return (chapter.resources || []).filter((resource: any) => resource.completed).length
@@ -258,65 +296,26 @@ function sectionIntro(resource: any) {
 }
 
 function openResource(resource: any) {
+  if (['VIDEO', 'GAME'].includes(resource.type)) {
+    const owningChapter = activeChapter.value || (props.course?.chapters || []).find((item: any) =>
+      (item.resources || []).some((candidate: any) => candidate.id === resource.id)
+    )
+    router.push({
+      name: resource.type === 'VIDEO' ? 'immersive-video' : 'immersive-game',
+      params: { resourceId: resource.id },
+      query: {
+        courseId: String(props.course.id),
+        ...(owningChapter?.id ? { chapterId: String(owningChapter.id) } : {})
+      }
+    })
+    return
+  }
   activeResource.value = resource
-  videoProgress.value = resource.completed ? 100 : 0
   drawerOpen.value = true
 }
 
 function complete(resource: any) {
   emit('complete', resource)
-}
-
-function updateVideoProgress(event: Event, resource: any) {
-  const video = event.target as HTMLVideoElement
-  if (!video.duration || Number.isNaN(video.duration)) return
-  videoProgress.value = Math.min(99, Math.round((video.currentTime * 100) / video.duration))
-  const currentSeconds = Math.floor(video.currentTime)
-  const lastReported = reportedVideoSeconds.get(resource.id) || 0
-  if (currentSeconds - lastReported >= 10) {
-    reportedVideoSeconds.set(resource.id, currentSeconds)
-    emit('video-progress', {
-      resource,
-      currentSeconds,
-      durationSeconds: Math.ceil(video.duration),
-      progressPercent: videoProgress.value
-    })
-  }
-}
-
-function finishVideo(event: Event) {
-  videoProgress.value = 100
-  if (activeResource.value) {
-    reportFinalVideo(event, activeResource.value)
-    complete(activeResource.value)
-  }
-}
-
-function finishInlineVideo(event: Event, resource: any) {
-  videoProgress.value = 100
-  reportFinalVideo(event, resource)
-  complete(resource)
-}
-
-function reportFinalVideo(event: Event, resource: any) {
-  const video = event.target as HTMLVideoElement
-  const durationSeconds = Math.max(0, Math.ceil(video.duration || 0))
-  reportedVideoSeconds.set(resource.id, durationSeconds)
-  emit('video-progress', {
-    resource,
-    currentSeconds: durationSeconds,
-    durationSeconds,
-    progressPercent: 100
-  })
-}
-
-function submitGame(payload: any) {
-  emit('complete-game', payload)
-}
-
-function protectedFileUrl(resource: any) {
-  const token = getAccessToken('student')
-  return token ? `/api/learning/resources/${resource.id}/file?access_token=${encodeURIComponent(token)}` : ''
 }
 
 async function openBoundFile(resource: any) {

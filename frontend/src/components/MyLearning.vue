@@ -33,11 +33,11 @@
       </a-card>
       <a-card title="答题统计">
         <div class="mini-stat-grid">
-          <div><span>答题次数</span><b>{{ progress.questionAttempts || 0 }}</b></div>
-          <div><span>答对次数</span><b>{{ progress.correctAnswers || 0 }}</b></div>
-          <div><span>正确率</span><b>{{ progress.questionAccuracy || 0 }}%</b></div>
-          <div><span>游戏次数</span><b>{{ progress.gameAttempts || 0 }}</b></div>
-          <div><span>最高分</span><b>{{ progress.bestGameScore || 0 }}</b></div>
+          <div><span>答题次数</span><b v-counter="progress.questionAttempts || 0"></b></div>
+          <div><span>答对次数</span><b v-counter="progress.correctAnswers || 0"></b></div>
+          <div><span>正确率</span><b><span v-counter="progress.questionAccuracy || 0"></span>%</b></div>
+          <div><span>游戏次数</span><b v-counter="progress.gameAttempts || 0"></b></div>
+          <div><span>最高分</span><b v-counter="progress.bestGameScore || 0"></b></div>
         </div>
       </a-card>
     </div>

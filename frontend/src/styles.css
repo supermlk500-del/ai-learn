@@ -26,7 +26,7 @@ body {
   min-width: 320px;
   background: var(--bg);
   color: var(--text);
-  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-family: "Inter", "Roboto", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
 }
 
 .app-shell {
@@ -1674,6 +1674,65 @@ body {
   min-height: 260px;
 }
 
+.inline-media-launch {
+  width: 100%;
+  min-height: 112px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  color: var(--text);
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.inline-media-launch:hover,
+.inline-media-launch:focus-visible {
+  border-color: #93b4f8;
+  background: #eff6ff;
+  outline: none;
+}
+
+.media-launch-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  color: #2563eb;
+  font-size: 25px;
+  border: 1px solid #bfdbfe;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.media-launch-copy {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.media-launch-copy strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.media-launch-copy small {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.media-launch-action {
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 800;
+}
+
 .inline-quiz,
 .inline-lab,
 .inline-game {
@@ -2028,6 +2087,22 @@ body {
 
   .resource-row {
     grid-template-columns: 42px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .inline-media-launch {
+    grid-template-columns: 46px minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .media-launch-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .media-launch-action {
+    display: none;
   }
 }
 

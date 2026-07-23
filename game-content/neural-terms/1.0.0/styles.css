@@ -1,183 +1,244 @@
-/* 全局样式 */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html,
 body {
-    font-family: 'Arial', sans-serif;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+    font-family: Arial, sans-serif;
     background-color: #f5f5f5;
     color: #333;
     line-height: 1.6;
 }
 
 header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 2rem 0;
-    text-align: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-}
-
-header p {
-    font-size: 1.2rem;
-    opacity: 0.9;
+    display: none;
 }
 
 main {
+    width: 100%;
     max-width: 1200px;
-    margin: 2rem auto;
-    padding: 0 2rem;
+    height: 100%;
+    margin: 0 auto;
+    padding: 16px 24px;
 }
 
-/* 游戏部分样式 */
 .game-section {
-    background: white;
-    border-radius: 10px;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    min-height: 0;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    padding: 18px 24px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .game-section h2 {
-    color: #667eea;
-    margin-bottom: 1.5rem;
-    font-size: 1.8rem;
-    border-bottom: 2px solid #f0f0f0;
-    padding-bottom: 0.5rem;
+    flex: 0 0 auto;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px;
+    color: #2563eb;
+    font-size: 1.65rem;
 }
 
-/* 游戏1样式 */
 .game1-container {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    align-items: center;
+    display: grid;
+    min-height: 0;
+    flex: 1;
+    grid-template-rows: auto minmax(220px, 1fr) auto minmax(44px, auto);
+    gap: 10px;
+    align-items: stretch;
 }
 
 .game1-question {
-    font-size: 1.2rem;
+    margin: 0;
     text-align: center;
-    margin-bottom: 1rem;
+    font-size: 1.1rem;
 }
 
 .fill-blank {
     display: inline-block;
     width: 80px;
-    border-bottom: 2px solid #667eea;
     margin: 0 0.2rem;
+    border-bottom: 2px solid #2563eb;
+    padding: 0.1rem 0.2rem;
     text-align: center;
-    cursor: text;
-    padding: 0.2rem;
     font-weight: bold;
-    transition: all 0.3s;
+    cursor: text;
+    transition: background-color 0.2s ease;
 }
 
 .fill-blank:hover {
-    background: #f0f0f0;
     border-radius: 4px;
+    background: #f1f5f9;
 }
 
 .fill-blank input {
     width: 100%;
-    border: none;
-    outline: none;
+    border: 0;
+    outline: 0;
+    color: #2563eb;
+    background: transparent;
     text-align: center;
     font-size: 1rem;
     font-weight: bold;
-    color: #667eea;
 }
 
 .game1-visualization {
-    text-align: center;
+    display: grid;
+    min-height: 0;
+    width: 100%;
+    place-items: center;
+    overflow: hidden;
 }
 
 #terms-canvas {
-    border: 1px solid #e0e0e0;
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    height: 100%;
+    min-height: 0;
+    border: 1px solid #e2e8f0;
     border-radius: 8px;
-    background: white;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    background: #fff;
+    object-fit: contain;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .game1-labels {
     display: flex;
+    width: min(800px, 100%);
+    margin: 0 auto;
     justify-content: space-between;
-    width: 800px;
-    margin-top: 1rem;
 }
 
 .layer-label {
-    font-size: 1rem;
-    color: #555;
+    color: #64748b;
     text-align: center;
+    font-size: 0.95rem;
 }
 
 .game1-feedback {
-    margin-top: 1rem;
-    padding: 1rem;
+    width: min(800px, 100%);
+    min-width: 0;
+    margin: 0 auto;
     border-radius: 4px;
-    font-weight: bold;
-    min-width: 300px;
+    padding: 10px 12px;
     text-align: center;
+    font-weight: bold;
 }
 
 .game1-feedback.correct {
-    background: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    color: #166534;
 }
 
 .game1-feedback.incorrect {
-    background: #f8d7da;
-    color: #721c24;
-    border: 1px solid #f5c6cb;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #991b1b;
 }
 
 .game1-feedback.info {
-    background: #d1ecf1;
-    color: #0c5460;
-    border: 1px solid #bee5eb;
+    border: 1px solid #bae6fd;
+    background: #f0f9ff;
+    color: #075985;
 }
 
-/* 页脚样式 */
 footer {
-    background: #333;
-    color: white;
-    text-align: center;
-    padding: 1.5rem 0;
-    margin-top: 3rem;
-    border-top: 5px solid #667eea;
+    display: none;
 }
 
-footer p {
-    opacity: 0.8;
-}
-
-/* 响应式调整 */
-@media (max-width: 768px) {
+@media (min-width: 769px) and (max-height: 720px) {
     main {
-        padding: 0 1rem;
+        padding: 10px 16px;
     }
-    
+
     .game-section {
-        padding: 1.5rem;
+        padding: 12px 18px;
     }
-    
-    .game1-container {
-        flex-direction: column;
-    }
-    
-    header h1 {
-        font-size: 2rem;
-    }
-    
+
     .game-section h2 {
-        font-size: 1.5rem;
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+        font-size: 1.4rem;
+    }
+
+    .game1-container {
+        grid-template-rows: auto minmax(180px, 1fr) auto minmax(38px, auto);
+        gap: 6px;
+    }
+
+    .game1-question {
+        font-size: 1rem;
+    }
+
+    .game1-feedback {
+        padding: 7px 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    html,
+    body {
+        height: auto;
+        min-height: 100%;
+    }
+
+    body {
+        overflow: auto;
+    }
+
+    main {
+        height: auto;
+        min-height: 100vh;
+        padding: 10px;
+    }
+
+    .game-section {
+        height: auto;
+        min-height: calc(100vh - 20px);
+        overflow: visible;
+        padding: 14px;
+    }
+
+    .game-section h2 {
+        font-size: 1.35rem;
+    }
+
+    .game1-container {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .game1-question {
+        font-size: 1rem;
+    }
+
+    .game1-visualization {
+        overflow: visible;
+    }
+
+    #terms-canvas {
+        height: auto;
+        aspect-ratio: 800 / 350;
+    }
+
+    .game1-labels,
+    .game1-feedback {
+        width: 100%;
     }
 }

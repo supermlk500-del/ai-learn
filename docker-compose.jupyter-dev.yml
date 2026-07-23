@@ -1,0 +1,48 @@
+name: new-ai-jupyter-dev
+
+services:
+  jupyterlab-image:
+    build:
+      context: ./jupyterhub
+      dockerfile: Dockerfile.lab
+    image: python-ai-platform-jupyterlab:local
+    command: ["bash", "-lc", "exit 0"]
+
+  jupyterhub:
+    build:
+      context: ./jupyterhub
+      dockerfile: Dockerfile
+    image: python-ai-platform-jupyterhub:local
+    container_name: python-ai-platform-jupyterhub-dev
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      JUPYTERHUB_CLIENT_ID: jupyterhub
+      JUPYTERHUB_CLIENT_SECRET: jupyterhub-local-secret
+      JUPYTERHUB_CALLBACK_URL: http://localhost:8000/hub/oauth_callback
+      OAUTH2_AUTHORIZE_URL: http://localhost:8099/oauth2/authorize
+      OAUTH2_TOKEN_URL: http://host.docker.internal:8099/oauth2/token
+      OAUTH2_USERINFO_URL: http://host.docker.internal:8099/userinfo
+      DOCKER_NETWORK_NAME: new-ai-jupyter-dev
+      JUPYTERLAB_IMAGE: python-ai-platform-jupyterlab:local
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - jupyterhub_dev_data:/data
+    depends_on:
+      jupyterlab-image:
+        condition: service_completed_successfully
+    networks:
+      default:
+        aliases:
+          - jupyterhub
+
+networks:
+  default:
+    name: new-ai-jupyter-dev
+
+volumes:
+  jupyterhub_dev_data:
+    name: python-ai-jupyterhub-dev-data

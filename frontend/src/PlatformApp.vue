@@ -132,6 +132,8 @@
 
       <a-layout-content class="main">
         <div class="main-content" :class="{ 'admin-main-content': mode === 'admin' }">
+          <transition name="fade-slide" mode="out-in">
+            <div :key="page">
           <div v-if="appLoading" class="app-loading">
             <a-spin size="large" tip="正在加载学习数据..." />
           </div>
@@ -147,7 +149,8 @@
             v-else-if="mode === 'student' && page === 'courseDetail'"
             :course="selectedCourse"
             :authenticated="isAuthenticated"
-            @back="page = 'courses'"
+            :initial-chapter-id="deepLinkedChapterId"
+            @back="closeCourse"
             @complete="completeResource"
             @video-progress="reportVideoProgress"
             @complete-game="completeGame"
@@ -185,9 +188,10 @@
           <AdminGamePackages v-else-if="mode === 'admin' && page === 'adminGames'" :courses="courses" />
           <AdminLevels v-else-if="mode === 'admin' && page === 'adminLevels'" />
           <AdminRewardRules v-else-if="mode === 'admin' && page === 'adminRewards'" />
-          <AdminSystemSettings v-else-if="mode === 'admin' && page === 'adminSettings'" />
-          <AdminAiLogs v-else-if="mode === 'admin' && page === 'adminAi'" :logs="adminAiLogs" />
           <AdminTable v-else-if="mode === 'admin'" :title="currentAdminTitle" :courses="courses" />
+          <AdminAiLogs v-else-if="mode === 'admin' && page === 'adminAi'" :logs="adminAiLogs" />
+            </div>
+          </transition>
         </div>
       </a-layout-content>
     </a-layout>
@@ -217,7 +221,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
 import {
   ArrowRightOutlined,
@@ -262,6 +266,7 @@ import AdminLevels from './components/AdminLevels.vue'
 import AdminRewardRules from './components/AdminRewardRules.vue'
 import AdminSystemSettings from './components/AdminSystemSettings.vue'
 const props = defineProps<{ area: 'student' | 'admin' }>()
+const route = useRoute()
 const router = useRouter()
 const mode = ref<'student' | 'admin'>(props.area)
 const page = ref('dashboard')
@@ -273,6 +278,7 @@ const dashboard = ref<any>({})
 const categories = ref<any[]>([])
 const courses = ref<any[]>([])
 const selectedCourse = ref<any>(null)
+const deepLinkedChapterId = ref<number | null>(null)
 const ranking = ref<any[]>([])
 const aiMessages = ref<any[]>([
   { role: 'ASSISTANT', content: '你好，我是课程 AI 助手。你可以问我线性回归、CNN、Notebook 实验或题目解析。' }
@@ -496,6 +502,27 @@ function requireLogin(tip: string) {
 
 function openCourse(course: any) {
   selectedCourse.value = course
+  deepLinkedChapterId.value = null
+  page.value = 'courseDetail'
+}
+
+function closeCourse() {
+  page.value = 'courses'
+  deepLinkedChapterId.value = null
+  if (route.query.courseId || route.query.chapterId) {
+    router.replace({ name: 'student-platform' })
+  }
+}
+
+function restoreLearningDeepLink() {
+  if (mode.value !== 'student') return
+  const courseId = Number(route.query.courseId || 0)
+  const chapterId = Number(route.query.chapterId || 0)
+  if (!courseId) return
+  const course = courses.value.find((item) => item.id === courseId)
+  if (!course) return
+  selectedCourse.value = course
+  deepLinkedChapterId.value = chapterId || null
   page.value = 'courseDetail'
 }
 
@@ -646,6 +673,7 @@ function defaultAiMessages() {
 onMounted(async () => {
   try {
     await restoreSession()
+    restoreLearningDeepLink()
   } finally {
     appLoading.value = false
   }

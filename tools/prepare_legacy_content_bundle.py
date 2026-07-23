@@ -65,6 +65,7 @@ QUESTION_GROUPS = {
 }
 
 DIFFICULTY = {"easy": 1, "medium": 3, "hard": 5}
+COURSE_ACCESS_LEVEL = 1
 
 CNN_CODE = '''# 旧版 CNNImage 实验的服务器兼容版
 from pathlib import Path
@@ -309,7 +310,7 @@ def parse_questions(source: Path) -> list[dict[str, Any]]:
 def resources() -> dict[str, list[dict[str, Any]]]:
     # Resource difficulty is the account level required to open it. Question
     # difficulty remains independently preserved on each question-bank item.
-    return {
+    chapter_resources = {
         "chapter.ml.lr.01": [
             {"key": "resource.ml.lr.video", "type": "VIDEO", "title": "线性回归课程视频", "fileName": "线性回归.mp4", "assetKey": "asset.video.linear-regression", "difficulty": 1, "experience": 20, "sortOrder": 1, "aliases": {"titles": ["线性回归"]}},
             {"key": "resource.ml.lr.questions.basic", "type": "QUESTION", "title": "线性回归基础练习", "difficulty": 1, "experience": 0, "sortOrder": 2},
@@ -359,6 +360,10 @@ def resources() -> dict[str, list[dict[str, Any]]]:
             {"key": "resource.nlp.embedding.game", "type": "GAME", "title": "Embedding 高维向量探索", "difficulty": 2, "experience": 25, "sortOrder": 1, "gameCode": "embedding-explorer"},
         ],
     }
+    for items in chapter_resources.values():
+        for resource in items:
+            resource["difficulty"] = COURSE_ACCESS_LEVEL
+    return chapter_resources
 
 
 def course_manifest() -> list[dict[str, Any]]:
@@ -377,7 +382,7 @@ def course_manifest() -> list[dict[str, Any]]:
             item["aliases"] = aliases
         return item
 
-    return [
+    courses = [
         {
             "key": "course.ml.lr",
             "courseCode": "ML-LR",
@@ -442,6 +447,9 @@ def course_manifest() -> list[dict[str, Any]]:
             ],
         },
     ]
+    for course in courses:
+        course["difficulty"] = COURSE_ACCESS_LEVEL
+    return courses
 
 
 def build_bundle(source_root: Path, output_root: Path, jupyter_course: Path) -> dict[str, Any]:
@@ -581,10 +589,10 @@ def build_bundle(source_root: Path, output_root: Path, jupyter_course: Path) -> 
             "gameCount": len(games),
         },
         "categories": [
-            {"key": "category.ml", "name": "机器学习", "levelRequired": 1, "sortOrder": 1},
-            {"key": "category.dl", "name": "深度学习", "levelRequired": 1, "sortOrder": 2},
-            {"key": "category.nn", "name": "神经网络", "levelRequired": 1, "sortOrder": 3},
-            {"key": "category.nlp", "name": "自然语言处理", "levelRequired": 2, "sortOrder": 4},
+            {"key": "category.ml", "name": "机器学习", "levelRequired": COURSE_ACCESS_LEVEL, "sortOrder": 1},
+            {"key": "category.dl", "name": "深度学习", "levelRequired": COURSE_ACCESS_LEVEL, "sortOrder": 2},
+            {"key": "category.nn", "name": "神经网络", "levelRequired": COURSE_ACCESS_LEVEL, "sortOrder": 3},
+            {"key": "category.nlp", "name": "自然语言处理", "levelRequired": COURSE_ACCESS_LEVEL, "sortOrder": 4},
         ],
         "courses": course_manifest(),
         "assets": assets,

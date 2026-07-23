@@ -235,31 +235,18 @@ metrics = evaluate(model, X_test, y_test)
       </div>
     </footer>
 
-    <div v-if="aboutVideoOpen" class="home-video-modal" role="presentation" @click.self="closeAboutVideo">
-      <div class="home-video-dialog" role="dialog" aria-modal="true" aria-label="关于领域大模型的视频">
-        <button class="home-video-close" type="button" aria-label="关闭视频" @click="closeAboutVideo">
-          <CloseOutlined />
-        </button>
-        <video ref="aboutVideo" controls playsinline preload="metadata">
-          <source src="/media/about-platform.mp4" type="video/mp4" />
-        </video>
-      </div>
-    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { ref } from 'vue'
 import { CloseOutlined, MenuOutlined } from '@ant-design/icons-vue'
 import { useRouter } from 'vue-router'
 import { clearAuthSession } from '../authStorage'
 
 const router = useRouter()
 const pageRoot = ref<HTMLElement | null>(null)
-const aboutVideo = ref<HTMLVideoElement | null>(null)
 const mobileMenuOpen = ref(false)
-const aboutVideoOpen = ref(false)
-let revealObserver: IntersectionObserver | null = null
 
 function closeMobileMenu() {
   mobileMenuOpen.value = false
@@ -282,34 +269,10 @@ function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' })
 }
 
-async function openAboutVideo() {
+function openAboutVideo() {
   closeMobileMenu()
-  aboutVideoOpen.value = true
-  document.body.style.overflow = 'hidden'
-  await nextTick()
-  await aboutVideo.value?.play().catch(() => undefined)
+  void router.push({ name: 'about-video' })
 }
-
-function closeAboutVideo() {
-  aboutVideo.value?.pause()
-  if (aboutVideo.value) aboutVideo.value.currentTime = 0
-  aboutVideoOpen.value = false
-  document.body.style.overflow = ''
-}
-
-function handleKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && aboutVideoOpen.value) closeAboutVideo()
-}
-
-onMounted(() => {
-  window.addEventListener('keydown', handleKeydown)
-})
-
-onUnmounted(() => {
-  revealObserver?.disconnect()
-  window.removeEventListener('keydown', handleKeydown)
-  document.body.style.overflow = ''
-})
 </script>
 
 <style scoped>
@@ -347,11 +310,12 @@ onUnmounted(() => {
 
 .home-nav-inner {
   display: grid;
-  grid-template-columns: minmax(190px, 1fr) auto minmax(310px, 1fr);
+  grid-template-columns: minmax(230px, 1fr) auto minmax(320px, 1fr);
   align-items: center;
-  gap: 24px;
-  min-height: 48px;
-  padding: 0 24px;
+  gap: 20px;
+  width: 100%;
+  min-height: 82px;
+  padding: 0 clamp(24px, 2vw, 40px);
 }
 
 .home-brand {
@@ -364,8 +328,8 @@ onUnmounted(() => {
 
 .home-brand-icon {
   display: grid;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   place-items: center;
   overflow: hidden;
@@ -380,27 +344,25 @@ onUnmounted(() => {
 }
 
 .home-brand-text {
-  display: grid;
+  display: block;
   line-height: 1.1;
 }
 
 .home-brand-text strong {
   color: #111827;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 21px;
+  font-weight: 800;
 }
 
 .home-brand-text small {
-  margin-top: 4px;
-  color: #94a3b8;
-  font-size: 10px;
+  display: none;
 }
 
 .home-nav-links {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(16px, 2vw, 26px);
+  gap: clamp(18px, 1.8vw, 34px);
   white-space: nowrap;
 }
 
@@ -414,10 +376,10 @@ onUnmounted(() => {
   padding: 0;
   border: 0;
   background: transparent;
-  color: #334155;
+  color: #172033;
   font: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -427,13 +389,13 @@ onUnmounted(() => {
 .home-nav-links a:focus-visible,
 .home-nav-links button:focus-visible {
   color: var(--home-primary);
-  background: rgba(99, 102, 241, 0.05);
+  background: transparent;
 }
 
 .home-nav-links a, .home-nav-links button {
-  border-radius: 999px;
-  height: 38px;
-  padding: 0 16px;
+  border-radius: 0;
+  height: 44px;
+  padding: 0;
   transition: all 0.2s ease;
 }
 
@@ -442,7 +404,35 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-self: end;
-  gap: 10px;
+  gap: 12px;
+}
+
+.home-nav-actions .home-btn {
+  min-width: 82px;
+  min-height: 54px;
+  padding: 0 24px;
+  border-color: #e2e8f0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.home-nav-actions .home-btn-primary {
+  border-color: #4f7cff;
+  background: #4f7cff;
+  box-shadow: 0 10px 24px rgba(79, 124, 255, 0.24);
+}
+
+.home-nav-actions .home-btn-primary:hover {
+  border-color: #3867ee;
+  background: #3867ee;
+  color: #fff;
+}
+
+.home-nav-actions .home-btn-guest {
+  min-width: 120px;
+  border-color: #dfe7fb;
+  background: #f1f5ff;
+  color: #315dcc;
 }
 
 .home-btn {
@@ -698,49 +688,6 @@ onUnmounted(() => {
   transform: translateY(0);
 }
 
-.home-video-modal {
-  display: grid;
-  position: fixed;
-  z-index: 200;
-  inset: 0;
-  place-items: center;
-  padding: 24px;
-  background: rgba(15, 23, 42, 0.76);
-}
-
-.home-video-dialog {
-  position: relative;
-  width: min(920px, 94vw);
-  overflow: hidden;
-  border-radius: 16px;
-  background: #020617;
-  box-shadow: 0 28px 70px rgba(2, 6, 23, 0.45);
-}
-
-.home-video-dialog video {
-  display: block;
-  width: 100%;
-  max-height: 82vh;
-  background: #000;
-}
-
-.home-video-close {
-  display: grid;
-  position: absolute;
-  z-index: 2;
-  top: 12px;
-  right: 12px;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(15, 23, 42, 0.78);
-  color: #fff;
-  font-size: 18px;
-  cursor: pointer;
-}
-
 @media (max-width: 1100px) {
   .home-nav-inner {
     grid-template-columns: minmax(180px, 1fr) auto;
@@ -951,15 +898,18 @@ onUnmounted(() => {
   z-index: 10;
 }
 
-/* --- Floating Nav --- */
+/* --- Full-width public navigation --- */
 .home-nav {
-  margin: 16px auto 0;
-  width: min(1200px, 92vw);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 4px 24px -2px rgba(15, 23, 42, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #e8edf7;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
 }
 
 /* --- Bento Grid Layout --- */
@@ -1235,8 +1185,8 @@ onUnmounted(() => {
 
 @media (max-width: 768px) {
   .home-nav {
-    margin: 8px auto 0;
-    width: calc(100% - 16px);
+    width: 100%;
+    margin: 0;
   }
   
   .home-bento-grid {

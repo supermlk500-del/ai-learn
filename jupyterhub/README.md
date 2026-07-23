@@ -2,7 +2,27 @@
 
 本目录提供方案 A 的本地实现：JupyterHub 使用 Spring Boot OIDC 登录，DockerSpawner 为每名学生启动独立 JupyterLab 容器，并使用独立 Docker Volume 保存工作目录。
 
-启动前需要 Docker Desktop。项目根目录执行：
+启动前需要 Docker Desktop。
+
+本地开发时，如果 Vue 和 Spring Boot 分别运行在 `5173`、`8099`，项目根目录执行：
+
+```bash
+docker compose -f docker-compose.jupyter-dev.yml up -d --build
+```
+
+该配置只启动 JupyterHub 和课程实验镜像，不会再启动一套后端或 MySQL。首次启动会构建包含 TensorFlow 的课程镜像，耗时取决于网络；后续启动可执行：
+
+```bash
+docker compose -f docker-compose.jupyter-dev.yml up -d
+```
+
+确认 `http://localhost:8000/hub/health` 返回正常后，再从平台点击“进入实验”。停止本地实验服务：
+
+```bash
+docker compose -f docker-compose.jupyter-dev.yml down
+```
+
+完整 Docker 部署时，项目根目录执行：
 
 ```bash
 docker compose up -d mysql jupyterhub

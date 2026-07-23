@@ -1,5 +1,5 @@
 <template>
-  <div class="game-runtime">
+  <div class="game-runtime" :class="{ immersive }">
     <div v-if="loading" class="game-loading"><a-spin tip="正在创建游戏会话..." /></div>
     <a-result v-else-if="errorText" status="warning" title="游戏暂时无法启动" :sub-title="errorText">
       <template #extra><a-button @click="loadGame">重新加载</a-button></template>
@@ -19,6 +19,7 @@
           :title="resource.title"
           sandbox="allow-scripts allow-forms allow-downloads allow-same-origin"
           :allow="permissionPolicy"
+          allowfullscreen
           @load="frameLoaded = true"
         />
       </div>
@@ -42,7 +43,9 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { apiGet } from '../api'
 
-const props = defineProps<{ resource: any }>()
+const props = withDefaults(defineProps<{ resource: any; immersive?: boolean }>(), {
+  immersive: false
+})
 const emit = defineEmits(['complete'])
 const loading = ref(false)
 const errorText = ref('')
@@ -116,8 +119,34 @@ function handleGameMessage(event: MessageEvent) {
 .game-runtime-bar span { color: #64748b; font-size: 13px; }
 .game-frame-wrap { width: 100%; min-height: 420px; max-height: 72vh; overflow: hidden; background: #fff; border: 1px solid #e2e8f0; }
 iframe { width: 100%; height: 100%; min-height: 420px; border: 0; background: #fff; }
+.game-runtime.immersive {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  gap: 10px;
+}
+.game-runtime.immersive .game-loading {
+  min-height: 0;
+  flex: 1;
+}
+.game-runtime.immersive .game-runtime-bar {
+  flex: 0 0 auto;
+  padding: 0 2px;
+}
+.game-runtime.immersive .game-frame-wrap {
+  aspect-ratio: auto !important;
+  min-height: 0;
+  max-height: none;
+  flex: 1;
+}
+.game-runtime.immersive iframe {
+  min-height: 0;
+}
 @media (max-width: 720px) {
   .game-runtime-bar { grid-template-columns: 1fr; }
   .game-frame-wrap, iframe { min-height: 520px; }
+  .game-runtime.immersive .game-frame-wrap,
+  .game-runtime.immersive iframe { min-height: 0; }
 }
 </style>

@@ -5,5 +5,12 @@ import './styles.css'
 import './workspace-redesign.css'
 import App from './App.vue'
 import router from './router'
+import vReveal from './directives/v-reveal'
+import vCounter from './directives/v-counter'
 
-createApp(App).use(Antd).use(router).mount('#app')
+const app = createApp(App)
+app.use(Antd)
+app.use(router)
+app.directive('reveal', vReveal)
+app.directive('counter', vCounter)
+app.mount('#app')
