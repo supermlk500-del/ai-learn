@@ -201,6 +201,24 @@ JupyterHub: http://localhost:8000
 MySQL: localhost:3306
 ```
 
+当 Vue 和 Spring Boot 直接运行在宿主机的 `5173`、`8099` 时，使用独立的本地实验编排，避免启动第二套后端和 MySQL：
+
+```bash
+docker compose -f docker-compose.jupyter-dev.yml up -d --build
+```
+
+该编排把 JupyterHub 映射到宿主机 `8000`，浏览器授权地址使用 `http://localhost:8099`，JupyterHub 容器通过 `host.docker.internal:8099` 完成令牌交换和用户信息读取。首次构建完成后，可通过以下地址检查服务：
+
+```text
+http://localhost:8000/hub/health
+```
+
+停止本地实验服务：
+
+```bash
+docker compose -f docker-compose.jupyter-dev.yml down
+```
+
 需要保证：
 
 - JupyterHub 能访问 Spring Boot OAuth2 端点。

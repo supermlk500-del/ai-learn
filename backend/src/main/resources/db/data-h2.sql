@@ -27,7 +27,7 @@ id, chapter_id, type, title, file_name, difficulty, experience, completed, rewar
 (1001, 101, 'VIDEO', '什么是线性回归', 'linear_regression_intro.mp4', 2, 20, FALSE, FALSE, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (1002, 101, 'QUESTION', '线性回归基础单选题', '', 2, 10, FALSE, FALSE, 2, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (1003, 101, 'LAB', 'linear_regression_tutorial.ipynb', 'linear_regression_tutorial.ipynb', 2, 35, FALSE, FALSE, 3, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-(1004, 101, 'GAME', '参数调参小游戏', '/games/linear-regression', 2, 25, FALSE, FALSE, 4, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(1004, 101, 'GAME', '参数调参小游戏', '/games/linear-regression', 1, 25, FALSE, FALSE, 4, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (1005, 101, 'CODE', 'linear_regression_tutorial.py', 'linear_regression_tutorial.py', 2, 15, FALSE, FALSE, 5, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (1006, 102, 'VIDEO', '损失函数讲解', 'loss_function.mp4', 3, 20, FALSE, FALSE, 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (1007, 102, 'QUESTION', '损失函数选择题', '', 3, 10, FALSE, FALSE, 2, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
@@ -81,3 +81,8 @@ MERGE INTO question_detail KEY(resource_id) VALUES
 (3, 2002, 'CNN 中卷积核的主要作用是什么？', '压缩数据库字段', '提取局部图像特征', '发送网络请求', '直接生成标签名称', 'B', '卷积核在局部感受野上滑动，用于提取边缘、纹理等局部特征。', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (4, 3002, '激活函数在神经网络中的主要作用是什么？', '只负责保存模型文件', '引入非线性表达能力', '删除输入特征', '固定所有权重不变', 'B', '激活函数让神经网络能够拟合非线性关系，是多层网络表达能力的重要来源。', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 (5, 4002, 'NumPy 数组相比普通 Python 列表更适合数值计算的原因是什么？', '只能存储字符串', '支持高效向量化计算', '不能进行切片', '必须连接数据库', 'B', 'NumPy 数组底层连续存储并支持向量化运算，适合 AI 实验中的矩阵和数值计算。', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- 所有课程及配套资源从 Lv.1 起开放；题库题目自身的难度标签保持不变。
+UPDATE tech_category SET level_required = 1;
+UPDATE course SET difficulty = 1;
+UPDATE learning_resource SET difficulty = 1;

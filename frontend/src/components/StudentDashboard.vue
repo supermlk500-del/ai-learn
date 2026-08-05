@@ -23,7 +23,7 @@
         </div>
         <div class="stat-content">
           <span>{{ stat.label }}</span>
-          <strong>{{ stat.value }}</strong>
+          <strong><span v-if="typeof stat.value === 'number'" v-counter="stat.value"></span><span v-else>{{ stat.value }}</span></strong>
           <small>{{ stat.description }}</small>
         </div>
         <a-progress
@@ -39,9 +39,7 @@
     <section class="dashboard-section recommended-section" aria-labelledby="recommended-title">
       <div class="section-heading">
         <div>
-          <span class="section-kicker">按学习路径推荐</span>
           <h2 id="recommended-title">推荐课程</h2>
-          <p>从完整课程进入，配套内容会按章节顺序展开。</p>
         </div>
         <a-button type="text" @click="$emit('browse-courses')">
           查看全部

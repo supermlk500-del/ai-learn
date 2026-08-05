@@ -36,7 +36,7 @@
     {
       "key": "category.nlp",
       "name": "自然语言处理",
-      "levelRequired": 2,
+      "levelRequired": 1,
       "sortOrder": 4
     }
   ],
@@ -120,7 +120,7 @@
               "key": "resource.ml.lr.game",
               "type": "GAME",
               "title": "线性回归可视化挑战",
-              "difficulty": 2,
+              "difficulty": 1,
               "experience": 25,
               "sortOrder": 2,
               "gameCode": "linear-regression"
@@ -206,7 +206,7 @@
       "categoryKey": "category.dl",
       "title": "卷积神经网络与图像识别",
       "description": "通过 CIFAR-10 实验、卷积特征可视化、LeNet 手写数字识别与人脸识别理解 CNN 的完整处理流程。",
-      "difficulty": 2,
+      "difficulty": 1,
       "totalExperience": 130,
       "sortOrder": 2,
       "chapters": [
@@ -223,7 +223,7 @@
               "title": "CIFAR-10 卷积神经网络实验",
               "fileName": "CNNImage.ipynb",
               "assetKey": "asset.lab.cnn",
-              "difficulty": 2,
+              "difficulty": 1,
               "experience": 30,
               "sortOrder": 1
             },
@@ -233,7 +233,7 @@
               "title": "CNN 图像分类配套代码",
               "fileName": "CNNImage.py",
               "assetKey": "asset.code.cnn",
-              "difficulty": 2,
+              "difficulty": 1,
               "experience": 10,
               "sortOrder": 2
             },
@@ -241,7 +241,7 @@
               "key": "resource.dl.cnn.game",
               "type": "GAME",
               "title": "卷积神经网络特征提取",
-              "difficulty": 2,
+              "difficulty": 1,
               "experience": 30,
               "sortOrder": 3,
               "gameCode": "cnn-visualization"
@@ -259,7 +259,7 @@
               "key": "resource.dl.lenet.game",
               "type": "GAME",
               "title": "LeNet 手写数字识别",
-              "difficulty": 2,
+              "difficulty": 1,
               "experience": 25,
               "sortOrder": 1,
               "gameCode": "lenet"
@@ -277,7 +277,7 @@
               "key": "resource.dl.face.game",
               "type": "GAME",
               "title": "人脸识别训练实验",
-              "difficulty": 2,
+              "difficulty": 1,
               "experience": 35,
               "sortOrder": 1,
               "gameCode": "face-recognition"
@@ -292,7 +292,7 @@
       "categoryKey": "category.nn",
       "title": "神经网络基础与多层感知机",
       "description": "从神经网络术语、网络结构到前向与反向传播，配合 MLP 手写数字实验建立完整认知。",
-      "difficulty": 2,
+      "difficulty": 1,
       "totalExperience": 110,
       "sortOrder": 3,
       "chapters": [
@@ -327,7 +327,7 @@
               "title": "MLP 手写数字分类实验",
               "fileName": "MLPNumber.ipynb",
               "assetKey": "asset.lab.mlp",
-              "difficulty": 2,
+              "difficulty": 1,
               "experience": 30,
               "sortOrder": 1
             },
@@ -337,7 +337,7 @@
               "title": "MLP 手写数字配套代码",
               "fileName": "MLPNumber.py",
               "assetKey": "asset.code.mlp",
-              "difficulty": 2,
+              "difficulty": 1,
               "experience": 10,
               "sortOrder": 2
             },
@@ -345,7 +345,7 @@
               "key": "resource.nn.builder.game",
               "type": "GAME",
               "title": "可视化构建神经网络",
-              "difficulty": 2,
+              "difficulty": 1,
               "experience": 25,
               "sortOrder": 3,
               "gameCode": "network-builder"
@@ -363,7 +363,7 @@
               "key": "resource.nn.backprop.game",
               "type": "GAME",
               "title": "前向传播与反向传播体验",
-              "difficulty": 2,
+              "difficulty": 1,
               "experience": 25,
               "sortOrder": 1,
               "gameCode": "backpropagation"
@@ -378,7 +378,7 @@
       "categoryKey": "category.nlp",
       "title": "循环神经网络与词向量",
       "description": "通过字符级 RNN 文本生成和 Embedding 高维向量可视化，理解序列建模与语义空间。",
-      "difficulty": 3,
+      "difficulty": 1,
       "totalExperience": 65,
       "sortOrder": 4,
       "chapters": [
@@ -395,7 +395,7 @@
               "title": "RNN 字符级文本生成实验",
               "fileName": "ShakespereRNN001.ipynb",
               "assetKey": "asset.lab.rnn",
-              "difficulty": 2,
+              "difficulty": 1,
               "experience": 30,
               "sortOrder": 1
             },
@@ -405,7 +405,7 @@
               "title": "RNN 文本生成配套代码",
               "fileName": "ShakespereRNN001.py",
               "assetKey": "asset.code.rnn",
-              "difficulty": 2,
+              "difficulty": 1,
               "experience": 10,
               "sortOrder": 2
             }
@@ -422,7 +422,7 @@
               "key": "resource.nlp.embedding.game",
               "type": "GAME",
               "title": "Embedding 高维向量探索",
-              "difficulty": 2,
+              "difficulty": 1,
               "experience": 25,
               "sortOrder": 1,
               "gameCode": "embedding-explorer"
@@ -2387,7 +2387,7 @@
       "gameCode": "backpropagation",
       "version": "1.0.0",
       "packagePath": "backpropagation/1.0.0",
-      "packageHash": "bff74f8cadd3205c674839794dedecd0a97377f60b07cd9ba31ba09cfb10d250"
+      "packageHash": "88d79fc2c36a013b5b611165b2f144d2acd02e340fb611679b0a6054560b451a"
     },
     {
       "key": "game.cnn-visualization",
@@ -2427,7 +2427,7 @@
       "gameCode": "linear-regression",
       "version": "1.0.0",
       "packagePath": "linear-regression/1.0.0",
-      "packageHash": "cd469a774458cf5d068bce4517dd0baa86bdd59919b7672c14475f3f6ba37d4a"
+      "packageHash": "94251e1e16306c050195a2fc7c35d26f9a27d8312a41f4dc3f1c486c5fda0daf"
     },
     {
       "key": "game.network-builder",
@@ -2443,7 +2443,7 @@
       "gameCode": "neural-terms",
       "version": "1.0.0",
       "packagePath": "neural-terms/1.0.0",
-      "packageHash": "d5b07bae89bbff9904769ff2341278e333c23f37bdd538763b6153fe6f0f52fc"
+      "packageHash": "68e8d6d000be4eed13568c1d86c00eab41ac795ffced0b6738a44ef0685f07f1"
     }
   ],
   "excluded": [

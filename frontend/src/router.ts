@@ -2,6 +2,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import PlatformApp from './PlatformApp.vue'
 import AuthPage from './components/AuthPage.vue'
 import HomePage from './components/HomePage.vue'
+import ImmersiveLearningPage from './components/ImmersiveLearningPage.vue'
+import PublicVideoPage from './components/PublicVideoPage.vue'
 import { getAccessToken } from './authStorage'
 
 const router = createRouter({
@@ -17,6 +19,29 @@ const router = createRouter({
       name: 'student-platform',
       component: PlatformApp,
       props: { area: 'student' }
+    },
+    {
+      path: '/about/video',
+      name: 'about-video',
+      component: PublicVideoPage
+    },
+    {
+      path: '/learn/video/:resourceId',
+      name: 'immersive-video',
+      component: ImmersiveLearningPage,
+      props: (route) => ({
+        resourceId: Number(route.params.resourceId),
+        resourceType: 'VIDEO'
+      })
+    },
+    {
+      path: '/learn/game/:resourceId',
+      name: 'immersive-game',
+      component: ImmersiveLearningPage,
+      props: (route) => ({
+        resourceId: Number(route.params.resourceId),
+        resourceType: 'GAME'
+      })
     },
     {
       path: '/login',

@@ -248,10 +248,41 @@ class LegacyContentMigrationIntegrationTest {
 
         Long linearGameId = jdbc.queryForObject(
                 "SELECT resource_id FROM game_definition WHERE game_code = 'linear-regression'", Long.class);
-        mockMvc.perform(get("/api/learning/games/{id}/launch", linearGameId)
+        String linearLaunchBody = mockMvc.perform(get("/api/learning/games/{id}/launch", linearGameId)
                         .header("Authorization", "Bearer " + studentToken))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("等级不足，Lv.2 解锁"));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.authenticated").value(true))
+                .andReturn().getResponse().getContentAsString();
+        JsonNode linearLaunch = objectMapper.readTree(linearLaunchBody).path("data");
+        mockMvc.perform(post("/api/learning/game-sessions/{id}/complete", linearLaunch.path("sessionId").asText())
+                        .header("Authorization", "Bearer " + studentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "nonce", linearLaunch.path("nonce").asText(),
+                                "score", 100,
+                                "durationSeconds", 30,
+                                "evidence", Map.of("completion", "both-regression-objectives")
+                        ))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.completed").value(true))
+                .andExpect(jsonPath("$.data.experienceGained").value(25));
+
+        String repeatLaunchBody = mockMvc.perform(get("/api/learning/games/{id}/launch", linearGameId)
+                        .header("Authorization", "Bearer " + studentToken))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        JsonNode repeatLaunch = objectMapper.readTree(repeatLaunchBody).path("data");
+        mockMvc.perform(post("/api/learning/game-sessions/{id}/complete", repeatLaunch.path("sessionId").asText())
+                        .header("Authorization", "Bearer " + studentToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "nonce", repeatLaunch.path("nonce").asText(),
+                                "score", 100,
+                                "durationSeconds", 30,
+                                "evidence", Map.of("completion", "both-regression-objectives")
+                        ))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.experienceGained").value(0));
 
         List<Map<String, Object>> games = jdbc.queryForList("""
                 SELECT d.game_code, d.resource_id, v.entry_path

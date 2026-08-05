@@ -2,9 +2,7 @@
   <div class="course-center-page">
     <header class="page-heading-row">
       <div>
-        <span class="page-eyebrow">结构化学习路径</span>
         <h1>课程学习</h1>
-        <p>每门课程统一组织章节、视频、题组、Notebook 实验、小游戏和代码资源。</p>
       </div>
       <div class="course-total">
         <strong>{{ shownCourses.length }}</strong>

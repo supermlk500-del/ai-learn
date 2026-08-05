@@ -34,7 +34,7 @@
         <a-progress :percent="levelProgress" :show-info="false" size="small" />
         <div class="profile-level-exp">
           <span>累计经验</span>
-          <strong>{{ user.experience || 0 }} / {{ nextLevelExperience }}</strong>
+          <strong><span v-counter="user.experience || 0"></span> / <span v-counter="nextLevelExperience"></span></strong>
         </div>
       </div>
 
@@ -42,12 +42,12 @@
         <div>
           <BookOutlined />
           <span>参与课程</span>
-          <strong>{{ courses.length }}</strong>
+          <strong v-counter="courses.length"></strong>
         </div>
         <div>
           <CheckCircleOutlined />
           <span>完成资源</span>
-          <strong>{{ progress.completedResources || 0 }}</strong>
+          <strong v-counter="progress.completedResources || 0"></strong>
         </div>
       </div>
     </section>

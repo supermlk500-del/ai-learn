@@ -47,7 +47,7 @@ VALUES
 (1001, 101, 'VIDEO', '什么是线性回归', 'linear_regression_intro.mp4', NULL, 2, 20, 0, 0, 1),
 (1002, 101, 'QUESTION', '线性回归基础单选题', '', NULL, 2, 10, 0, 0, 2),
 (1003, 101, 'LAB', 'linear_regression_tutorial.ipynb', 'linear_regression_tutorial.ipynb', NULL, 2, 35, 0, 0, 3),
-(1004, 101, 'GAME', '参数调参小游戏', '/games/linear-regression', NULL, 2, 25, 0, 0, 4),
+(1004, 101, 'GAME', '参数调参小游戏', '/games/linear-regression', NULL, 1, 25, 0, 0, 4),
 (1005, 101, 'CODE', 'linear_regression_tutorial.py', 'linear_regression_tutorial.py', NULL, 2, 15, 0, 0, 5),
 (1006, 102, 'VIDEO', '损失函数讲解', 'loss_function.mp4', NULL, 3, 20, 0, 0, 1),
 (1007, 102, 'QUESTION', '损失函数选择题', '', NULL, 3, 10, 0, 0, 2),
@@ -134,3 +134,8 @@ ON DUPLICATE KEY UPDATE
     option_d = VALUES(option_d),
     correct_answer = VALUES(correct_answer),
     explanation = VALUES(explanation);
+
+-- 所有课程及配套资源从 Lv.1 起开放；题库题目自身的难度标签保持不变。
+UPDATE tech_category SET level_required = 1;
+UPDATE course SET difficulty = 1;
+UPDATE learning_resource SET difficulty = 1;

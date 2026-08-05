@@ -1,6 +1,12 @@
 <template>
-  <a-layout class="app-shell" :class="`mode-${mode}`">
-    <a-layout-header class="topbar">
+  <a-layout
+    class="app-shell"
+    :class="[
+      `mode-${mode}`,
+      { 'course-learning-mode': mode === 'student' && page === 'courseDetail' }
+    ]"
+  >
+    <a-layout-header v-if="mode !== 'student' || page !== 'courseDetail'" class="topbar">
       <a-button class="mobile-menu-button" type="text" aria-label="打开导航菜单" @click="mobileMenuOpen = true">
         <MenuOutlined />
       </a-button>
@@ -105,7 +111,11 @@
     </a-layout-header>
 
     <a-layout class="workspace-body">
-      <a-layout-sider :width="mode === 'admin' ? 264 : 250" class="sidebar desktop-sidebar">
+      <a-layout-sider
+        v-if="mode !== 'student' || page !== 'courseDetail'"
+        :width="mode === 'admin' ? 264 : 250"
+        class="sidebar desktop-sidebar"
+      >
         <div class="sidebar-scroll">
           <div class="menu-caption">{{ mode === 'student' ? '学生学习空间' : '平台运营管理' }}</div>
           <nav class="sidebar-menu" aria-label="主要导航">
@@ -132,6 +142,8 @@
 
       <a-layout-content class="main">
         <div class="main-content" :class="{ 'admin-main-content': mode === 'admin' }">
+          <transition name="fade-slide" mode="out-in">
+            <div :key="page">
           <div v-if="appLoading" class="app-loading">
             <a-spin size="large" tip="正在加载学习数据..." />
           </div>
@@ -147,7 +159,8 @@
             v-else-if="mode === 'student' && page === 'courseDetail'"
             :course="selectedCourse"
             :authenticated="isAuthenticated"
-            @back="page = 'courses'"
+            :initial-chapter-id="deepLinkedChapterId"
+            @back="closeCourse"
             @complete="completeResource"
             @video-progress="reportVideoProgress"
             @complete-game="completeGame"
@@ -185,9 +198,10 @@
           <AdminGamePackages v-else-if="mode === 'admin' && page === 'adminGames'" :courses="courses" />
           <AdminLevels v-else-if="mode === 'admin' && page === 'adminLevels'" />
           <AdminRewardRules v-else-if="mode === 'admin' && page === 'adminRewards'" />
-          <AdminSystemSettings v-else-if="mode === 'admin' && page === 'adminSettings'" />
           <AdminAiLogs v-else-if="mode === 'admin' && page === 'adminAi'" :logs="adminAiLogs" />
           <AdminTable v-else-if="mode === 'admin'" :title="currentAdminTitle" :courses="courses" />
+            </div>
+          </transition>
         </div>
       </a-layout-content>
     </a-layout>
@@ -216,8 +230,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
 import {
   ArrowRightOutlined,
@@ -260,8 +274,8 @@ import AdminAiLogs from './components/AdminAiLogs.vue'
 import AdminTable from './components/AdminTable.vue'
 import AdminLevels from './components/AdminLevels.vue'
 import AdminRewardRules from './components/AdminRewardRules.vue'
-import AdminSystemSettings from './components/AdminSystemSettings.vue'
 const props = defineProps<{ area: 'student' | 'admin' }>()
+const route = useRoute()
 const router = useRouter()
 const mode = ref<'student' | 'admin'>(props.area)
 const page = ref('dashboard')
@@ -273,6 +287,7 @@ const dashboard = ref<any>({})
 const categories = ref<any[]>([])
 const courses = ref<any[]>([])
 const selectedCourse = ref<any>(null)
+const deepLinkedChapterId = ref<number | null>(null)
 const ranking = ref<any[]>([])
 const aiMessages = ref<any[]>([
   { role: 'ASSISTANT', content: '你好，我是课程 AI 助手。你可以问我线性回归、CNN、Notebook 实验或题目解析。' }
@@ -496,7 +511,34 @@ function requireLogin(tip: string) {
 
 function openCourse(course: any) {
   selectedCourse.value = course
+  deepLinkedChapterId.value = null
   page.value = 'courseDetail'
+  resetPageScroll()
+}
+
+function closeCourse() {
+  page.value = 'courses'
+  deepLinkedChapterId.value = null
+  if (route.query.courseId || route.query.chapterId) {
+    router.replace({ name: 'student-platform' })
+  }
+}
+
+function restoreLearningDeepLink() {
+  if (mode.value !== 'student') return
+  const courseId = Number(route.query.courseId || 0)
+  const chapterId = Number(route.query.chapterId || 0)
+  if (!courseId) return
+  const course = courses.value.find((item) => item.id === courseId)
+  if (!course) return
+  selectedCourse.value = course
+  deepLinkedChapterId.value = chapterId || null
+  page.value = 'courseDetail'
+  resetPageScroll()
+}
+
+function resetPageScroll() {
+  void nextTick(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }))
 }
 
 async function refreshStudentData() {
@@ -565,11 +607,20 @@ async function handleQuestionProgress(result: any) {
 async function reportVideoProgress(payload: any) {
   if (!isAuthenticated.value) return
   try {
-    await apiPost(`/api/learning/videos/${payload.resource.id}/progress`, {
+    const result: any = await apiPost(`/api/learning/videos/${payload.resource.id}/progress`, {
       progressPercent: payload.progressPercent,
       currentSeconds: payload.currentSeconds,
       durationSeconds: payload.durationSeconds
     })
+    if (payload.progressPercent >= 100 && result.completed) {
+      message.success(result.experienceGained > 0
+        ? `视频学习完成，获得 ${result.experienceGained} 经验`
+        : '视频学习完成，本资源经验已发放过')
+      user.value.experience = result.currentExperience || user.value.experience
+      user.value.level = result.currentLevel || user.value.level
+      user.value.levelName = result.levelName || user.value.levelName
+      await refreshStudentData()
+    }
   } catch {
     // 播放进度会在下一次 timeupdate 自动重试，不打断视频播放。
   }
@@ -646,6 +697,7 @@ function defaultAiMessages() {
 onMounted(async () => {
   try {
     await restoreSession()
+    restoreLearningDeepLink()
   } finally {
     appLoading.value = false
   }
