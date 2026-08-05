@@ -1,7 +1,9 @@
 # Spring Boot 后端开发文档
 
-> 版本：2.1，最后同步 2026-07-15。
+> 版本：2.2，最后同步 2026-08-05。
 > 本文描述当前 `new-ai/backend` 的实际实现，不是未来设想。
+
+> 当前验证提示：前端类型检查、生产构建和 Python 编译检查通过；`mvn -q test` 当前不是全绿，`LegacyContentMigrationIntegrationTest` 的 3 个测试中有 1 个断言失败、2 个执行错误，原因是 `linear-regression`、`neural-terms` 游戏包目录哈希与迁移清单不一致。修复清单或游戏包后必须重新执行后端测试。
 
 ## 1. 技术栈
 

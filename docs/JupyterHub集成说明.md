@@ -1,6 +1,6 @@
 # JupyterHub 集成说明
 
-> 实现状态（2026-07-11）：方案 A 已落地。Spring Boot 已集成 Authorization Server，JupyterHub 已配置 GenericOAuthenticator + DockerSpawner；平台通过 2 分钟一次性 SSO 票据建立 Spring 会话，然后自动进入 OAuth2 Authorization Code 流程，无需学生再次输入密码。`jupyterhub/` 目录和根目录 `docker-compose.yml` 可直接本地启动。
+> 实现状态（2026-08-05）：方案 A 已落地。Spring Boot 已集成 Authorization Server，JupyterHub 已配置 `generic-oauth` + DockerSpawner；平台通过 2 分钟一次性 SSO 票据建立 Spring 会话，然后自动进入 OAuth2 Authorization Code 流程，无需学生再次输入密码。`jupyterhub/` 目录和根目录 `docker-compose.yml` 提供本地启动配置，但后端全量测试当前仍受游戏包哈希不一致阻断。
 
 ## 1. 集成目标
 
@@ -89,17 +89,27 @@ student-{userId}
 
 ## 6. JupyterHub 配置要点
 
-JupyterHub 使用 GenericOAuthenticator：
+当前仓库的实际配置如下，变量名和容器地址不要替换为旧示例中的占位值：
 
 ```python
-c.JupyterHub.authenticator_class = GenericOAuthenticator
-c.GenericOAuthenticator.client_id = "jhub-client"
-c.GenericOAuthenticator.client_secret = "jhub-secret"
-c.GenericOAuthenticator.authorize_url = "https://aibeginclass.com/oauth2/authorize"
-c.GenericOAuthenticator.token_url = "https://aibeginclass.com/oauth2/token"
-c.GenericOAuthenticator.userdata_url = "https://aibeginclass.com/userinfo"
-c.GenericOAuthenticator.username_key = "username"
-c.Authenticator.allow_all = True
+import os
+
+c.JupyterHub.authenticator_class = "generic-oauth"
+c.GenericOAuthenticator.client_id = os.getenv("JUPYTERHUB_CLIENT_ID", "jupyterhub")
+c.GenericOAuthenticator.client_secret = os.getenv("JUPYTERHUB_CLIENT_SECRET", "jupyterhub-local-secret")
+c.GenericOAuthenticator.authorize_url = os.getenv(
+    "OAUTH2_AUTHORIZE_URL", "http://localhost:8099/oauth2/authorize"
+)
+c.GenericOAuthenticator.token_url = os.getenv(
+    "OAUTH2_TOKEN_URL", "http://host.docker.internal:8099/oauth2/token"
+)
+c.GenericOAuthenticator.userdata_url = os.getenv(
+    "OAUTH2_USERINFO_URL", "http://host.docker.internal:8099/userinfo"
+)
+c.GenericOAuthenticator.username_claim = "username"
+c.GenericOAuthenticator.scope = ["openid", "profile"]
+c.GenericOAuthenticator.allow_all = True
+c.GenericOAuthenticator.auto_login = True
 ```
 
 实际路径以 Spring Authorization Server 配置为准。
@@ -110,22 +120,19 @@ c.Authenticator.allow_all = True
 
 ```python
 c.JupyterHub.spawner_class = "dockerspawner.DockerSpawner"
-c.DockerSpawner.image = "jupyter-ai-platform:latest"
-c.DockerSpawner.name_template = "jupyter-{username}"
-c.DockerSpawner.notebook_dir = "/home/jovyan/work"
+c.DockerSpawner.image = "python-ai-platform-jupyterlab:local"
+c.DockerSpawner.name_template = "python-ai-lab-{username}"
+c.DockerSpawner.network_name = "new-ai_default"
+c.DockerSpawner.notebook_dir = "/home/jovyan"
 ```
 
 每个用户一个持久化目录：
 
 ```python
 c.DockerSpawner.volumes = {
-    "jupyterhub-user-{username}": {
+    "python-ai-user-{username}": {
         "bind": "/home/jovyan/work",
         "mode": "rw",
-    },
-    "/opt/course": {
-        "bind": "/home/jovyan/work/course",
-        "mode": "ro",
     },
 }
 ```
@@ -134,7 +141,8 @@ c.DockerSpawner.volumes = {
 
 - 用户工作目录可读写。
 - 课程目录只读，防止学生改动公共 Notebook。
-- 学生可以复制课程 Notebook 到自己的工作目录后修改。
+- 课程镜像在构建时把 `jupyterhub/course` 复制到 `/home/jovyan/course` 并设置为只读。
+- 学生可以复制课程 Notebook 到自己的工作目录后修改；工作目录使用 `python-ai-user-{username}` 独立卷。
 
 ## 8. Notebook 资源管理
 
@@ -152,7 +160,7 @@ c.DockerSpawner.volumes = {
 Spring Boot 上传 Notebook 后，需要同步到 JupyterHub 可读课程目录，例如：
 
 ```text
-/opt/course/{courseCode}/{notebookName}.ipynb
+/home/jovyan/course/{courseCode}/{notebookName}.ipynb
 ```
 
 ## 9. 实验启动 URL
@@ -160,7 +168,7 @@ Spring Boot 上传 Notebook 后，需要同步到 JupyterHub 可读课程目录�
 后端根据实验配置生成：
 
 ```text
-https://aibeginclass.com/hub/user-redirect/lab/tree/course/{courseCode}/{notebookName}.ipynb
+${PUBLIC_BASE_URL}/hub/user-redirect/lab/tree/course/{courseCode}/{notebookName}.ipynb
 ```
 
 前端新窗口打开该地址。

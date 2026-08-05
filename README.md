@@ -4,6 +4,8 @@
 
 当前重构采用 Spring Boot 3 + Vue 3 + Ant Design Vue + MySQL，保留旧项目八个小游戏，并增加版本化游戏包、完整题组、随机练习、排行榜、学习统计和管理员仪表盘。
 
+> 当前审查状态（2026-08-05）：前端类型检查、生产构建和 Docker Compose 配置检查通过；`mvn -q test` 尚未通过，旧版内容迁移集成测试因 `linear-regression`、`neural-terms` 两个游戏包哈希与 `legacy-content/manifest.json` 不一致而失败。修复游戏包或重新生成清单并重新跑通后，才可把迁移文档中的“完整通过”作为当前结论。
+
 ## 工程结构
 
 ```text
@@ -45,7 +47,7 @@ npm run dev
 本地 H2 演示账号：
 
 - 学生：`13800000000 / 123456`
-- 管理员：`admin / admin`
+- 管理员：`admin / admin`（仅本地演示；首次部署必须立即修改或禁用该种子账号，禁止直接用于公网）
 
 管理端入口：`http://localhost:5173/admin`。
 
@@ -63,6 +65,8 @@ npm run build
 cd ..
 python -m py_compile face-service\app\main.py tools\generate_legacy_content_seed.py
 ```
+
+截至 2026-08-05，前端检查已通过，但后端 `mvn -q test` 会在旧版内容迁移集成测试中因两个游戏包哈希不一致失败；不要依据旧验收记录判断后端测试为全绿。
 
 ## MySQL 开发
 
